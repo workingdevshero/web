@@ -57,6 +57,13 @@ describe('Software Factory card', () => {
   });
 });
 
+describe('portfolio page order', () => {
+  it('lists Automate It and Software Factory first, then Olympia Fitness and Hey Bible', () => {
+    const titles = [...repoFile('src/pages/portfolio/index.astro').matchAll(/^    title: '([^']+)'/gm)].map((m) => m[1]);
+    expect(titles.slice(0, 4)).toEqual(['Automate It', 'Software Factory', 'Olympia Fitness', 'Hey Bible']);
+  });
+});
+
 describe('software factory case study', () => {
   const page = repoFile('src/pages/portfolio/factory.astro');
 
