@@ -2,6 +2,22 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Button from '@components/ui/Button.astro';
 import Lightbox from '@components/ui/Lightbox.astro';
+import FeatureCard from '@components/ui/FeatureCard.astro';
+
+const destinations = ['X', 'LinkedIn', 'Instagram', 'Facebook', 'Threads', 'Bluesky', 'YouTube', 'TikTok', 'Google Business Profile', 'Discord', 'Ghost', 'RSS & podcast feeds'];
+const formats = ['Posts', 'Threads', 'Stories', 'Carousels', 'Articles', 'Podcasts'];
+const reviewPoints = [
+  'Every draft waits in one review queue',
+  'Swipe to approve or reject, on web or mobile',
+  'Administrator, reviewer & viewer roles, so clients can sign off',
+  'Recurring automations go through the same review',
+];
+const platform = [
+  ['Apps', 'Expo / React Native for web, iOS & Android'],
+  ['Backend', 'Bun + Express API & agent worker'],
+  ['Generation', 'Built-in text, image, speech, music & video'],
+  ['Infrastructure', 'Postgres (Drizzle), S3-compatible storage, Clerk, Stripe'],
+];
 ---
 
 <BaseLayout
@@ -117,47 +133,69 @@ import Lightbox from '@components/ui/Lightbox.astro';
           can't publish anything a person hasn't approved.
         </p>
       </div>
+    </div>
 
-      <div class="grid md:grid-cols-2 gap-6 mt-8">
-        <div class="p-6 bg-primary-50 rounded-xl">
-          <h3 class="font-heading font-bold text-primary mb-2">Publishing</h3>
-          <ul class="text-gray-600 space-y-1">
-            <li>X, LinkedIn, Instagram, Facebook, Threads, Bluesky</li>
-            <li>YouTube, TikTok, Google Business Profile</li>
-            <li>Discord, Ghost, hosted RSS &amp; podcast feeds</li>
-            <li>Posts, threads, stories, carousels, articles &amp; podcasts</li>
-          </ul>
-        </div>
-        <div class="p-6 bg-primary-50 rounded-xl">
-          <h3 class="font-heading font-bold text-primary mb-2">The Review Gate</h3>
-          <ul class="text-gray-600 space-y-1">
-            <li>Every draft waits in one review queue</li>
-            <li>Approve or reject with a swipe, on web or mobile</li>
-            <li>Administrator, reviewer &amp; viewer roles, so clients can sign off</li>
-            <li>Recurring automations go through the same review</li>
-          </ul>
-        </div>
-      </div>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
+      <div class="grid gap-6 lg:grid-cols-5">
+        <FeatureCard title="Publishing" icon="send" class="lg:col-span-3">
+          <p class="mb-4">One approved draft goes out to every destination you connect.</p>
+          <div class="flex flex-wrap gap-2">
+            {destinations.map((d) => (
+              <span class="rounded-full bg-primary-50 px-3 py-1 text-sm font-medium text-brand-purple ring-1 ring-primary-100">{d}</span>
+            ))}
+          </div>
+          <p class="mt-5 mb-2 text-xs font-semibold uppercase tracking-wider text-gray-400">Formats</p>
+          <div class="flex flex-wrap gap-2">
+            {formats.map((f) => (
+              <span class="rounded-md bg-gray-100 px-2.5 py-1 text-sm text-gray-700">{f}</span>
+            ))}
+          </div>
+        </FeatureCard>
 
-      <div class="grid md:grid-cols-2 gap-6 mt-6">
-        <div class="p-6 bg-primary-50 rounded-xl">
-          <h3 class="font-heading font-bold text-primary mb-2">Agents</h3>
-          <ul class="text-gray-600 space-y-1">
+        <FeatureCard title="The Review Gate" icon="shield" class="lg:col-span-2">
+          <div class="mb-5 rounded-xl bg-gray-50 p-3 ring-1 ring-gray-200" aria-hidden="true">
+            <div class="mb-3 flex items-center gap-2">
+              <span class="h-2 w-2 rounded-full bg-accent"></span>
+              <span class="text-xs font-semibold text-gray-500">LinkedIn post · Needs review</span>
+            </div>
+            <div class="mb-1.5 h-2 w-full rounded bg-gray-200"></div>
+            <div class="mb-3 h-2 w-2/3 rounded bg-gray-200"></div>
+            <div class="flex gap-2 text-xs font-semibold">
+              <span class="flex-1 rounded-lg bg-white py-1.5 text-center text-gray-500 ring-1 ring-gray-200">&larr; Reject</span>
+              <span class="flex-1 rounded-lg bg-brand-gradient py-1.5 text-center text-white">Approve &rarr;</span>
+            </div>
+          </div>
+          <ul class="space-y-2">
+            {reviewPoints.map((point) => (
+              <li class="flex gap-2"><span class="mt-0.5 text-brand-violet">&#10003;</span><span>{point}</span></li>
+            ))}
+          </ul>
+        </FeatureCard>
+
+        <FeatureCard title="Agents" icon="terminal" tone="dark" class="lg:col-span-2">
+          <ul class="space-y-2 mb-5">
             <li>Remote MCP for Claude Code, Codex, Grok Build &amp; Cursor</li>
-            <li><code>ait</code> CLI &amp; ClawHub skill for OpenClaw, Hermes &amp; others</li>
-            <li>Scoped API keys: <code>tasks:write</code>, <code>content:write</code>, <code>tasks:read</code></li>
-            <li>Viewer-role keys can't approve or skip review; every action is logged</li>
+            <li><code class="text-accent-300">ait</code> CLI &amp; ClawHub skill for OpenClaw, Hermes &amp; others</li>
           </ul>
-        </div>
-        <div class="p-6 bg-primary-50 rounded-xl">
-          <h3 class="font-heading font-bold text-primary mb-2">Platform</h3>
-          <ul class="text-gray-600 space-y-1">
-            <li>Expo / React Native for web, iOS &amp; Android</li>
-            <li>Bun + Express API &amp; agent worker</li>
-            <li>Built-in text, image, speech, music &amp; video generation</li>
-            <li>Postgres (Drizzle), S3-compatible storage, Clerk, Stripe</li>
-          </ul>
-        </div>
+          <div class="rounded-xl bg-black/40 p-4 font-mono text-sm ring-1 ring-white/10">
+            <p class="mb-2 text-xs uppercase tracking-wider text-gray-500">Scoped API keys</p>
+            <p class="text-green-400">&#10003; tasks:write</p>
+            <p class="text-green-400">&#10003; content:write</p>
+            <p class="text-green-400">&#10003; tasks:read</p>
+          </div>
+          <p class="mt-4 text-sm text-gray-400">Viewer-role keys can&apos;t approve or skip review, and every agent action is logged.</p>
+        </FeatureCard>
+
+        <FeatureCard title="Platform" icon="stack" class="lg:col-span-3">
+          <dl class="grid gap-4 sm:grid-cols-2">
+            {platform.map(([label, value]) => (
+              <div>
+                <dt class="text-xs font-semibold uppercase tracking-wider text-gray-400">{label}</dt>
+                <dd class="mt-1 text-gray-700">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </FeatureCard>
       </div>
     </div>
   </section>

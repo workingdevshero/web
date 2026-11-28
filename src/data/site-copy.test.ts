@@ -74,6 +74,14 @@ describe('Automate It case study', () => {
     for (const image of images) expect(() => repoFile(`public${image}`)).not.toThrow();
   });
 
+  it('shows the four feature cards with the shared FeatureCard component', () => {
+    expect(page).toContain("import FeatureCard from '@components/ui/FeatureCard.astro'");
+    for (const title of ['Publishing', 'The Review Gate', 'Agents', 'Platform']) {
+      expect(page).toContain(`<FeatureCard title="${title}"`);
+    }
+    expect(page).not.toContain('bg-primary-50 rounded-xl');
+  });
+
   it('uses the current Automate It tagline everywhere it appears', () => {
     const surfaces = [
       page,
