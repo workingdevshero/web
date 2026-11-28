@@ -44,3 +44,15 @@ describe('X profile', () => {
     expect(repoFile('src/layouts/BlogPost.astro')).toContain('aria-label="Share on X"');
   });
 });
+
+describe('Software Factory card', () => {
+  it.each([
+    ['portfolio page', 'src/pages/portfolio/index.astro'],
+    ['homepage preview', 'src/components/home/PortfolioPreview.astro'],
+  ])('is the second card on the %s, titled Software Factory and linking Supermog', (_, path) => {
+    const titles = [...repoFile(path).matchAll(/^    title: '([^']+)'/gm)].map((m) => m[1]);
+    expect(titles[1]).toBe('Software Factory');
+    expect(titles).not.toContain('Supermog');
+    expect(repoFile(path)).toContain("tags: ['Software Factory', 'AI Agents'],\n    href: '/portfolio/supermog'");
+  });
+});
