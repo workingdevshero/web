@@ -43,6 +43,9 @@ const spendShare = (value: number) => {
   const percent = Math.round((value / spend.totalUsd) * 100);
   return percent === 0 ? '<1%' : `${percent}%`;
 };
+import FeatureCard from '@components/ui/FeatureCard.astro';
+import CheckList from '@components/ui/CheckList.astro';
+import ChipList from '@components/ui/ChipList.astro';
 ---
 
 <BaseLayout
@@ -137,25 +140,17 @@ const spendShare = (value: number) => {
         </li>
       </ol>
 
-      <div class="grid md:grid-cols-2 gap-6 mt-8">
-        <div class="p-6 bg-primary-50 rounded-xl">
-          <h3 class="font-heading font-bold text-primary mb-2">The Models and Their Roles</h3>
-          <ul class="text-gray-600 space-y-1">
-            <li><strong>Claude</strong> (Sonnet and Opus) writes the code, addresses the review and resolves merge conflicts.</li>
-            <li><strong>Grok</strong> reviews the code and runs verification.</li>
-            <li>Either role can be given to either model from a settings page.</li>
+      <div class="grid gap-6 md:grid-cols-2 mt-8">
+        <FeatureCard title="The Models and Their Roles" icon="sparkles" class="md:col-span-2">
+          <ul class="space-y-2">
+            <li class="flex gap-2"><span class="mt-0.5 text-brand-violet" aria-hidden="true">&#10003;</span><span><strong>Claude</strong> (Sonnet and Opus) writes the code, addresses the review and resolves merge conflicts.</span></li>
+            <li class="flex gap-2"><span class="mt-0.5 text-brand-violet" aria-hidden="true">&#10003;</span><span><strong>Grok</strong> reviews the code and runs verification.</span></li>
+            <li class="flex gap-2"><span class="mt-0.5 text-brand-violet" aria-hidden="true">&#10003;</span><span>Either role can be given to either model from a settings page.</span></li>
           </ul>
-        </div>
-        <div class="p-6 bg-primary-50 rounded-xl">
-          <h3 class="font-heading font-bold text-primary mb-2">Technology Stack</h3>
-          <ul class="text-gray-600 space-y-1">
-            <li>Bun and TypeScript</li>
-            <li>Cloudflare Workers and a Durable Object</li>
-            <li>Docker on every agent box</li>
-            <li>Playwright, adb, the Android emulator and the iOS simulator</li>
-            <li>A GitHub App for all of its access</li>
-          </ul>
-        </div>
+        </FeatureCard>
+        <FeatureCard title="Technology Stack" icon="stack" class="md:col-span-2">
+          <ChipList items={['Bun and TypeScript', 'Cloudflare Workers and a Durable Object', 'Docker on every agent box', 'Playwright, adb, the Android emulator and the iOS simulator', 'A GitHub App for all of its access']} />
+        </FeatureCard>
       </div>
     </div>
   </section>
@@ -193,12 +188,11 @@ const spendShare = (value: number) => {
         ))}
       </dl>
 
-      <div class="mt-8 p-6 bg-primary-50 rounded-xl">
-        <h3 class="font-heading font-bold text-primary mb-2">The Largest Pull Request</h3>
+      <FeatureCard title="The Largest Pull Request" icon="code" class="mt-8">
         <p class="text-gray-600">
           "{largest.title}" for <a href="/portfolio/olympia-fitness" class="underline">{largest.project}</a>: {formatCount(largest.linesAdded)} lines added and {formatCount(largest.linesDeleted)} deleted across {formatCount(largest.files)} files, a framework migration delivered as one pull request.
         </p>
-      </div>
+      </FeatureCard>
     </div>
   </section>
 

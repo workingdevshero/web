@@ -2,6 +2,17 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Button from '@components/ui/Button.astro';
 import Lightbox from '@components/ui/Lightbox.astro';
+import FeatureCard from '@components/ui/FeatureCard.astro';
+import CheckList from '@components/ui/CheckList.astro';
+import ChipList from '@components/ui/ChipList.astro';
+
+const tools = [
+  ['files', 'up to 5GB transfers', '$0.001–$0.10'],
+  ['short', 'URL shortener', '$0.001'],
+  ['charts', 'chart rendering', '$0.005'],
+  ['md', 'markdown publishing', '$0.002'],
+  ['qr', 'QR generation', '$0.001'],
+];
 ---
 
 <BaseLayout
@@ -123,47 +134,31 @@ import Lightbox from '@components/ui/Lightbox.astro';
         </p>
       </div>
 
-      <div class="grid md:grid-cols-2 gap-6 mt-8">
-        <div class="p-6 bg-primary-50 rounded-xl">
-          <h3 class="font-heading font-bold text-primary mb-2">Platform</h3>
-          <ul class="text-gray-600 space-y-1">
-            <li>Cloudflare Workers (one per service)</li>
-            <li>Workers KV &amp; R2 storage</li>
-            <li>Astro marketing + docs site</li>
-            <li>TypeScript monorepo (Turborepo + Bun)</li>
+      <div class="grid gap-6 md:grid-cols-2 mt-8">
+        <FeatureCard title="Platform" icon="server">
+          <ChipList items={['Cloudflare Workers (one per service)', 'Workers KV & R2 storage', 'Astro marketing + docs site', 'TypeScript monorepo (Turborepo + Bun)']} />
+        </FeatureCard>
+        <FeatureCard title="Payments &amp; Protocol" icon="currency">
+          <ChipList items={['x402 v2 (HTTP 402 + EIP-3009)', 'USDC on Base mainnet', 'Coinbase x402 facilitator', 'Shared x402 middleware package']} />
+        </FeatureCard>
+        <FeatureCard title="The Tools" icon="terminal">
+          <dl class="divide-y divide-gray-100">
+            {tools.map(([name, what, price]) => (
+              <div class="flex items-baseline justify-between gap-4 py-2 first:pt-0 last:pb-0">
+                <dt><code class="font-semibold text-brand-purple">{name}</code> <span class="text-gray-600">{what}</span></dt>
+                <dd class="whitespace-nowrap font-mono text-sm text-gray-500">{price}</dd>
+              </div>
+            ))}
+          </dl>
+        </FeatureCard>
+        <FeatureCard title="Discovery &amp; Ops" icon="search">
+          <ul class="space-y-2">
+            <li class="flex gap-2"><span class="mt-0.5 text-brand-violet" aria-hidden="true">&#10003;</span><span><code>/.well-known/x402</code> manifest</span></li>
+            <li class="flex gap-2"><span class="mt-0.5 text-brand-violet" aria-hidden="true">&#10003;</span><span>Per-service OpenAPI 3.1 specs</span></li>
+            <li class="flex gap-2"><span class="mt-0.5 text-brand-violet" aria-hidden="true">&#10003;</span><span>x402 Bazaar discovery extension</span></li>
+            <li class="flex gap-2"><span class="mt-0.5 text-brand-violet" aria-hidden="true">&#10003;</span><span>Paid feedback &amp; support → Linear</span></li>
           </ul>
-        </div>
-        <div class="p-6 bg-primary-50 rounded-xl">
-          <h3 class="font-heading font-bold text-primary mb-2">Payments &amp; Protocol</h3>
-          <ul class="text-gray-600 space-y-1">
-            <li>x402 v2 (HTTP 402 + EIP-3009)</li>
-            <li>USDC on Base mainnet</li>
-            <li>Coinbase x402 facilitator</li>
-            <li>Shared x402 middleware package</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-6 mt-6">
-        <div class="p-6 bg-primary-50 rounded-xl">
-          <h3 class="font-heading font-bold text-primary mb-2">The Tools</h3>
-          <ul class="text-gray-600 space-y-1">
-            <li><code>files</code> — up to 5GB transfers · $0.001–$0.10</li>
-            <li><code>short</code> — URL shortener · $0.001</li>
-            <li><code>charts</code> — chart rendering · $0.005</li>
-            <li><code>md</code> — markdown publishing · $0.002</li>
-            <li><code>qr</code> — QR generation · $0.001</li>
-          </ul>
-        </div>
-        <div class="p-6 bg-primary-50 rounded-xl">
-          <h3 class="font-heading font-bold text-primary mb-2">Discovery &amp; Ops</h3>
-          <ul class="text-gray-600 space-y-1">
-            <li><code>/.well-known/x402</code> manifest</li>
-            <li>Per-service OpenAPI 3.1 specs</li>
-            <li>x402 Bazaar discovery extension</li>
-            <li>Paid feedback &amp; support → Linear</li>
-          </ul>
-        </div>
+        </FeatureCard>
       </div>
     </div>
   </section>

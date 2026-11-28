@@ -97,3 +97,23 @@ describe('Automate It case study', () => {
     }
   });
 });
+
+describe('portfolio case studies', () => {
+  const pages = ['automate-it', 'chartsplat', 'hey-bible', 'markydowny', 'mcp-servers-for-revit', 'olympia-fitness', 'supermog', 'wdh-sh'];
+
+  it.each(pages)('%s uses the shared FeatureCard instead of the old flat boxes', (name) => {
+    const page = repoFile(`src/pages/portfolio/${name}.astro`);
+    expect(page).toContain("import FeatureCard from '@components/ui/FeatureCard.astro'");
+    expect(page).toContain('<FeatureCard title=');
+    expect(page).not.toContain('bg-primary-50 rounded-xl');
+  });
+
+  it('keeps every card icon defined in FeatureCard', () => {
+    const card = repoFile('src/components/ui/FeatureCard.astro');
+    for (const name of pages) {
+      for (const [, icon] of repoFile(`src/pages/portfolio/${name}.astro`).matchAll(/<FeatureCard[^>]*icon="([^"]+)"/g)) {
+        expect(card).toMatch(new RegExp(`\\n  ${icon}: '`));
+      }
+    }
+  });
+});

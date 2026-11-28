@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Button from '@components/ui/Button.astro';
+import FeatureCard from '@components/ui/FeatureCard.astro';
+import CheckList from '@components/ui/CheckList.astro';
+import ChipList from '@components/ui/ChipList.astro';
 ---
 
 <BaseLayout
@@ -73,26 +76,13 @@ import Button from '@components/ui/Button.astro';
         </p>
       </div>
 
-      <div class="grid md:grid-cols-2 gap-6 mt-8">
-        <div class="p-6 bg-primary-50 rounded-xl">
-          <h3 class="font-heading font-bold text-primary mb-2">Technology Stack</h3>
-          <ul class="text-gray-600 space-y-1">
-            <li>TypeScript (MCP Server)</li>
-            <li>C# (Revit Plugin & Command Set)</li>
-            <li>GitHub Actions (CI/CD)</li>
-            <li>WebSocket Communication</li>
-          </ul>
-        </div>
-        <div class="p-6 bg-primary-50 rounded-xl">
-          <h3 class="font-heading font-bold text-primary mb-2">Key Contributions</h3>
-          <ul class="text-gray-600 space-y-1">
-            <li>Monorepo Consolidation</li>
-            <li>Automated Release Pipeline</li>
-            <li>Revit 2026 Support</li>
-            <li>Expanded Command Set</li>
-            <li>Setup Video Walkthrough</li>
-          </ul>
-        </div>
+      <div class="grid gap-6 md:grid-cols-2 mt-8">
+        <FeatureCard title="Key Contributions" icon="code" class="md:col-span-2">
+          <CheckList columns={2} items={['Monorepo Consolidation', 'Automated Release Pipeline', 'Revit 2026 Support', 'Expanded Command Set', 'Setup Video Walkthrough']} />
+        </FeatureCard>
+        <FeatureCard title="Technology Stack" icon="stack" class="md:col-span-2">
+          <ChipList items={['TypeScript (MCP Server)', 'C# (Revit Plugin & Command Set)', 'GitHub Actions (CI/CD)', 'WebSocket Communication']} />
+        </FeatureCard>
       </div>
     </div>
   </section>

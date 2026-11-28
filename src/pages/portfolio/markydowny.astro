@@ -2,6 +2,9 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Button from '@components/ui/Button.astro';
 import Lightbox from '@components/ui/Lightbox.astro';
+import FeatureCard from '@components/ui/FeatureCard.astro';
+import CheckList from '@components/ui/CheckList.astro';
+import ChipList from '@components/ui/ChipList.astro';
 ---
 
 <BaseLayout
@@ -106,34 +109,13 @@ import Lightbox from '@components/ui/Lightbox.astro';
         </p>
       </div>
 
-      <div class="grid md:grid-cols-2 gap-6 mt-8">
-        <div class="p-6 bg-primary-50 rounded-xl">
-          <h3 class="font-heading font-bold text-primary mb-2">Technology Stack</h3>
-          <ul class="text-gray-600 space-y-1">
-            <li>HTML / CSS / JavaScript</li>
-            <li>marked.js for parsing</li>
-            <li>CodeMirror 6 for editing</li>
-            <li>Tauri 2 and Rust for the macOS app</li>
-            <li>File API for drag-and-drop</li>
-            <li>File System Access API in Chromium browsers</li>
-            <li>BugSplat crash reporting</li>
-            <li>Static hosting (no server)</li>
-          </ul>
-        </div>
-        <div class="p-6 bg-primary-50 rounded-xl">
-          <h3 class="font-heading font-bold text-primary mb-2">Key Features</h3>
-          <ul class="text-gray-600 space-y-1">
-            <li>Drag-and-drop files & folders</li>
-            <li>Live reload with change highlighting</li>
-            <li>Watch Claude Code edit in real time</li>
-            <li>A live board of every Claude Code session (markychecky)</li>
-            <li>Native macOS window tabs</li>
-            <li>Rich and Markdown editing modes</li>
-            <li>Formatting toolbar, split view, find & replace</li>
-            <li>Relative image path resolution</li>
-            <li>Works offline</li>
-          </ul>
-        </div>
+      <div class="grid gap-6 md:grid-cols-2 mt-8">
+        <FeatureCard title="Key Features" icon="sparkles" class="md:col-span-2">
+          <CheckList columns={2} items={['Drag-and-drop files & folders', 'Live reload with change highlighting', 'Watch Claude Code edit in real time', 'A live board of every Claude Code session (markychecky)', 'Native macOS window tabs', 'Rich and Markdown editing modes', 'Formatting toolbar, split view, find & replace', 'Relative image path resolution', 'Works offline']} />
+        </FeatureCard>
+        <FeatureCard title="Technology Stack" icon="stack" class="md:col-span-2">
+          <ChipList items={['HTML / CSS / JavaScript', 'marked.js for parsing', 'CodeMirror 6 for editing', 'Tauri 2 and Rust for the macOS app', 'File API for drag-and-drop', 'File System Access API in Chromium browsers', 'BugSplat crash reporting', 'Static hosting (no server)']} />
+        </FeatureCard>
       </div>
     </div>
   </section>

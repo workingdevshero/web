@@ -3,6 +3,8 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import Button from '@components/ui/Button.astro';
 import Lightbox from '@components/ui/Lightbox.astro';
 import FeatureCard from '@components/ui/FeatureCard.astro';
+import CheckList from '@components/ui/CheckList.astro';
+import ChipList from '@components/ui/ChipList.astro';
 
 const destinations = ['X', 'LinkedIn', 'Instagram', 'Facebook', 'Threads', 'Bluesky', 'YouTube', 'TikTok', 'Google Business Profile', 'Discord', 'Ghost', 'RSS & podcast feeds'];
 const formats = ['Posts', 'Threads', 'Stories', 'Carousels', 'Articles', 'Podcasts'];
@@ -139,17 +141,9 @@ const platform = [
       <div class="grid gap-6 md:grid-cols-2">
         <FeatureCard title="Publishing" icon="send">
           <p class="mb-4">One approved draft goes out to every destination you connect.</p>
-          <div class="flex flex-wrap gap-2">
-            {destinations.map((d) => (
-              <span class="rounded-full bg-primary-50 px-3 py-1 text-sm font-medium text-brand-purple ring-1 ring-primary-100">{d}</span>
-            ))}
-          </div>
+          <ChipList tone="brand" items={destinations} />
           <p class="mt-5 mb-2 text-xs font-semibold uppercase tracking-wider text-gray-400">Formats</p>
-          <div class="flex flex-wrap gap-2">
-            {formats.map((f) => (
-              <span class="rounded-md bg-gray-100 px-2.5 py-1 text-sm text-gray-700">{f}</span>
-            ))}
-          </div>
+          <ChipList items={formats} />
         </FeatureCard>
 
         <FeatureCard title="The Review Gate" icon="shield">
@@ -165,11 +159,7 @@ const platform = [
               <span class="flex-1 rounded-lg bg-brand-gradient py-1.5 text-center text-white">Approve &rarr;</span>
             </div>
           </div>
-          <ul class="space-y-2">
-            {reviewPoints.map((point) => (
-              <li class="flex gap-2"><span class="mt-0.5 text-brand-violet">&#10003;</span><span>{point}</span></li>
-            ))}
-          </ul>
+          <CheckList items={reviewPoints} />
         </FeatureCard>
 
         <FeatureCard title="Agents" icon="terminal">
