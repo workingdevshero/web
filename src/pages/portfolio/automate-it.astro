@@ -135,9 +135,9 @@ const platform = [
       </div>
     </div>
 
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
-      <div class="grid gap-6 lg:grid-cols-5">
-        <FeatureCard title="Publishing" icon="send" class="lg:col-span-3">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+      <div class="grid gap-6 md:grid-cols-2">
+        <FeatureCard title="Publishing" icon="send">
           <p class="mb-4">One approved draft goes out to every destination you connect.</p>
           <div class="flex flex-wrap gap-2">
             {destinations.map((d) => (
@@ -152,7 +152,7 @@ const platform = [
           </div>
         </FeatureCard>
 
-        <FeatureCard title="The Review Gate" icon="shield" class="lg:col-span-2">
+        <FeatureCard title="The Review Gate" icon="shield">
           <div class="mb-5 rounded-xl bg-gray-50 p-3 ring-1 ring-gray-200" aria-hidden="true">
             <div class="mb-3 flex items-center gap-2">
               <span class="h-2 w-2 rounded-full bg-accent"></span>
@@ -172,7 +172,7 @@ const platform = [
           </ul>
         </FeatureCard>
 
-        <FeatureCard title="Agents" icon="terminal" class="lg:col-span-2">
+        <FeatureCard title="Agents" icon="terminal">
           <ul class="space-y-2 mb-5">
             <li>Remote MCP for Claude Code, Codex, Grok Build &amp; Cursor</li>
             <li><code class="text-brand-purple">ait</code> CLI &amp; ClawHub skill for OpenClaw, Hermes &amp; others</li>
@@ -186,8 +186,8 @@ const platform = [
           <p class="mt-4 text-sm text-gray-500">Viewer-role keys can&apos;t approve or skip review, and every agent action is logged.</p>
         </FeatureCard>
 
-        <FeatureCard title="Platform" icon="stack" class="lg:col-span-3">
-          <dl class="grid gap-4 sm:grid-cols-2">
+        <FeatureCard title="Platform" icon="stack">
+          <dl class="space-y-4">
             {platform.map(([label, value]) => (
               <div>
                 <dt class="text-xs font-semibold uppercase tracking-wider text-gray-400">{label}</dt>
