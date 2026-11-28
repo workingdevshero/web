@@ -1,10 +1,8 @@
 ---
-// A feature card for case-study pages. Light cards get a gradient icon badge
-// and a gradient top edge; dark cards suit code, CLIs and agent details.
+// A feature card for case-study pages: gradient top edge, gradient icon badge.
 interface Props {
   title: string;
   icon: keyof typeof icons;
-  tone?: 'light' | 'dark';
   class?: string;
 }
 
@@ -17,28 +15,23 @@ const icons = {
   device: 'M10.5 1.5H8.25A2.25 2.25 0 0 0 6 3.75v16.5a2.25 2.25 0 0 0 2.25 2.25h7.5A2.25 2.25 0 0 0 18 20.25V3.75a2.25 2.25 0 0 0-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3',
 };
 
-const { title, icon, tone = 'light', class: className = '' } = Astro.props;
-const dark = tone === 'dark';
+const { title, icon, class: className = '' } = Astro.props;
 ---
 
 <div
   class:list={[
-    'relative overflow-hidden rounded-2xl p-6 md:p-7 transition-all duration-300 hover:-translate-y-1',
-    dark
-      ? 'bg-dark text-gray-300 shadow-xl ring-1 ring-white/10 hover:shadow-2xl'
-      : 'bg-white text-gray-600 shadow-md ring-1 ring-gray-200/70 hover:shadow-xl',
+    'relative overflow-hidden rounded-2xl bg-white p-6 md:p-7 text-gray-600 shadow-md ring-1 ring-gray-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl',
     className,
   ]}
 >
-  {!dark && <div class="absolute inset-x-0 top-0 h-1 bg-brand-gradient" aria-hidden="true" />}
-  {dark && <div class="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-brand-fuchsia/30 blur-3xl" aria-hidden="true" />}
+  <div class="absolute inset-x-0 top-0 h-1 bg-brand-gradient" aria-hidden="true" />
   <div class="relative flex items-center gap-3 mb-5">
     <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-gradient text-white shadow-md shadow-brand-purple/30">
       <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d={icons[icon]} />
       </svg>
     </span>
-    <h3 class:list={['font-heading text-xl font-bold', dark ? 'text-white' : 'text-primary']}>{title}</h3>
+    <h3 class="font-heading text-xl font-bold text-primary">{title}</h3>
   </div>
   <div class="relative">
     <slot />
