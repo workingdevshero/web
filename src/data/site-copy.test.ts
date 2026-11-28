@@ -64,6 +64,16 @@ describe('Automate It case study', () => {
     expect(page).toContain('Start Free Trial');
   });
 
+  it('shows screenshots of the app that exist in public/', () => {
+    const images = [...page.matchAll(/src="(\/images\/portfolio\/automate-it\/[^"]+)"/g)].map((m) => m[1]);
+    expect(images).toEqual([
+      '/images/portfolio/automate-it/review.png',
+      '/images/portfolio/automate-it/board.png',
+      '/images/portfolio/automate-it/schedule.png',
+    ]);
+    for (const image of images) expect(() => repoFile(`public${image}`)).not.toThrow();
+  });
+
   it('uses the current Automate It tagline everywhere it appears', () => {
     const surfaces = [
       page,
