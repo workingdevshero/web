@@ -44,10 +44,10 @@ describe('supermog stats', () => {
 });
 
 describe('the supermog case study', () => {
-  const page = readFileSync(repoFile('src/pages/portfolio/supermog.astro'), 'utf8');
+  const page = readFileSync(repoFile('src/pages/portfolio/factory.astro'), 'utf8');
 
   it('is listed on the portfolio page', () => {
-    expect(readFileSync(repoFile('src/pages/portfolio/index.astro'), 'utf8')).toContain("href: '/portfolio/supermog'");
+    expect(readFileSync(repoFile('src/pages/portfolio/index.astro'), 'utf8')).toContain("href: '/portfolio/factory'");
   });
 
   it('reads its numbers from the data file instead of repeating them', () => {

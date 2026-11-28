@@ -53,6 +53,25 @@ describe('Software Factory card', () => {
     const titles = [...repoFile(path).matchAll(/^    title: '([^']+)'/gm)].map((m) => m[1]);
     expect(titles[1]).toBe('Software Factory');
     expect(titles).not.toContain('Supermog');
-    expect(repoFile(path)).toContain("tags: ['Software Factory', 'AI Agents'],\n    href: '/portfolio/supermog'");
+    expect(repoFile(path)).toContain("tags: ['Software Factory', 'AI Agents'],\n    href: '/portfolio/factory'");
+  });
+});
+
+describe('software factory case study', () => {
+  const page = repoFile('src/pages/portfolio/factory.astro');
+
+  it('targets "software factory" in the title, description and heading', () => {
+    expect(page).toContain('title="AI Software Factory - Supermog Case Study"');
+    expect(page).toMatch(/description="Our AI software factory/);
+    expect(page).toMatch(/<h1[^>]*>\s*Software Factory\s*<\/h1>/);
+  });
+
+  it('presents Supermog as our instance that we also set up for clients', () => {
+    expect(page).toContain('Supermog is our instance of the factory');
+    expect(page).toContain('we set up software factories for clients');
+  });
+
+  it('redirects the old /portfolio/supermog URL', () => {
+    expect(repoFile('public/_redirects')).toContain('/portfolio/supermog /portfolio/factory 301');
   });
 });
