@@ -131,9 +131,10 @@ describe('Software Factory card', () => {
 });
 
 describe('portfolio page order', () => {
-  it('lists Automate It and Software Factory first, then Olympia Fitness and Hey Bible', () => {
+  it('lists Automate It and Software Factory first, then Olympia Fitness and Hey Bible, with MCP Servers for Revit last', () => {
     const titles = [...repoFile('src/pages/portfolio/index.astro').matchAll(/^    title: '([^']+)'/gm)].map((m) => m[1]);
     expect(titles.slice(0, 4)).toEqual(['Automate It', 'Software Factory', 'Olympia Fitness', 'Hey Bible']);
+    expect(titles.at(-1)).toBe('MCP Servers for Revit');
   });
 });
 
