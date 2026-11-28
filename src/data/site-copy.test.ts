@@ -44,3 +44,38 @@ describe('X profile', () => {
     expect(repoFile('src/layouts/BlogPost.astro')).toContain('aria-label="Share on X"');
   });
 });
+
+describe('Automate It case study', () => {
+  const page = repoFile('src/pages/portfolio/automate-it.astro');
+
+  it('lists every publishing destination automate.it.com advertises', () => {
+    for (const destination of ['X', 'LinkedIn', 'Instagram', 'Facebook', 'Threads', 'Bluesky', 'YouTube', 'TikTok', 'Google Business Profile', 'Discord', 'Ghost', 'RSS']) {
+      expect(page).toContain(destination);
+    }
+  });
+
+  it('makes no content-type count claim', () => {
+    expect(page).not.toMatch(/\d+ content types/i);
+  });
+
+  it('covers business automations and links the trial', () => {
+    expect(page).toContain('Beyond Social Media');
+    expect(page).toContain('/portfolio/olympia-fitness');
+    expect(page).toContain('Start Free Trial');
+  });
+
+  it('uses the current Automate It tagline everywhere it appears', () => {
+    const surfaces = [
+      page,
+      repoFile('src/pages/portfolio/index.astro'),
+      repoFile('src/components/home/PortfolioPreview.astro'),
+      repoFile('src/components/home/ProductSpotlight.astro'),
+      repoFile('src/data/links.ts'),
+      repoFile('src/pages/services/custom-automations.astro'),
+    ];
+    for (const text of surfaces) {
+      expect(text).toMatch(/your social calendar, on autopilot/i);
+      expect(text).not.toMatch(/social media on autopilot/i);
+    }
+  });
+});
