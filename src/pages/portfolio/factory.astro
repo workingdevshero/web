@@ -43,27 +43,30 @@ const spendShare = (value: number) => {
   const percent = Math.round((value / spend.totalUsd) * 100);
   return percent === 0 ? '<1%' : `${percent}%`;
 };
+import FeatureCard from '@components/ui/FeatureCard.astro';
+import CheckList from '@components/ui/CheckList.astro';
+import ChipList from '@components/ui/ChipList.astro';
 ---
 
 <BaseLayout
-  title="Supermog - Case Study"
-  description="Supermog is our software factory: a fleet of agents that turns GitHub issues into reviewed, verified pull requests. The numbers from its first three months."
+  title="AI Software Factory - Supermog Case Study"
+  description="Our AI software factory turns GitHub issues into reviewed, verified pull requests. Supermog is our instance: we build our products and client apps with it, and we set up software factories for clients on their own hardware. The numbers from its first three months."
 >
   <!-- Hero Section -->
   <section class="section bg-gradient-to-br from-slate-900 via-indigo-900 to-fuchsia-900 text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl">
         <div class="flex flex-wrap gap-2 mb-6">
-          <span class="px-3 py-1 bg-white/20 rounded-full text-sm">Enterprise</span>
           <span class="px-3 py-1 bg-white/20 rounded-full text-sm">Software Factory</span>
           <span class="px-3 py-1 bg-white/20 rounded-full text-sm">AI Agents</span>
+          <span class="px-3 py-1 bg-white/20 rounded-full text-sm">Enterprise</span>
           <span class="px-3 py-1 bg-white/20 rounded-full text-sm">Now Available to Clients</span>
         </div>
         <h1 class="text-4xl md:text-5xl font-heading font-bold mb-6">
-          Supermog
+          Software Factory
         </h1>
         <p class="text-xl text-white/80">
-          Our software factory, now available to clients. Label a GitHub issue and a fleet of agents writes the code, reviews it with a second model, proves it works in a browser, on a phone, or in an emulator, and merges it.
+          Label a GitHub issue and a fleet of AI agents writes the code, reviews it with a second model, proves it works in a browser, on a phone, or in an emulator, and merges it. Supermog is our instance of the factory. We build our products and our clients' apps with it, and we set up software factories for clients who want one of their own.
         </p>
       </div>
       <dl class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
@@ -97,13 +100,13 @@ const spendShare = (value: number) => {
         <h2 class="text-3xl font-heading font-bold text-primary mb-6">Overview</h2>
         <div class="prose prose-lg max-w-none text-gray-600">
           <p>
-            Supermog is the system we use to build our own products. It runs in our lab, on our hardware, against our repositories. Its one goal is to produce high-quality pull requests that are easy to verify.
+            Supermog is our instance of the software factory, and we build our own products and our clients' apps with it. It runs in our lab, on our hardware. Its one goal is to produce high-quality pull requests that are easy to verify.
           </p>
           <p>
             We file an issue the way we would for a colleague. A while later there is a pull request with the code, a review, the replies to that review, and a recording of the change working. Most of the time nobody edits it before it merges. Much of Supermog was built this way, by Supermog.
           </p>
           <p>
-            We now offer Supermog to new clients under an Enterprise agreement: a software factory of your own, set up on your hardware and your repositories, with your team's review and merge rules. <a href="/contact" class="underline font-semibold">Contact us</a> to see what it could do for your team.
+            We also set up software factories for clients under an Enterprise agreement: an instance of your own, on your hardware and your repositories, with your team's review and merge rules. <a href="/contact" class="underline font-semibold">Contact us</a> to see what it could do for your team.
           </p>
         </div>
       </div>
@@ -137,25 +140,17 @@ const spendShare = (value: number) => {
         </li>
       </ol>
 
-      <div class="grid md:grid-cols-2 gap-6 mt-8">
-        <div class="p-6 bg-primary-50 rounded-xl">
-          <h3 class="font-heading font-bold text-primary mb-2">The Models and Their Roles</h3>
-          <ul class="text-gray-600 space-y-1">
-            <li><strong>Claude</strong> (Sonnet and Opus) writes the code, addresses the review and resolves merge conflicts.</li>
-            <li><strong>Grok</strong> reviews the code and runs verification.</li>
-            <li>Either role can be given to either model from a settings page.</li>
+      <div class="grid gap-6 md:grid-cols-2 mt-8">
+        <FeatureCard title="The Models and Their Roles" icon="sparkles" class="md:col-span-2">
+          <ul class="space-y-2">
+            <li class="flex gap-2"><span class="mt-0.5 text-brand-violet" aria-hidden="true">&#10003;</span><span><strong>Claude</strong> (Sonnet and Opus) writes the code, addresses the review and resolves merge conflicts.</span></li>
+            <li class="flex gap-2"><span class="mt-0.5 text-brand-violet" aria-hidden="true">&#10003;</span><span><strong>Grok</strong> reviews the code and runs verification.</span></li>
+            <li class="flex gap-2"><span class="mt-0.5 text-brand-violet" aria-hidden="true">&#10003;</span><span>Either role can be given to either model from a settings page.</span></li>
           </ul>
-        </div>
-        <div class="p-6 bg-primary-50 rounded-xl">
-          <h3 class="font-heading font-bold text-primary mb-2">Technology Stack</h3>
-          <ul class="text-gray-600 space-y-1">
-            <li>Bun and TypeScript</li>
-            <li>Cloudflare Workers and a Durable Object</li>
-            <li>Docker on every agent box</li>
-            <li>Playwright, adb, the Android emulator and the iOS simulator</li>
-            <li>A GitHub App for all of its access</li>
-          </ul>
-        </div>
+        </FeatureCard>
+        <FeatureCard title="Technology Stack" icon="stack" class="md:col-span-2">
+          <ChipList items={['Bun and TypeScript', 'Cloudflare Workers and a Durable Object', 'Docker on every agent box', 'Playwright, adb, the Android emulator and the iOS simulator', 'A GitHub App for all of its access']} />
+        </FeatureCard>
       </div>
     </div>
   </section>
@@ -193,12 +188,11 @@ const spendShare = (value: number) => {
         ))}
       </dl>
 
-      <div class="mt-8 p-6 bg-primary-50 rounded-xl">
-        <h3 class="font-heading font-bold text-primary mb-2">The Largest Pull Request</h3>
+      <FeatureCard title="The Largest Pull Request" icon="code" class="mt-8">
         <p class="text-gray-600">
           "{largest.title}" for <a href="/portfolio/olympia-fitness" class="underline">{largest.project}</a>: {formatCount(largest.linesAdded)} lines added and {formatCount(largest.linesDeleted)} deleted across {formatCount(largest.files)} files, a framework migration delivered as one pull request.
         </p>
-      </div>
+      </FeatureCard>
     </div>
   </section>
 

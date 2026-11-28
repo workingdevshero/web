@@ -2,6 +2,8 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Button from '@components/ui/Button.astro';
 import Lightbox from '@components/ui/Lightbox.astro';
+import FeatureCard from '@components/ui/FeatureCard.astro';
+import CheckList from '@components/ui/CheckList.astro';
 ---
 
 <BaseLayout
@@ -88,25 +90,13 @@ import Lightbox from '@components/ui/Lightbox.astro';
         </p>
       </div>
 
-      <div class="grid md:grid-cols-2 gap-6 mt-8">
-        <div class="p-6 bg-primary-50 rounded-xl">
-          <h3 class="font-heading font-bold text-primary mb-2">Technology Stack</h3>
-          <ul class="text-gray-600 space-y-1">
-            <li>Angular / Ionic / Capacitor</li>
-            <li>Supabase</li>
-            <li>AI Image Generator APIs</li>
-            <li>Social Authentication</li>
-          </ul>
-        </div>
-        <div class="p-6 bg-primary-50 rounded-xl">
-          <h3 class="font-heading font-bold text-primary mb-2">Key Features</h3>
-          <ul class="text-gray-600 space-y-1">
-            <li>Bible Verse Lookup</li>
-            <li>Favorites & Collections</li>
-            <li>AI Generative Art</li>
-            <li>Social Media Sharing</li>
-          </ul>
-        </div>
+      <div class="grid gap-6 md:grid-cols-2 mt-8">
+        <FeatureCard title="Key Features" icon="sparkles">
+          <CheckList items={['Bible Verse Lookup', 'Favorites & Collections', 'AI Generative Art', 'Social Media Sharing']} />
+        </FeatureCard>
+        <FeatureCard title="Technology Stack" icon="stack">
+          <CheckList marker="dot" items={['Angular / Ionic / Capacitor', 'Supabase', 'AI Image Generator APIs', 'Social Authentication']} />
+        </FeatureCard>
       </div>
     </div>
   </section>
