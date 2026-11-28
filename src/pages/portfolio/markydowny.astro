@@ -4,7 +4,6 @@ import Button from '@components/ui/Button.astro';
 import Lightbox from '@components/ui/Lightbox.astro';
 import FeatureCard from '@components/ui/FeatureCard.astro';
 import CheckList from '@components/ui/CheckList.astro';
-import ChipList from '@components/ui/ChipList.astro';
 ---
 
 <BaseLayout
@@ -110,11 +109,11 @@ import ChipList from '@components/ui/ChipList.astro';
       </div>
 
       <div class="grid gap-6 md:grid-cols-2 mt-8">
-        <FeatureCard title="Key Features" icon="sparkles" class="md:col-span-2">
-          <CheckList columns={2} items={['Drag-and-drop files & folders', 'Live reload with change highlighting', 'Watch Claude Code edit in real time', 'A live board of every Claude Code session (markychecky)', 'Native macOS window tabs', 'Rich and Markdown editing modes', 'Formatting toolbar, split view, find & replace', 'Relative image path resolution', 'Works offline']} />
+        <FeatureCard title="Key Features" icon="sparkles">
+          <CheckList items={['Drag-and-drop files & folders', 'Live reload with change highlighting', 'Watch Claude Code edit in real time', 'A live board of every Claude Code session (markychecky)', 'Native macOS window tabs', 'Rich and Markdown editing modes', 'Formatting toolbar, split view, find & replace', 'Relative image path resolution', 'Works offline']} />
         </FeatureCard>
-        <FeatureCard title="Technology Stack" icon="stack" class="md:col-span-2">
-          <ChipList items={['HTML / CSS / JavaScript', 'marked.js for parsing', 'CodeMirror 6 for editing', 'Tauri 2 and Rust for the macOS app', 'File API for drag-and-drop', 'File System Access API in Chromium browsers', 'BugSplat crash reporting', 'Static hosting (no server)']} />
+        <FeatureCard title="Technology Stack" icon="stack">
+          <CheckList marker="dot" items={['HTML / CSS / JavaScript', 'marked.js for parsing', 'CodeMirror 6 for editing', 'Tauri 2 and Rust for the macOS app', 'File API for drag-and-drop', 'File System Access API in Chromium browsers', 'BugSplat crash reporting', 'Static hosting (no server)']} />
         </FeatureCard>
       </div>
     </div>
