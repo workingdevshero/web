@@ -80,18 +80,22 @@ Moving files to RAM has a catch we found the hard way. A RAM disk inside a conta
 
 We raised the cap to 12 GB and cut the box from 16 slots to 12. That held until we asked the fleet to rebase 10 [Automate It](https://automate.it.com) pull requests at once. Each push starts 8 CI jobs, so about 80 jobs landed together. Load reached 260 on a 16-core box, swap filled, and the kernel killed 15 processes in half an hour. The pull requests failed on test timeouts that had nothing to do with their code. Stopping 4 slots brought memory pressure from 88% to 2% within a minute.
 
-One job type was eating most of it. [Jest](https://jestjs.io) sizes its worker pool from the CPU cores it can see, and a container limited to 8 CPUs still sees all 32 of the host's threads. So a single frontend test job could start around 31 workers at about half a gigabyte each. Capping Jest at 4 workers under CI fixed that ([automate-it#1622](https://github.com/workingdevshero/automate-it/pull/1622)). We now nudge pull requests 3 or 4 at a time, and the box runs 10 slots while we watch whether it can take 12 again.
+One job type was eating most of it. [Jest](https://jestjs.io) sizes its worker pool from the CPU cores it can see, and a container limited to 8 CPUs still sees all 32 of the host's threads. So a single frontend test job could start around 31 workers at about half a gigabyte each. Capping Jest at 4 workers under CI fixed that ([automate-it#1622](https://github.com/workingdevshero/automate-it/pull/1622)). We now nudge pull requests 3 or 4 at a time, and the box is back to 12 slots.
 
 ## Results 📉
-
-*The full-day numbers below are from the first day with most fixes deployed. A clean full day with every fix in place is still to be measured.*
 
 The number we track is disk writes per merged pull request, across every repository whose CI runs on sidekick, so a slow day and a busy day compare fairly.
 
 | | Writes per day | Writes per merged PR |
 |---|---|---|
 | Before (November 15 to 23) | 1.6 TB on average, 3.3 TB peak | 43 to 84 GB |
-| November 24 | 651 GB | about 22 GB |
+| November 24, most fixes in place | 651 GB | about 20 GB |
+| November 25, the 80-job burst | 845 GB | about 15 GB |
+| November 28 to December 5, a quiet week | 52 GB on average, 103 GB peak | about 14 GB |
+
+Most of the drop to 52 GB a day is us being less busy: we merged 30 pull requests in those eight days, against 55 on November 25 alone. Per merged pull request, the box now writes about a third of what it did on its best days before the fixes.
+
+The drive's SMART log read 9% used on November 23 and 11% on December 6, with no media errors. It has taken 22.8 TB of writes in its life, and about 17.7 TB of that came after the box's last reboot on November 16.
 
 The biggest single jobs shrank the most:
 
@@ -99,7 +103,7 @@ The biggest single jobs shrank the most:
 |---|---|---|
 | amd64 check image build | 8.5 GB | 0.08 GB |
 | arm64 check image build | 5.2 GB | 2.2 GB |
-| Publish image build | about 8 GB | 3 to 4 GB |
+| Publish image build | about 8 GB | none: publishing now reuses the images `main`'s CI built ([supermog#1675](https://github.com/workingdevshero/supermog/pull/1675)) |
 | CI runs per merged Supermog PR | about 6 | 2.4 |
 
 On November 25, idle hours wrote about half a gigabyte, and the busiest hour so far, with about 12 fleet jobs running, wrote 13 GB with the disk 9% busy. At 6 runner slots, the last batch of Supermog test jobs all passed in 3 to 4 minutes with no timeouts. On the night this started, the same job took 15 to 21 minutes with 7 or 8 running at once, and nearly every run timed out.
