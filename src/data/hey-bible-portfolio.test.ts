@@ -24,6 +24,11 @@ describe('Hey Bible case study', () => {
     expect(new Set(alts).size).toBe(8);
   });
 
+  it('shows and describes the Audiobook', () => {
+    expect(used).toContain(`${imageDir}audiobook.webp`);
+    expect(page).toContain('the Audiobook reads the whole Bible aloud');
+  });
+
   it('no longer uses the old blue, on the page or its portfolio card', () => {
     const index = readFileSync(repoPath('src/pages/portfolio/index.astro'), 'utf8');
     const card = index.match(/title: 'Hey Bible',[\s\S]*?gradient: '([^']+)'/);
