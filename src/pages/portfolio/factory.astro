@@ -27,7 +27,7 @@ const fates = [
 const more = [
   { value: formatCount(stats.runs), label: 'runs', note: `Develop rounds, QA rounds and rebases, across ${stats.activeDays} active days.` },
   { value: `${formatCount(hours.developing)} h`, label: 'spent developing', note: 'Writing code, reviewing it, addressing the review and resolving conflicts.' },
-  { value: `${formatCount(hours.verifying)} h`, label: 'spent verifying', note: `${formatCount(verification.sessions)} QA sessions in a browser, on a phone, or in an emulator.` },
+  { value: `${formatCount(hours.verifying)} h`, label: 'spent verifying', note: `${formatCount(verification.sessions)} QA sessions in a browser, on a phone, in an emulator, or on a desktop.` },
   { value: `${stats.medianHoursToMerge} h`, label: 'median time to merge', note: 'From the pull request opening to its merge.' },
   { value: `+${formatCount(stats.linesAdded)}`, label: 'lines added', note: `And ${formatCount(stats.linesDeleted)} deleted, across ${formatCount(stats.fileChanges)} file changes in merged pull requests.` },
   { value: `${verification.longestMinutes} min`, label: 'longest verification', note: `The median session takes ${verification.medianMinutes} minutes.` },
@@ -50,7 +50,7 @@ import ChipList from '@components/ui/ChipList.astro';
 
 <BaseLayout
   title="AI Software Factory - Supermog Case Study"
-  description="Our AI software factory turns GitHub issues into reviewed, verified pull requests. Supermog is our instance: we build our products and client apps with it, and we set up software factories for clients on their own hardware. The numbers from its first three months."
+  description="Our AI software factory turns GitHub issues into reviewed, verified pull requests. Supermog is our instance: we build our products and client apps with it, and we set up software factories for clients on their own hardware. The numbers behind its first thousand merged pull requests."
 >
   <!-- Hero Section -->
   <section class="section bg-gradient-to-br from-slate-900 via-indigo-900 to-fuchsia-900 text-white">
@@ -66,7 +66,7 @@ import ChipList from '@components/ui/ChipList.astro';
           Software Factory
         </h1>
         <p class="text-xl text-white/80">
-          Label a GitHub issue and a fleet of AI agents writes the code, reviews it with a second model, proves it works in a browser, on a phone, or in an emulator, and merges it. Supermog is our instance of the factory. We build our products and our clients' apps with it, and we set up software factories for clients who want one of their own.
+          Label a GitHub issue and a fleet of AI agents writes the code, reviews it, proves it works in a browser, on a phone, in an emulator, or on a desktop, and merges it. Supermog is our instance of the factory. We build our products and our clients' apps with it, and we set up software factories for clients who want one of their own.
         </p>
       </div>
       <dl class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
@@ -127,12 +127,12 @@ import ChipList from '@components/ui/ChipList.astro';
           <p>An agent reads the issue, works in a clean checkout, runs the project's tests and opens a pull request.</p>
         </li>
         <li class="p-6 bg-white rounded-xl shadow-sm">
-          <h3 class="font-heading font-bold text-primary mb-1">3. Review it with a different model</h3>
-          <p>A second agent reviews the pull request. We get the best results when the reviewer is not the model that wrote the code: it does not share the author's blind spots. The author then answers every review thread and pushes fixes.</p>
+          <h3 class="font-heading font-bold text-primary mb-1">3. Review it with a second agent</h3>
+          <p>A second agent reads the pull request with fresh eyes. It can run on a different model from the one that wrote the code. The author then answers every review thread and pushes fixes.</p>
         </li>
         <li class="p-6 bg-white rounded-xl shadow-sm">
           <h3 class="font-heading font-bold text-primary mb-1">4. Verify it in the running app</h3>
-          <p>A QA session starts the app from the pull request's code and uses it the way a person would, in a browser, on a phone, or in an emulator. Screenshots and a screen recording are posted on the pull request.</p>
+          <p>A QA session starts the app from the pull request's code and uses it the way a person would, in a browser, on a phone, in an emulator, or on a Mac, Windows or Linux desktop. Screenshots and a screen recording are posted on the pull request.</p>
         </li>
         <li class="p-6 bg-white rounded-xl shadow-sm">
           <h3 class="font-heading font-bold text-primary mb-1">5. Merge it, or wait for a person</h3>
@@ -143,9 +143,9 @@ import ChipList from '@components/ui/ChipList.astro';
       <div class="grid gap-6 md:grid-cols-2 mt-8">
         <FeatureCard title="The Models and Their Roles" icon="sparkles" class="md:col-span-2">
           <ul class="space-y-2">
-            <li class="flex gap-2"><span class="mt-0.5 text-brand-violet" aria-hidden="true">&#10003;</span><span><strong>Claude</strong> (Sonnet and Opus) writes the code, addresses the review and resolves merge conflicts.</span></li>
-            <li class="flex gap-2"><span class="mt-0.5 text-brand-violet" aria-hidden="true">&#10003;</span><span><strong>Grok</strong> reviews the code and runs verification.</span></li>
-            <li class="flex gap-2"><span class="mt-0.5 text-brand-violet" aria-hidden="true">&#10003;</span><span>Either role can be given to either model from a settings page.</span></li>
+            <li class="flex gap-2"><span class="mt-0.5 text-brand-violet" aria-hidden="true">&#10003;</span><span><strong>Claude</strong> currently does all of the work: it writes the code, reviews it, verifies it and resolves merge conflicts.</span></li>
+            <li class="flex gap-2"><span class="mt-0.5 text-brand-violet" aria-hidden="true">&#10003;</span><span><strong>Grok</strong> was our reviewer for months, with good results. When its usage quotas were cut sharply, we moved that role to Claude from the settings page.</span></li>
+            <li class="flex gap-2"><span class="mt-0.5 text-brand-violet" aria-hidden="true">&#10003;</span><span><strong>No lock-in.</strong> Writing and reviewing can each run on Claude, Grok, Codex or OpenCode, so a change in one provider's limits doesn't stop the factory.</span></li>
           </ul>
         </FeatureCard>
         <FeatureCard title="Technology Stack" icon="stack" class="md:col-span-2">
@@ -235,10 +235,10 @@ import ChipList from '@components/ui/ChipList.astro';
       <h2 class="text-3xl font-heading font-bold text-primary mb-6">The Fleet</h2>
       <div class="prose prose-lg max-w-none text-gray-600">
         <p>
-          Supermog started on hardware we already had and grew as the queue did. Two Raspberry Pi 5s do most of the work. Two old Android phones, retired from daily use, are plugged into them over USB and serve as the test devices. An M6 MacBook Pro joins the fleet when a change needs an iOS simulator.
+          Supermog started on hardware we already had and grew as the queue did. Two Raspberry Pi 5s do most of the work. Two old Android phones, retired from daily use, are plugged into them over USB and serve as the test devices. An M6 MacBook Pro joins the fleet when a change needs an iOS simulator or a Mac desktop.
         </p>
         <p>
-          Some things a Raspberry Pi cannot do. Android's build tools and its emulator need an x86-64 machine, so we bought a Minisforum MS-A2 mini PC for that work and for running CI. Each box reports what it is able to do, and the queue gives every job to a box that can do it.
+          Some things a Raspberry Pi cannot do. Android's build tools and its emulator need an x86-64 machine, so we bought a Minisforum MS-A2 mini PC for that work. It also takes everyday jobs, runs our CI, and hosts the Windows virtual machine where we test desktop apps. Each box reports what it is able to do, and the queue gives every job to a box that can do it.
         </p>
       </div>
 
@@ -268,10 +268,9 @@ import ChipList from '@components/ui/ChipList.astro';
       </p>
 
       <h3 class="text-2xl font-heading font-bold text-primary mt-12 mb-4">The Dashboard</h3>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
         <img src="/images/blog/supermog-dash/activity.webp" alt="Supermog's activity page, with jobs moving through the develop, QA and release lanes" class="rounded-2xl shadow-lg cursor-pointer hover:opacity-90 transition-opacity lightbox-img" />
         <img src="/images/blog/supermog-dash/box-hardware.webp" alt="One agent box's hardware page: power, temperature and memory" class="rounded-2xl shadow-lg cursor-pointer hover:opacity-90 transition-opacity lightbox-img" />
-        <img src="/images/blog/supermog-dash/lessons.webp" alt="The lessons Supermog has stored about a repository from past reviews" class="rounded-2xl shadow-lg cursor-pointer hover:opacity-90 transition-opacity lightbox-img" />
       </div>
 
       <div class="flex flex-wrap justify-center gap-4 mt-10">

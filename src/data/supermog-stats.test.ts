@@ -7,10 +7,10 @@ const repoFile = (path: string) => fileURLToPath(new URL(`../../${path}`, import
 
 describe('supermog stats', () => {
   it('adds the outcomes up, and the shares to a whole', () => {
-    expect(pullRequestTotal()).toBe(665);
-    expect(mergedTotal()).toBe(644);
+    expect(pullRequestTotal()).toBe(1042);
+    expect(mergedTotal()).toBe(1011);
     const shares = outcomeShares();
-    expect(shares).toEqual({ mergedClean: 88.9, mergedAfterEdits: 7.8, closedUnmerged: 3.2, reverted: 0.1 });
+    expect(shares).toEqual({ mergedClean: 91.4, mergedAfterEdits: 5.5, closedUnmerged: 3, reverted: 0.1 });
     expect(Math.round(Object.values(shares).reduce((a, b) => a + b, 0) * 10) / 10).toBe(100);
   });
 
@@ -52,7 +52,12 @@ describe('the supermog case study', () => {
 
   it('reads its numbers from the data file instead of repeating them', () => {
     expect(page).toContain("from '@/data/supermog-stats'");
-    for (const figure of ['5,357', '665', '10,477', '284,770']) expect(page).not.toContain(figure);
+    for (const figure of ['9,521', '1,042', '15,589', '484,907']) expect(page).not.toContain(figure);
+  });
+
+  it('names the model options without tying a role to one of them', () => {
+    for (const option of ['Claude', 'Grok', 'Codex', 'OpenCode']) expect(page).toContain(option);
+    expect(page).not.toMatch(/second model|Grok<\/strong> reviews/);
   });
 
   it('only points at media and posts that exist', () => {
