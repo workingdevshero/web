@@ -131,6 +131,11 @@ describe('Software Factory card', () => {
 });
 
 describe('portfolio page order', () => {
+  it('features Olympia Fitness instead of MCP Servers for Revit on the homepage', () => {
+    const titles = [...repoFile('src/components/home/PortfolioPreview.astro').matchAll(/^    title: '([^']+)'/gm)].map((m) => m[1]);
+    expect(titles).toEqual(['Automate It', 'Software Factory', 'WDH.sh', 'Olympia Fitness']);
+  });
+
   it('lists Automate It and Software Factory first, then Olympia Fitness and Hey Bible, with MCP Servers for Revit last', () => {
     const titles = [...repoFile('src/pages/portfolio/index.astro').matchAll(/^    title: '([^']+)'/gm)].map((m) => m[1]);
     expect(titles.slice(0, 4)).toEqual(['Automate It', 'Software Factory', 'Olympia Fitness', 'Hey Bible']);
