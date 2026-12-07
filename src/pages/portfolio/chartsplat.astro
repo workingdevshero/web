@@ -2,6 +2,9 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Button from '@components/ui/Button.astro';
 import Lightbox from '@components/ui/Lightbox.astro';
+import FeatureCard from '@components/ui/FeatureCard.astro';
+import CheckList from '@components/ui/CheckList.astro';
+import ChipList from '@components/ui/ChipList.astro';
 ---
 
 <BaseLayout
@@ -85,43 +88,19 @@ import Lightbox from '@components/ui/Lightbox.astro';
         </p>
       </div>
 
-      <div class="grid md:grid-cols-2 gap-6 mt-8">
-        <div class="p-6 bg-primary-50 rounded-xl">
-          <h3 class="font-heading font-bold text-primary mb-2">Frontend Stack</h3>
-          <ul class="text-gray-600 space-y-1">
-            <li>Next.js 14 / React 18</li>
-            <li>TypeScript / Tailwind CSS</li>
-            <li>AWS Amplify for auth/UI</li>
-          </ul>
-        </div>
-        <div class="p-6 bg-primary-50 rounded-xl">
-          <h3 class="font-heading font-bold text-primary mb-2">Backend Stack</h3>
-          <ul class="text-gray-600 space-y-1">
-            <li>AWS SAM / Lambda (Node.js 20)</li>
-            <li>API Gateway / Cognito</li>
-            <li>DynamoDB / Stripe</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-6 mt-6">
-        <div class="p-6 bg-primary-50 rounded-xl">
-          <h3 class="font-heading font-bold text-primary mb-2">Chart Types</h3>
-          <ul class="text-gray-600 space-y-1">
-            <li>Line & Bar Charts</li>
-            <li>Pie & Doughnut Charts</li>
-            <li>Radar & Polar Area Charts</li>
-          </ul>
-        </div>
-        <div class="p-6 bg-primary-50 rounded-xl">
-          <h3 class="font-heading font-bold text-primary mb-2">Key Features</h3>
-          <ul class="text-gray-600 space-y-1">
-            <li>Millisecond generation time</li>
-            <li>Full Chart.js v4 options</li>
-            <li>99.9% uptime SLA</li>
-            <li>100 free charts/month</li>
-          </ul>
-        </div>
+      <div class="grid gap-6 md:grid-cols-2 mt-8">
+        <FeatureCard title="Frontend Stack" icon="device">
+          <ChipList items={['Next.js 14 / React 18', 'TypeScript / Tailwind CSS', 'AWS Amplify for auth/UI']} />
+        </FeatureCard>
+        <FeatureCard title="Backend Stack" icon="server">
+          <ChipList items={['AWS SAM / Lambda (Node.js 20)', 'API Gateway / Cognito', 'DynamoDB / Stripe']} />
+        </FeatureCard>
+        <FeatureCard title="Chart Types" icon="chart">
+          <CheckList items={['Line & Bar Charts', 'Pie & Doughnut Charts', 'Radar & Polar Area Charts']} />
+        </FeatureCard>
+        <FeatureCard title="Key Features" icon="sparkles">
+          <CheckList items={['Millisecond generation time', 'Full Chart.js v4 options', '99.9% uptime SLA', '100 free charts/month']} />
+        </FeatureCard>
       </div>
     </div>
   </section>

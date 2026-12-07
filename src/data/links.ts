@@ -26,7 +26,7 @@ export const featuredLinks: readonly BioLink[] = [
   {
     title: 'Automate It',
     href: 'https://automate.it.com',
-    description: 'Social media on autopilot. No slop allowed.',
+    description: 'Your social calendar, on autopilot. No slop allowed.',
     external: true,
     icon: 'bolt',
   },

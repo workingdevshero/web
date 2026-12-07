@@ -2,6 +2,8 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Button from '@components/ui/Button.astro';
 import Lightbox from '@components/ui/Lightbox.astro';
+import FeatureCard from '@components/ui/FeatureCard.astro';
+import CheckList from '@components/ui/CheckList.astro';
 ---
 
 <BaseLayout
@@ -84,24 +86,13 @@ import Lightbox from '@components/ui/Lightbox.astro';
         </p>
       </div>
 
-      <div class="grid md:grid-cols-2 gap-6 mt-8">
-        <div class="p-6 bg-primary-50 rounded-xl">
-          <h3 class="font-heading font-bold text-primary mb-2">Technology Stack</h3>
-          <ul class="text-gray-600 space-y-1">
-            <li>Angular</li>
-            <li>Ionic / Capacitor</li>
-            <li>Supabase</li>
-          </ul>
-        </div>
-        <div class="p-6 bg-primary-50 rounded-xl">
-          <h3 class="font-heading font-bold text-primary mb-2">Key Features</h3>
-          <ul class="text-gray-600 space-y-1">
-            <li>Performance Test Administration</li>
-            <li>Photo & Video Attachments</li>
-            <li>Parent Access & Sharing</li>
-            <li>Age/Sex Leaderboards</li>
-          </ul>
-        </div>
+      <div class="grid gap-6 md:grid-cols-2 mt-8">
+        <FeatureCard title="Key Features" icon="sparkles">
+          <CheckList items={['Performance Test Administration', 'Photo & Video Attachments', 'Parent Access & Sharing', 'Age/Sex Leaderboards']} />
+        </FeatureCard>
+        <FeatureCard title="Technology Stack" icon="stack">
+          <CheckList marker="dot" items={['Angular', 'Ionic / Capacitor', 'Supabase']} />
+        </FeatureCard>
       </div>
     </div>
   </section>

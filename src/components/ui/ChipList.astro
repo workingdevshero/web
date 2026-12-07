@@ -1,0 +1,23 @@
+---
+// Tag-style list for FeatureCard: tech stacks, destinations, formats.
+interface Props {
+  items: string[];
+  tone?: 'brand' | 'gray';
+}
+const { items, tone = 'gray' } = Astro.props;
+---
+
+<ul class="flex flex-wrap gap-2">
+  {items.map((item) => (
+    <li
+      class:list={[
+        'px-3 py-1 text-sm',
+        tone === 'brand'
+          ? 'rounded-full bg-primary-50 font-medium text-brand-purple ring-1 ring-primary-100'
+          : 'rounded-md bg-gray-100 text-gray-700',
+      ]}
+    >
+      {item}
+    </li>
+  ))}
+</ul>

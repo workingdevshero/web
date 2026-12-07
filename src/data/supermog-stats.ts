@@ -1,5 +1,5 @@
 /**
- * Supermog's numbers for /portfolio/supermog, read from the fleet's own records on `asOf`:
+ * Supermog's numbers for /portfolio/factory, read from the fleet's own records on `asOf`:
  * the run history, the pull request outcome ledger and the per-step token log, plus GitHub for
  * line counts. To refresh, replace the figures and the date together; the page derives every
  * percentage from these, so nothing else needs editing.
