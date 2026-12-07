@@ -1,0 +1,23 @@
+---
+// The technologies behind a case study, as ruled rows above the page's closing call to action.
+interface Props {
+  rows: readonly (readonly [label: string, items: readonly string[]])[];
+  /** The opposite of the section above it. */
+  background?: 'white' | 'gray';
+}
+const { rows, background = 'gray' } = Astro.props;
+---
+
+<section class:list={['py-16', background === 'gray' ? 'bg-gray-50' : 'bg-white']}>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-2xl font-heading font-bold text-primary mb-6">Built with</h2>
+    <dl class="divide-y divide-gray-200 border-y border-gray-200">
+      {rows.map(([label, items]) => (
+        <div class="grid gap-x-8 gap-y-1 py-4 sm:grid-cols-[11rem_1fr]">
+          <dt class="text-gray-500">{label}</dt>
+          <dd class="font-medium text-gray-800">{items.join(' · ')}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

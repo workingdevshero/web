@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Button from '@components/ui/Button.astro';
+import BuiltWith from '@components/portfolio/BuiltWith.astro';
 import Lightbox from '@components/ui/Lightbox.astro';
 import PostMedia from '@components/blog/PostMedia.astro';
 import { formatCount, formatLarge, mergedTotal, outcomeShares, pullRequestTotal, supermogStats as stats } from '@/data/supermog-stats';
@@ -43,9 +44,6 @@ const spendShare = (value: number) => {
   const percent = Math.round((value / spend.totalUsd) * 100);
   return percent === 0 ? '<1%' : `${percent}%`;
 };
-import FeatureCard from '@components/ui/FeatureCard.astro';
-import CheckList from '@components/ui/CheckList.astro';
-import ChipList from '@components/ui/ChipList.astro';
 ---
 
 <BaseLayout
@@ -117,40 +115,52 @@ import ChipList from '@components/ui/ChipList.astro';
   <section class="section bg-gray-50">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 class="text-3xl font-heading font-bold text-primary mb-6">How a Pull Request Gets Made</h2>
-      <ol class="space-y-4 text-gray-600">
-        <li class="p-6 bg-white rounded-xl shadow-sm">
-          <h3 class="font-heading font-bold text-primary mb-1">1. Start with an issue</h3>
-          <p>Every pull request starts as a GitHub issue. Some come from a person testing an app and reporting a bug. Others come out of a design discussion with a coding assistant. If the work is worth delegating, we hand the issue to the fleet. Sometimes we build the feature ourselves alongside an assistant and use Supermog only for the review and verification steps.</p>
+      <ol class="space-y-8 text-gray-600">
+        <li class="flex gap-5">
+          <span class="w-8 shrink-0 font-heading text-3xl font-bold leading-none text-brand-purple" aria-hidden="true">1</span>
+          <div>
+            <h3 class="font-heading text-lg font-bold text-primary mb-1">Start with an issue</h3>
+            <p>Every pull request starts as a GitHub issue. Some come from a person testing an app and reporting a bug. Others come out of a design discussion with a coding assistant. If the work is worth delegating, we hand the issue to the fleet. Sometimes we build the feature ourselves alongside an assistant and use Supermog only for the review and verification steps.</p>
+          </div>
         </li>
-        <li class="p-6 bg-white rounded-xl shadow-sm">
-          <h3 class="font-heading font-bold text-primary mb-1">2. Write the code</h3>
-          <p>An agent reads the issue, works in a clean checkout, runs the project's tests and opens a pull request.</p>
+        <li class="flex gap-5">
+          <span class="w-8 shrink-0 font-heading text-3xl font-bold leading-none text-brand-purple" aria-hidden="true">2</span>
+          <div>
+            <h3 class="font-heading text-lg font-bold text-primary mb-1">Write the code</h3>
+            <p>An agent reads the issue, works in a clean checkout, runs the project's tests and opens a pull request.</p>
+          </div>
         </li>
-        <li class="p-6 bg-white rounded-xl shadow-sm">
-          <h3 class="font-heading font-bold text-primary mb-1">3. Review it with a second agent</h3>
-          <p>A second agent reads the pull request with fresh eyes. It can run on a different model from the one that wrote the code. The author then answers every review thread and pushes fixes.</p>
+        <li class="flex gap-5">
+          <span class="w-8 shrink-0 font-heading text-3xl font-bold leading-none text-brand-purple" aria-hidden="true">3</span>
+          <div>
+            <h3 class="font-heading text-lg font-bold text-primary mb-1">Review it with a second agent</h3>
+            <p>A second agent reads the pull request with fresh eyes. It can run on a different model from the one that wrote the code. The author then answers every review thread and pushes fixes.</p>
+          </div>
         </li>
-        <li class="p-6 bg-white rounded-xl shadow-sm">
-          <h3 class="font-heading font-bold text-primary mb-1">4. Verify it in the running app</h3>
-          <p>A QA session starts the app from the pull request's code and uses it the way a person would, in a browser, on a phone, in an emulator, or on a Mac, Windows or Linux desktop. Screenshots and a screen recording are posted on the pull request.</p>
+        <li class="flex gap-5">
+          <span class="w-8 shrink-0 font-heading text-3xl font-bold leading-none text-brand-purple" aria-hidden="true">4</span>
+          <div>
+            <h3 class="font-heading text-lg font-bold text-primary mb-1">Verify it in the running app</h3>
+            <p>A QA session starts the app from the pull request's code and uses it the way a person would, in a browser, on a phone, in an emulator, or on a Mac, Windows or Linux desktop. Screenshots and a screen recording are posted on the pull request.</p>
+          </div>
         </li>
-        <li class="p-6 bg-white rounded-xl shadow-sm">
-          <h3 class="font-heading font-bold text-primary mb-1">5. Merge it, or wait for a person</h3>
-          <p>Each repository chooses. A verified pull request either merges itself or waits for a human to read it. When a merge leaves other open pull requests in conflict, the fleet rebases them and verifies them again.</p>
+        <li class="flex gap-5">
+          <span class="w-8 shrink-0 font-heading text-3xl font-bold leading-none text-brand-purple" aria-hidden="true">5</span>
+          <div>
+            <h3 class="font-heading text-lg font-bold text-primary mb-1">Merge it, or wait for a person</h3>
+            <p>Each repository chooses. A verified pull request either merges itself or waits for a human to read it. When a merge leaves other open pull requests in conflict, the fleet rebases them and verifies them again.</p>
+          </div>
         </li>
       </ol>
 
-      <div class="grid gap-6 md:grid-cols-2 mt-8">
-        <FeatureCard title="The Models and Their Roles" icon="sparkles" class="md:col-span-2">
-          <ul class="space-y-2">
-            <li class="flex gap-2"><span class="mt-0.5 text-brand-violet" aria-hidden="true">&#10003;</span><span><strong>Claude</strong> currently does all of the work: it writes the code, reviews it, verifies it and resolves merge conflicts.</span></li>
-            <li class="flex gap-2"><span class="mt-0.5 text-brand-violet" aria-hidden="true">&#10003;</span><span><strong>Grok</strong> was our reviewer for months, with good results. When its usage quotas were cut sharply, we moved that role to Claude from the settings page.</span></li>
-            <li class="flex gap-2"><span class="mt-0.5 text-brand-violet" aria-hidden="true">&#10003;</span><span><strong>No lock-in.</strong> Writing and reviewing can each run on Claude, Grok, Codex or OpenCode, so a change in one provider's limits doesn't stop the factory.</span></li>
-          </ul>
-        </FeatureCard>
-        <FeatureCard title="Technology Stack" icon="stack" class="md:col-span-2">
-          <ChipList items={['Bun and TypeScript', 'Cloudflare Workers and a Durable Object', 'Docker on every agent box', 'Playwright, adb, the Android emulator and the iOS simulator', 'A GitHub App for all of its access']} />
-        </FeatureCard>
+      <h3 class="text-2xl font-heading font-bold text-primary mt-14 mb-4">The Models and Their Roles</h3>
+      <div class="prose prose-lg max-w-none text-gray-600">
+        <p>
+          <strong>Claude</strong> currently does all of the work: it writes the code, reviews it, verifies it and resolves merge conflicts. <strong>Grok</strong> was our reviewer for months, with good results. When its usage quotas were cut sharply, we moved that role to Claude from the settings page.
+        </p>
+        <p>
+          That flexibility is built in. Writing and reviewing can each run on Claude, Grok, Codex or OpenCode, so a change in one provider's limits doesn't stop the factory.
+        </p>
       </div>
     </div>
   </section>
@@ -188,11 +198,9 @@ import ChipList from '@components/ui/ChipList.astro';
         ))}
       </dl>
 
-      <FeatureCard title="The Largest Pull Request" icon="code" class="mt-8">
-        <p class="text-gray-600">
-          "{largest.title}" for <a href="/portfolio/olympia-fitness" class="underline">{largest.project}</a>: {formatCount(largest.linesAdded)} lines added and {formatCount(largest.linesDeleted)} deleted across {formatCount(largest.files)} files, a framework migration delivered as one pull request.
-        </p>
-      </FeatureCard>
+      <p class="mt-8 text-lg text-gray-600">
+        The largest pull request was "{largest.title}" for <a href="/portfolio/olympia-fitness" class="underline">{largest.project}</a>, a framework migration delivered in one go: {formatCount(largest.linesAdded)} lines added and {formatCount(largest.linesDeleted)} deleted across {formatCount(largest.files)} files.
+      </p>
     </div>
   </section>
 
@@ -280,6 +288,17 @@ import ChipList from '@components/ui/ChipList.astro';
       </div>
     </div>
   </section>
+
+  <BuiltWith
+    rows={[
+      ['Core', ['Bun', 'TypeScript']],
+      ['Control plane', ['Cloudflare Workers', 'Durable Objects']],
+      ['Agents', ['Claude Code', 'Grok', 'Codex', 'OpenCode']],
+      ['Agent boxes', ['Docker']],
+      ['Testing', ['Playwright', 'adb', 'Android emulator', 'iOS simulator']],
+      ['GitHub access', ['GitHub App']],
+    ]}
+  />
 
   <!-- CTA Section -->
   <section class="section bg-dark text-white">

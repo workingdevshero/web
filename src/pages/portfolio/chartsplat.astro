@@ -1,10 +1,8 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Button from '@components/ui/Button.astro';
+import BuiltWith from '@components/portfolio/BuiltWith.astro';
 import Lightbox from '@components/ui/Lightbox.astro';
-import FeatureCard from '@components/ui/FeatureCard.astro';
-import CheckList from '@components/ui/CheckList.astro';
-import ChipList from '@components/ui/ChipList.astro';
 ---
 
 <BaseLayout
@@ -83,27 +81,18 @@ import ChipList from '@components/ui/ChipList.astro';
         <p>
           The service offers 99.9% uptime with built-in rate limiting and API key security. Developers can use all Chart.js customization options including colors, fonts, legends, and tooltips. The pay-per-use pricing model includes 100 free charts per month with no credit card required.
         </p>
-        <p>
-          The full-stack TypeScript architecture uses Next.js 14 with React 18 on the frontend and AWS SAM-deployed serverless Lambdas on the backend. Authentication is handled by Amazon Cognito, usage tracking via DynamoDB, and billing through Stripe integration.
-        </p>
-      </div>
-
-      <div class="grid gap-6 md:grid-cols-2 mt-8">
-        <FeatureCard title="Frontend Stack" icon="device">
-          <ChipList items={['Next.js 14 / React 18', 'TypeScript / Tailwind CSS', 'AWS Amplify for auth/UI']} />
-        </FeatureCard>
-        <FeatureCard title="Backend Stack" icon="server">
-          <ChipList items={['AWS SAM / Lambda (Node.js 20)', 'API Gateway / Cognito', 'DynamoDB / Stripe']} />
-        </FeatureCard>
-        <FeatureCard title="Chart Types" icon="chart">
-          <CheckList items={['Line & Bar Charts', 'Pie & Doughnut Charts', 'Radar & Polar Area Charts']} />
-        </FeatureCard>
-        <FeatureCard title="Key Features" icon="sparkles">
-          <CheckList items={['Millisecond generation time', 'Full Chart.js v4 options', '99.9% uptime SLA', '100 free charts/month']} />
-        </FeatureCard>
       </div>
     </div>
   </section>
+
+  <BuiltWith
+    rows={[
+      ['Frontend', ['Next.js 14', 'React 18', 'TypeScript', 'Tailwind CSS', 'AWS Amplify']],
+      ['Backend', ['AWS Lambda', 'Node.js 20', 'API Gateway', 'DynamoDB', 'AWS SAM']],
+      ['Charts', ['Chart.js 4']],
+      ['Accounts and billing', ['Amazon Cognito', 'Stripe']],
+    ]}
+  />
 
   <!-- CTA Section -->
   <section class="section bg-dark text-white">

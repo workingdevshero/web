@@ -1,9 +1,8 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Button from '@components/ui/Button.astro';
+import BuiltWith from '@components/portfolio/BuiltWith.astro';
 import Lightbox from '@components/ui/Lightbox.astro';
-import FeatureCard from '@components/ui/FeatureCard.astro';
-import CheckList from '@components/ui/CheckList.astro';
 ---
 
 <BaseLayout
@@ -100,17 +99,17 @@ import CheckList from '@components/ui/CheckList.astro';
           The app was created using the Cursor IDE and leveraged a variety of AI models including Claude Sonnet, Grok Code Fast, Gemini Pro, and Claude Opus.
         </p>
       </div>
-
-      <div class="grid gap-6 md:grid-cols-2 mt-8">
-        <FeatureCard title="Key Features" icon="sparkles">
-          <CheckList items={['Bible Verse Lookup', 'Favorites & Collections', 'AI Generative Art', 'Social Media Sharing']} />
-        </FeatureCard>
-        <FeatureCard title="Technology Stack" icon="stack">
-          <CheckList marker="dot" items={['Angular / Ionic / Capacitor', 'Supabase', 'AI Image Generator APIs', 'Social Authentication']} />
-        </FeatureCard>
-      </div>
     </div>
   </section>
+
+  <BuiltWith
+    rows={[
+      ['App', ['Angular', 'Ionic', 'Capacitor']],
+      ['Backend', ['Supabase']],
+      ['AI', ['Image generation APIs']],
+      ['Sign-in', ['Social accounts']],
+    ]}
+  />
 
   <!-- CTA Section -->
   <section class="section bg-dark text-white">
