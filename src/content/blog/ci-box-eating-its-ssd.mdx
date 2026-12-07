@@ -8,6 +8,8 @@ tags: ["ci", "github-actions", "self-hosted-runners", "docker", "sqlite", "bun",
 draft: true
 ---
 
+import DiskWritesChart from '../../components/blog/DiskWritesChart.astro';
+
 On the morning of November 23, all 23 open pull requests in [Supermog](/blog/supermog-builds-itself) were stuck. Every one had failed the same `test` check, and the fleet had parked every one as "needs a human". The code in those PRs was fine. The machine running their CI had been writing **1.6 TB a day** to a 1 TB consumer SSD, and the tests were timing out while they waited for the disk.
 
 Our self-hosted CI runs on one box we call sidekick: a 16-core Ryzen 9 9955HX with 60 GB of RAM and a single 1 TB NVMe drive. The night before, an audit had opened about 20 pull requests at once, and all of their CI landed on sidekick together.
@@ -58,7 +60,7 @@ Linux tracks how much each container writes, so we could measure each source:
 | Runner tool bundle | 601 MB per job | The runner's bundled Node.js runtimes were copied into a fresh volume before every job, though they only change when the runner image does. |
 | `bun install` | About 325 MB per job | Dependencies installed into an empty workspace for every job. |
 
-The Supermog service itself was barely a blip: its containers wrote 7 MB in four hours.
+The Supermog service itself was barely a blip: its containers wrote 7 MB in four hours. The coding and QA jobs it starts run in containers of their own, and those write far more.
 
 ## What We Changed 🔧
 
@@ -72,8 +74,6 @@ The rule behind every fix: anything a job writes and then throws away should liv
 - **Tests migrate the schema once and clone it in memory**, with fsync off under `bun test`. That change also speeds up every developer machine that runs the tests. ([supermog#1594](https://github.com/workingdevshero/supermog/pull/1594))
 - **Image jobs stopped doing work nobody used.** Check builds no longer export the image they built, publish jobs keep their BuildKit cache between runs, and a merge that doesn't change what runs on our boxes no longer rolls them out. ([supermog#1617](https://github.com/workingdevshero/supermog/issues/1617), [supermog#1616](https://github.com/workingdevshero/supermog/issues/1616), [supermog#1613](https://github.com/workingdevshero/supermog/issues/1613))
 
-We also moved four repositories to [Bun](https://bun.sh) 1.4.5, the current release line built on Bun's Rust port. That wasn't a disk fix, but it turned up two behavior changes worth knowing about: a recursive `rm` that can't delete something now reports `ENOTEMPTY` where it used to report `EACCES`, and `spawnSync` now waits for the child's stdout to close, the way Node does. The second one exposed a stray `sleep 30` our Android emulator script left behind every time it built a snapshot.
-
 ## Then We Ran Out of RAM 🧠
 
 Moving files to RAM has a catch we found the hard way. A RAM disk inside a container counts against that container's memory limit. Each runner slot was capped at 8 GB, and a job now carried its `/tmp`, its workspace, its tool cache and its own processes inside that cap. Over one day the kernel killed 38 processes for hitting it.
@@ -83,6 +83,8 @@ We raised the cap to 12 GB and cut the box from 16 slots to 12. That held until 
 One job type was eating most of it. [Jest](https://jestjs.io) sizes its worker pool from the CPU cores it can see, and a container limited to 8 CPUs still sees all 32 of the host's threads. So a single frontend test job could start around 31 workers at about half a gigabyte each. Capping Jest at 4 workers under CI fixed that ([automate-it#1622](https://github.com/workingdevshero/automate-it/pull/1622)). We now nudge pull requests 3 or 4 at a time, and the box is back to 12 slots.
 
 ## Results 📉
+
+<DiskWritesChart />
 
 The number we track is disk writes per merged pull request, across every repository whose CI runs on sidekick, so a slow day and a busy day compare fairly.
 
@@ -108,15 +110,20 @@ The biggest single jobs shrank the most:
 
 On November 25, idle hours wrote about half a gigabyte, and the busiest hour so far, with about 12 fleet jobs running, wrote 13 GB with the disk 9% busy. At 6 runner slots, the last batch of Supermog test jobs all passed in 3 to 4 minutes with no timeouts. On the night this started, the same job took 15 to 21 minutes with 7 or 8 running at once, and nearly every run timed out.
 
-## Our Boxes Stopped Taking New Builds for Eight Hours 🔄
+## What's Still Writing 🔎
 
-The machines that run Supermog's jobs update themselves. After each merge, the control plane rolls them onto the new build one at a time: it waits until a box is idle, sends it the new image, and checks that the box comes back on the new build. On November 25, no box updated between 14:58 and 23:16 UTC. Eleven builds merged and reached the control plane in that window, and every box stayed where it was. Nothing alerted us. We found it while checking that an unrelated CI change had taken effect.
+About 14 GB for every merged pull request is still a lot, so on December 6 we measured every container on the box for 25 busy minutes. The box wrote 26 GB:
 
-The rollout picked our MacBook first every time. The MacBook pulled the image, recreated its containers and came back on the old build. After two tries the rollout stopped for the whole fleet, including the three boxes it had never reached. The next merge started a new rollout, which picked the MacBook first again.
+| Source | Written |
+|---|---|
+| CI jobs | 10.6 GB |
+| The fleet's coding and QA jobs | 9.2 GB |
+| Android emulators for QA | 1.3 GB |
+| Everything else, including the Windows VM, Docker and logs | 4.9 GB |
 
-The cause was a merge from that afternoon that folded our two container images into one. On each box, a service called the broker pulls a new image and recreates the containers, and the broker that performs an update comes from the build being replaced. The old broker started a helper from the new image and expected it to run as root. The merged image ran as an unprivileged user, so the helper couldn't read the box's configuration file, and the broker fell back to recreating its own container from the inside. We caught it on a Raspberry Pi: the broker stopped itself halfway through, its replacement was created but never started, and the Pi was left with no broker and could run no jobs.
+Nearly all of the CI writes came from two [Automate It](https://automate.it.com) jobs. The end-to-end tests download Chromium and unpack a database image on every run, and the backend tests unpack their own copy of ffmpeg. The downloads can live in RAM ([ci#34](https://github.com/workingdevshero/ci/issues/34)), and the database image can stay on a Docker slot ([automate-it#1690](https://github.com/workingdevshero/automate-it/issues/1690)).
 
-We pointed the new broker tag back at the previous broker image to get the boxes moving, then fixed both problems. The rollout now skips a box that won't update and carries on with the rest ([supermog#1699](https://github.com/workingdevshero/supermog/pull/1699)). The broker image is a real broker image again, and a broker that can't hand off its own update refuses it and keeps serving ([supermog#1701](https://github.com/workingdevshero/supermog/pull/1701)).
+The fleet's own jobs have the problem we had just fixed in CI. Each one starts in a fresh container, and two Automate It jobs wrote about 3.8 GB apiece. We think most of that is `bun install` starting from an empty package cache, and we're checking that next ([supermog#1752](https://github.com/workingdevshero/supermog/issues/1752)).
 
 ## What We'd Do Differently 🧭
 
@@ -125,5 +132,3 @@ We pointed the new broker tag back at the previous broker image to get the boxes
 - **Count RAM disks as memory.** Moving writes to RAM is cheap until every slot does it at once. Size the slot's memory cap for its RAM disks plus its processes, and size the slot count for the box's total.
 - **Check what each tool thinks the machine is.** Jest, Playwright and most build tools size themselves by the cores they can see, and a container's CPU limit doesn't change that number.
 - **Track one number per unit of work.** Writes per merged PR told us whether a fix worked; raw daily totals mostly told us how busy the day was.
-- **Watch the build each box runs.** Every deploy in those eight hours passed its checks. The number that showed the problem was the build each box reported, and nothing was watching it.
-- **The old version performs the upgrade.** A service that updates itself has to stay compatible with the previous version's updater for one release, down to which user the new image runs as.

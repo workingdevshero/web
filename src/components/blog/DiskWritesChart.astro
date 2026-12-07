@@ -1,0 +1,55 @@
+---
+// Daily writes to sidekick's NVMe drive, from `sar -d`. Used by ci-box-eating-its-ssd.mdx.
+---
+
+<figure class="disk-writes not-prose my-8 rounded-2xl border border-gray-200 bg-white p-4 sm:p-6">
+  <p class="font-semibold text-gray-900">Written to the SSD each day</p>
+  <svg viewBox="0 0 490 278" role="img" aria-label="Column chart of daily SSD writes from November 15 to December 5. Writes peak at 3.3 terabytes on November 22, fall to 651 and 845 gigabytes on November 24 and 25, and stay at 103 gigabytes or less after that.">
+    <line x1="46" x2="474" y1="250.0" y2="250.0" stroke="#9ca3af" />
+    <text x="38" y="255.0" text-anchor="end">0</text>
+    <line x1="46" x2="474" y1="190.0" y2="190.0" stroke="#e5e7eb" />
+    <text x="38" y="195.0" text-anchor="end">1 TB</text>
+    <line x1="46" x2="474" y1="130.0" y2="130.0" stroke="#e5e7eb" />
+    <text x="38" y="135.0" text-anchor="end">2 TB</text>
+    <line x1="46" x2="474" y1="70.0" y2="70.0" stroke="#e5e7eb" />
+    <text x="38" y="75.0" text-anchor="end">3 TB</text>
+    <line x1="229.4" x2="229.4" y1="40" y2="250" stroke="#6b7280" stroke-dasharray="4 4" />
+    <text x="237.4" y="92" class="ink">Nov 24: most</text><text x="237.4" y="110" class="ink">fixes in place</text>
+    <g class="day"><title>Nov 15: 40 GB</title><rect x="46.0" y="40" width="20.4" height="210" fill="transparent" /><path class="bar" d="M49.2 250V248.8Q49.2 247.6 50.4 247.6H62.0Q63.2 247.6 63.2 248.8V250Z" /></g>
+    <text x="56.2" y="270" text-anchor="middle">Nov 15</text>
+    <g class="day"><title>Nov 16: 1.29 TB</title><rect x="66.4" y="40" width="20.4" height="210" fill="transparent" /><path class="bar" d="M69.6 250V176.6Q69.6 172.6 73.6 172.6H79.6Q83.6 172.6 83.6 176.6V250Z" /></g>
+    <g class="day"><title>Nov 17: 570 GB</title><rect x="86.8" y="40" width="20.4" height="210" fill="transparent" /><path class="bar" d="M90.0 250V219.8Q90.0 215.8 94.0 215.8H100.0Q104.0 215.8 104.0 219.8V250Z" /></g>
+    <g class="day"><title>Nov 18: 2.63 TB</title><rect x="107.1" y="40" width="20.4" height="210" fill="transparent" /><path class="bar" d="M110.3 250V96.2Q110.3 92.2 114.3 92.2H120.3Q124.3 92.2 124.3 96.2V250Z" /></g>
+    <g class="day"><title>Nov 19: 1.35 TB</title><rect x="127.5" y="40" width="20.4" height="210" fill="transparent" /><path class="bar" d="M130.7 250V173.0Q130.7 169.0 134.7 169.0H140.7Q144.7 169.0 144.7 173.0V250Z" /></g>
+    <g class="day"><title>Nov 20: 1.99 TB</title><rect x="147.9" y="40" width="20.4" height="210" fill="transparent" /><path class="bar" d="M151.1 250V134.6Q151.1 130.6 155.1 130.6H161.1Q165.1 130.6 165.1 134.6V250Z" /></g>
+    <g class="day"><title>Nov 21: 1.13 TB</title><rect x="168.3" y="40" width="20.4" height="210" fill="transparent" /><path class="bar" d="M171.5 250V186.2Q171.5 182.2 175.5 182.2H181.5Q185.5 182.2 185.5 186.2V250Z" /></g>
+    <g class="day"><title>Nov 22: 3.34 TB</title><rect x="188.7" y="40" width="20.4" height="210" fill="transparent" /><path class="bar" d="M191.9 250V53.6Q191.9 49.6 195.9 49.6H201.9Q205.9 49.6 205.9 53.6V250Z" /></g>
+    <text x="198.9" y="270" text-anchor="middle">Nov 22</text>
+    <text x="198.9" y="42.6" text-anchor="middle" class="ink">3.3 TB</text>
+    <g class="day"><title>Nov 23: 2.26 TB (through early evening)</title><rect x="209.0" y="40" width="20.4" height="210" fill="transparent" /><path class="bar" d="M212.2 250V118.4Q212.2 114.4 216.2 114.4H222.2Q226.2 114.4 226.2 118.4V250Z" /></g>
+    <g class="day"><title>Nov 24: 651 GB</title><rect x="229.4" y="40" width="20.4" height="210" fill="transparent" /><path class="bar" d="M232.6 250V214.9Q232.6 210.9 236.6 210.9H242.6Q246.6 210.9 246.6 214.9V250Z" /></g>
+    <g class="day"><title>Nov 25: 845 GB</title><rect x="249.8" y="40" width="20.4" height="210" fill="transparent" /><path class="bar" d="M253.0 250V203.3Q253.0 199.3 257.0 199.3H263.0Q267.0 199.3 267.0 203.3V250Z" /></g>
+    <g class="day"><title>Nov 26: 47 GB</title><rect x="270.2" y="40" width="20.4" height="210" fill="transparent" /><path class="bar" d="M273.4 250V248.6Q273.4 247.2 274.8 247.2H286.0Q287.4 247.2 287.4 248.6V250Z" /></g>
+    <g class="day"><title>Nov 27: no reading kept</title><rect x="290.6" y="40" width="20.4" height="210" fill="transparent" /><text x="300.8" y="244" text-anchor="middle">–</text></g>
+    <g class="day"><title>Nov 28: 96 GB</title><rect x="311.0" y="40" width="20.4" height="210" fill="transparent" /><path class="bar" d="M314.1 250V247.1Q314.1 244.2 317.0 244.2H325.3Q328.1 244.2 328.1 247.1V250Z" /></g>
+    <g class="day"><title>Nov 29: 47 GB</title><rect x="331.3" y="40" width="20.4" height="210" fill="transparent" /><path class="bar" d="M334.5 250V248.6Q334.5 247.2 335.9 247.2H347.1Q348.5 247.2 348.5 248.6V250Z" /></g>
+    <text x="341.5" y="270" text-anchor="middle">Nov 29</text>
+    <g class="day"><title>Nov 30: 42 GB</title><rect x="351.7" y="40" width="20.4" height="210" fill="transparent" /><path class="bar" d="M354.9 250V248.7Q354.9 247.5 356.2 247.5H367.6Q368.9 247.5 368.9 248.7V250Z" /></g>
+    <g class="day"><title>Dec 1: 66 GB</title><rect x="372.1" y="40" width="20.4" height="210" fill="transparent" /><path class="bar" d="M375.3 250V248.0Q375.3 246.0 377.3 246.0H387.3Q389.3 246.0 389.3 248.0V250Z" /></g>
+    <g class="day"><title>Dec 2: 37 GB</title><rect x="392.5" y="40" width="20.4" height="210" fill="transparent" /><path class="bar" d="M395.7 250V248.9Q395.7 247.8 396.8 247.8H408.6Q409.7 247.8 409.7 248.9V250Z" /></g>
+    <g class="day"><title>Dec 3: 14 GB</title><rect x="412.9" y="40" width="20.4" height="210" fill="transparent" /><path class="bar" d="M416.0 250V249.2Q416.0 248.5 416.8 248.5H429.3Q430.0 248.5 430.0 249.2V250Z" /></g>
+    <g class="day"><title>Dec 4: 8 GB</title><rect x="433.2" y="40" width="20.4" height="210" fill="transparent" /><path class="bar" d="M436.4 250V249.2Q436.4 248.5 437.2 248.5H449.7Q450.4 248.5 450.4 249.2V250Z" /></g>
+    <g class="day"><title>Dec 5: 103 GB</title><rect x="453.6" y="40" width="20.4" height="210" fill="transparent" /><path class="bar" d="M456.8 250V246.9Q456.8 243.8 459.9 243.8H467.7Q470.8 243.8 470.8 246.9V250Z" /></g>
+    <text x="463.8" y="270" text-anchor="middle">Dec 5</text>
+    <text x="471.8" y="235.8" text-anchor="end" class="ink">103 GB</text>
+  </svg>
+  <figcaption class="mt-2 text-sm text-gray-600">We also merged far fewer pull requests after November 26, so the table below compares writes per pull request. There is no reading for November 27, and November 23's stops in the early evening.</figcaption>
+</figure>
+
+<style>
+  .disk-writes svg { display: block; width: 100%; height: auto; }
+  .disk-writes text { font-size: 14px; fill: #6b7280; }
+  .disk-writes text.ink { fill: #1f2937; font-weight: 600; }
+  .disk-writes .bar { fill: #7c3aed; }
+  .disk-writes .day:hover .bar { fill: #5b21b6; }
+</style>
