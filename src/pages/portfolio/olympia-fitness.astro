@@ -4,11 +4,31 @@ import Button from '@components/ui/Button.astro';
 import Lightbox from '@components/ui/Lightbox.astro';
 import FeatureCard from '@components/ui/FeatureCard.astro';
 import CheckList from '@components/ui/CheckList.astro';
+import { growthMultiple, olympiaStats as stats } from '@/data/olympia-stats';
+import { formatCount } from '@/data/supermog-stats';
+
+const headline = [
+  { value: formatCount(stats.results), label: 'test results recorded' },
+  { value: formatCount(stats.athletes), label: 'athletes tested' },
+  { value: formatCount(stats.kindsOfTests), label: 'kinds of tests' },
+  { value: growthMultiple(), label: 'as many results recorded as in the same months last year' },
+];
+
+const improvedShare = Math.round((stats.retested.improvedOnMost / stats.retested.athletes) * 100);
+const largestChange = Math.max(...stats.changes.map((change) => change.percent));
+
+// Made-up values for the illustration; no athlete's results.
+const sampleSheet = [
+  ['Broad jump', '72 in'],
+  ['Vertical jump', '18.5 in'],
+  ['10-yard sprint', '1.94 s'],
+];
+const unsureTest = '10-yard sprint';
 ---
 
 <BaseLayout
   title="Olympia Fitness - Case Study"
-  description="A comprehensive fitness tracking application with AI-powered workout recommendations."
+  description="Olympia Fitness moved its athlete testing from paper to an app we built for iOS and Android. Trainers photograph old test sheets, and AI fills in the results for them to check."
 >
   <!-- Hero Section -->
   <section class="section bg-gradient-to-br from-blue-700 to-blue-900 text-white">
@@ -27,6 +47,17 @@ import CheckList from '@components/ui/CheckList.astro';
           A performance tracking application for CSCS trainers to administer tests, track athlete progress, and share results with parents.
         </p>
       </div>
+      <dl class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
+        {headline.map((item) => (
+          <div class="flex flex-col rounded-2xl bg-white/10 p-6 backdrop-blur-sm">
+            <dt class="mt-1 text-sm text-white/80">{item.label}</dt>
+            <dd class="order-first text-3xl md:text-4xl font-heading font-bold">{item.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="mt-4 text-sm text-white/70">
+        As of December 6, 2026. Growth compares July 1 to December 6 in 2025 and 2026, without the older paper results.
+      </p>
     </div>
   </section>
 
@@ -88,12 +119,104 @@ import CheckList from '@components/ui/CheckList.astro';
 
       <div class="grid gap-6 md:grid-cols-2 mt-8">
         <FeatureCard title="Key Features" icon="sparkles">
-          <CheckList items={['Performance Test Administration', 'Photo & Video Attachments', 'Parent Access & Sharing', 'Age/Sex Leaderboards']} />
+          <CheckList items={['Performance Test Administration', 'Paper Test Sheet Photo Import', 'Photo & Video Attachments', 'Parent Access & Sharing', 'Age/Sex Leaderboards']} />
         </FeatureCard>
         <FeatureCard title="Technology Stack" icon="stack">
-          <CheckList marker="dot" items={['Angular', 'Ionic / Capacitor', 'Supabase']} />
+          <CheckList marker="dot" items={['Angular', 'Ionic / Capacitor', 'Supabase', 'Grok vision model']} />
         </FeatureCard>
       </div>
+    </div>
+  </section>
+
+  <!-- Paper to app -->
+  <section class="section bg-gray-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-heading font-bold text-primary mb-6">From Paper to App, One Photo at a Time</h2>
+      <p class="text-lg text-gray-600">
+        Olympia had years of results on paper, and typing in every sheet would have taken trainers away from training. So we taught the app to read them.
+      </p>
+
+      <ol class="grid gap-8 md:grid-cols-3 md:gap-6 mt-10">
+        <li class="flex flex-col">
+          <div class="flex h-56 items-center justify-center" aria-hidden="true">
+            <div class="w-48 -rotate-3 rounded bg-white p-4 shadow-lg ring-1 ring-gray-200">
+              <p class="border-b-2 border-gray-300 pb-1 text-xs font-bold text-gray-700">Performance Testing</p>
+              {sampleSheet.map(([test, value]) => (
+                <p class="flex items-baseline justify-between border-b border-dotted border-gray-300 py-2">
+                  <span class="text-xs text-gray-500">{test}</span>
+                  <span class="handwriting text-blue-800">{value}</span>
+                </p>
+              ))}
+            </div>
+          </div>
+          <h3 class="mt-4 font-heading text-xl font-bold text-primary">1. Snap a photo</h3>
+          <p class="mt-1 text-gray-600">A trainer photographs the front and back of a paper test sheet.</p>
+        </li>
+
+        <li class="flex flex-col">
+          <div class="flex h-56 items-center justify-center" aria-hidden="true">
+            <div class="w-48 rounded-xl bg-dark p-4 font-mono text-xs leading-6 text-gray-300 shadow-lg">
+              {sampleSheet.map(([test, value]) => (
+                <p class="flex justify-between gap-2"><span>{test}</span><span class={test === unsureTest ? 'text-amber-300' : 'text-green-400'}>{value}</span></p>
+              ))}
+              <p class="mt-2 border-t border-white/20 pt-2 text-amber-300">1 value to check</p>
+            </div>
+          </div>
+          <h3 class="mt-4 font-heading text-xl font-bold text-primary">2. AI reads the sheet</h3>
+          <p class="mt-1 text-gray-600">Grok's vision model picks out handwritten scores, checked boxes and circled numbers, and flags anything it isn't sure of.</p>
+        </li>
+
+        <li class="flex flex-col">
+          <div class="flex h-56 items-center justify-center" aria-hidden="true">
+            <div class="w-48 rounded-2xl bg-white p-4 shadow-lg ring-1 ring-gray-200">
+              {sampleSheet.map(([test, value]) => (
+                <p class:list={['mb-2 flex items-baseline justify-between rounded-lg px-2 py-1.5 text-xs', test === unsureTest ? 'bg-amber-50 ring-1 ring-amber-400' : 'bg-gray-50']}>
+                  <span class="text-gray-500">{test}</span><span class="font-semibold text-gray-800">{value}</span>
+                </p>
+              ))}
+              <p class="rounded-lg bg-blue-700 py-2 text-center text-xs font-semibold text-white">Submit</p>
+            </div>
+          </div>
+          <h3 class="mt-4 font-heading text-xl font-bold text-primary">3. The trainer approves</h3>
+          <p class="mt-1 text-gray-600">The form arrives filled in. The trainer checks it, fixes what needs fixing, and saves.</p>
+        </li>
+      </ol>
+
+      <p class="mt-10 border-l-4 border-blue-700 pl-6 text-xl text-gray-700">
+        Trainers have now brought <strong class="text-primary">{formatCount(stats.olderResults.total)} older results</strong> into the app, some from as far back as {stats.olderResults.oldestYear}. They've added {formatCount(stats.olderResults.sincePhotoUpload)} of those since photo upload launched in spring 2026.
+      </p>
+    </div>
+  </section>
+
+  <!-- Athlete progress -->
+  <section class="section bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-10 md:grid-cols-5 md:items-center">
+      <div class="md:col-span-2">
+        <h2 class="text-3xl font-heading font-bold text-primary mb-6">Progress Athletes Can See</h2>
+        <p class="text-6xl font-heading font-bold text-blue-700">{improvedShare}%</p>
+        <p class="mt-2 text-lg text-gray-600">
+          of retested athletes improved on most of their tests: {stats.retested.improvedOnMost} of {stats.retested.athletes}.
+        </p>
+      </div>
+      <div class="md:col-span-3">
+        <h3 class="font-heading font-bold text-primary mb-4">Typical Change, First Test to Latest</h3>
+        <dl class="space-y-5">
+          {stats.changes.map((change) => (
+            <div>
+              <div class="flex items-baseline justify-between gap-4">
+                <dt class="text-gray-700">{change.test} <span class="text-sm text-gray-500">({change.athletes} athletes)</span></dt>
+                <dd class="whitespace-nowrap font-semibold text-primary">{change.percent}% {change.label}</dd>
+              </div>
+              <div class="mt-1 h-3 overflow-hidden rounded-full bg-gray-100" aria-hidden="true">
+                <div class="h-full rounded-full bg-blue-700" style={`width:${(change.percent / largestChange) * 100}%`}></div>
+              </div>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <p class="text-sm text-gray-500 md:col-span-5">
+        Compares each athlete's first and latest scores, taken at least 60 days apart. Typical change is the median. Most Olympia athletes are under 18 and still growing, which likely explains some of the gains.
+      </p>
     </div>
   </section>
 
@@ -119,3 +242,9 @@ import CheckList from '@components/ui/CheckList.astro';
 
   <Lightbox />
 </BaseLayout>
+
+<style>
+  .handwriting {
+    font-family: 'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive;
+  }
+</style>
