@@ -274,18 +274,6 @@ const spendShare = (value: number) => {
       <p class="mt-3 text-sm text-gray-500 text-center">
         Ninety minutes of assembly in sixty seconds. The Pis moved into Pironman 5 cases for NVMe storage and cooling. <a href="/blog/pironman-build-timelapse" class="underline">How the timelapse was made</a>.
       </p>
-
-      <h3 class="text-2xl font-heading font-bold text-primary mt-12 mb-4">The Dashboard</h3>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-        <img src="/images/blog/supermog-dash/activity.webp" alt="Supermog's activity page, with jobs moving through the develop, QA and release lanes" class="rounded-2xl shadow-lg cursor-pointer hover:opacity-90 transition-opacity lightbox-img" />
-        <img src="/images/blog/supermog-dash/box-hardware.webp" alt="One agent box's hardware page: power, temperature and memory" class="rounded-2xl shadow-lg cursor-pointer hover:opacity-90 transition-opacity lightbox-img" />
-      </div>
-
-      <div class="flex flex-wrap justify-center gap-4 mt-10">
-        <a href="/blog/supermog-builds-itself" class="inline-flex items-center gap-2 px-6 py-3 bg-indigo-700 text-white rounded-lg hover:bg-indigo-800 transition-colors font-semibold">
-          Read the full story
-        </a>
-      </div>
     </div>
   </section>
 
@@ -299,6 +287,23 @@ const spendShare = (value: number) => {
       ['GitHub access', ['GitHub App']],
     ]}
   />
+
+  <!-- Dashboard -->
+  <section class="section bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-heading font-bold text-primary mb-6">The Dashboard</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+        <img src="/images/blog/supermog-dash/activity.webp" alt="Supermog's activity page, with jobs moving through the develop, QA and release lanes" class="rounded-2xl shadow-lg cursor-pointer hover:opacity-90 transition-opacity lightbox-img" />
+        <img src="/images/blog/supermog-dash/box-hardware.webp" alt="One agent box's hardware page: power, temperature and memory" class="rounded-2xl shadow-lg cursor-pointer hover:opacity-90 transition-opacity lightbox-img" />
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-4 mt-10">
+        <a href="/blog/supermog-builds-itself" class="inline-flex items-center gap-2 px-6 py-3 bg-indigo-700 text-white rounded-lg hover:bg-indigo-800 transition-colors font-semibold">
+          Read the full story
+        </a>
+      </div>
+    </div>
+  </section>
 
   <!-- CTA Section -->
   <section class="section bg-dark text-white">

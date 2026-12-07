@@ -93,10 +93,10 @@ describe('Automate It case study', () => {
 describe('portfolio case studies', () => {
   const pages = ['automate-it', 'chartsplat', 'hey-bible', 'markydowny', 'mcp-servers-for-revit', 'olympia-fitness', 'factory', 'wdh-sh'];
 
-  it.each(pages)('%s lists its technologies just above the call to action, with no feature cards', (name) => {
+  it.each(pages)('%s lists its technologies near the end, with no feature cards', (name) => {
     const page = repoFile(`src/pages/portfolio/${name}.astro`);
     expect(page).toContain("import BuiltWith from '@components/portfolio/BuiltWith.astro'");
-    expect(page).toMatch(/<BuiltWith[^>]*\n    rows=\{\[[\s\S]+?\]\}\n  \/>\n\n  <!-- CTA Section -->/);
+    expect(page).toMatch(/<BuiltWith[^>]*\n    rows=\{\[[\s\S]+?\]\}\n  \/>\n\n  <!-- (?:CTA Section|Dashboard) -->/);
     expect(page).not.toContain('FeatureCard');
   });
 
