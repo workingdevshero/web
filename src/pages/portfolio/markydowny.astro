@@ -1,9 +1,8 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Button from '@components/ui/Button.astro';
+import BuiltWith from '@components/portfolio/BuiltWith.astro';
 import Lightbox from '@components/ui/Lightbox.astro';
-import FeatureCard from '@components/ui/FeatureCard.astro';
-import CheckList from '@components/ui/CheckList.astro';
 ---
 
 <BaseLayout
@@ -101,23 +100,24 @@ import CheckList from '@components/ui/CheckList.astro';
           <strong>Tabs, the macOS way.</strong> Documents open as native window tabs in the macOS app. Open several files at once and you get one window with a tab per file, or open all of a dropped folder's files as tabs. Drag a tab out to its own window or into another one, and merge windows from the Window menu.
         </p>
         <p>
-          <strong>An editor that only changes what you change.</strong> A pencil button switches any document into an editor built on CodeMirror 6, with markdown as the only document model. Rich mode shows formatting in place and reveals the markdown syntax on the line you're editing. Markdown mode shows the raw source. A toolbar and keyboard shortcuts handle formatting in both, and saving writes back only the bytes you edited. The macOS app saves in place, and so do Chrome and Edge for a file opened with the file picker; Safari and Firefox download the file.
+          <strong>An editor that only changes what you change.</strong> A pencil button switches any document into an editor built on CodeMirror 6, with markdown as the only document model. Rich mode shows formatting in place and reveals the markdown syntax on the line you're editing. Markdown mode shows the raw source. There's a split view too, along with find and replace. A toolbar and keyboard shortcuts handle formatting in both, and saving writes back only the bytes you edited. The macOS app saves in place, and so do Chrome and Edge for a file opened with the file picker; Safari and Firefox download the file.
         </p>
         <p>
           The website is still pure HTML, CSS and JavaScript with no build step, and works offline after the first load. The macOS app wraps the same code with Tauri and adds crash reporting with BugSplat.
         </p>
       </div>
-
-      <div class="grid gap-6 md:grid-cols-2 mt-8">
-        <FeatureCard title="Key Features" icon="sparkles">
-          <CheckList items={['Drag-and-drop files & folders', 'Live reload with change highlighting', 'Watch Claude Code edit in real time', 'A live board of every Claude Code session (markychecky)', 'Native macOS window tabs', 'Rich and Markdown editing modes', 'Formatting toolbar, split view, find & replace', 'Relative image path resolution', 'Works offline']} />
-        </FeatureCard>
-        <FeatureCard title="Technology Stack" icon="stack">
-          <CheckList marker="dot" items={['HTML / CSS / JavaScript', 'marked.js for parsing', 'CodeMirror 6 for editing', 'Tauri 2 and Rust for the macOS app', 'File API for drag-and-drop', 'File System Access API in Chromium browsers', 'BugSplat crash reporting', 'Static hosting (no server)']} />
-        </FeatureCard>
-      </div>
     </div>
   </section>
+
+  <BuiltWith
+    rows={[
+      ['Website', ['HTML', 'CSS', 'JavaScript', 'Static hosting']],
+      ['Markdown', ['marked.js', 'CodeMirror 6']],
+      ['Files', ['File API', 'File System Access API']],
+      ['macOS app', ['Tauri 2', 'Rust']],
+      ['Crash reporting', ['BugSplat']],
+    ]}
+  />
 
   <!-- CTA Section -->
   <section class="section bg-dark text-white">

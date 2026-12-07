@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { socialLinks } from './social';
@@ -74,14 +74,6 @@ describe('Automate It case study', () => {
     for (const image of images) expect(() => repoFile(`public${image}`)).not.toThrow();
   });
 
-  it('shows the four feature cards with the shared FeatureCard component', () => {
-    expect(page).toContain("import FeatureCard from '@components/ui/FeatureCard.astro'");
-    for (const title of ['Publishing', 'The Review Gate', 'Agents', 'Platform']) {
-      expect(page).toContain(`<FeatureCard title="${title}"`);
-    }
-    expect(page).not.toContain('bg-primary-50 rounded-xl');
-  });
-
   it('uses the current Automate It tagline everywhere it appears', () => {
     const surfaces = [
       page,
@@ -101,20 +93,16 @@ describe('Automate It case study', () => {
 describe('portfolio case studies', () => {
   const pages = ['automate-it', 'chartsplat', 'hey-bible', 'markydowny', 'mcp-servers-for-revit', 'olympia-fitness', 'factory', 'wdh-sh'];
 
-  it.each(pages)('%s uses the shared FeatureCard instead of the old flat boxes', (name) => {
+  it.each(pages)('%s lists its technologies near the end, with no feature cards', (name) => {
     const page = repoFile(`src/pages/portfolio/${name}.astro`);
-    expect(page).toContain("import FeatureCard from '@components/ui/FeatureCard.astro'");
-    expect(page).toContain('<FeatureCard title=');
-    expect(page).not.toContain('bg-primary-50 rounded-xl');
+    expect(page).toContain("import BuiltWith from '@components/portfolio/BuiltWith.astro'");
+    expect(page).toMatch(/<BuiltWith[^>]*\n    rows=\{\[[\s\S]+?\]\}\n  \/>\n\n  <!-- (?:CTA Section|Dashboard) -->/);
+    expect(page).not.toContain('FeatureCard');
   });
 
-  it('keeps every card icon defined in FeatureCard', () => {
-    const card = repoFile('src/components/ui/FeatureCard.astro');
-    for (const name of pages) {
-      for (const [, icon] of repoFile(`src/pages/portfolio/${name}.astro`).matchAll(/<FeatureCard[^>]*icon="([^"]+)"/g)) {
-        expect(card).toMatch(new RegExp(`\\n  ${icon}: '`));
-      }
-    }
+  it('covers every case study', () => {
+    const files = readdirSync(fileURLToPath(new URL('../pages/portfolio', import.meta.url))).filter((file) => file !== 'index.astro');
+    expect(files.map((file) => file.replace('.astro', '')).sort()).toEqual([...pages].sort());
   });
 });
 

@@ -1,10 +1,8 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Button from '@components/ui/Button.astro';
+import BuiltWith from '@components/portfolio/BuiltWith.astro';
 import Lightbox from '@components/ui/Lightbox.astro';
-import FeatureCard from '@components/ui/FeatureCard.astro';
-import CheckList from '@components/ui/CheckList.astro';
-import ChipList from '@components/ui/ChipList.astro';
 
 const tools = [
   ['files', 'up to 5GB transfers', '$0.001–$0.10'],
@@ -134,32 +132,16 @@ const tools = [
         </p>
       </div>
 
-      <div class="grid gap-6 md:grid-cols-2 mt-8">
-        <FeatureCard title="Platform" icon="server">
-          <ChipList items={['Cloudflare Workers (one per service)', 'Workers KV & R2 storage', 'Astro marketing + docs site', 'TypeScript monorepo (Turborepo + Bun)']} />
-        </FeatureCard>
-        <FeatureCard title="Payments &amp; Protocol" icon="currency">
-          <ChipList items={['x402 v2 (HTTP 402 + EIP-3009)', 'USDC on Base mainnet', 'Coinbase x402 facilitator', 'Shared x402 middleware package']} />
-        </FeatureCard>
-        <FeatureCard title="The Tools" icon="terminal">
-          <dl class="divide-y divide-gray-100">
-            {tools.map(([name, what, price]) => (
-              <div class="flex items-baseline justify-between gap-4 py-2 first:pt-0 last:pb-0">
-                <dt><code class="font-semibold text-brand-purple">{name}</code> <span class="text-gray-600">{what}</span></dt>
-                <dd class="whitespace-nowrap font-mono text-sm text-gray-500">{price}</dd>
-              </div>
-            ))}
-          </dl>
-        </FeatureCard>
-        <FeatureCard title="Discovery &amp; Ops" icon="search">
-          <ul class="space-y-2">
-            <li class="flex gap-2"><span class="mt-0.5 text-brand-violet" aria-hidden="true">&#10003;</span><span><code>/.well-known/x402</code> manifest</span></li>
-            <li class="flex gap-2"><span class="mt-0.5 text-brand-violet" aria-hidden="true">&#10003;</span><span>Per-service OpenAPI 3.1 specs</span></li>
-            <li class="flex gap-2"><span class="mt-0.5 text-brand-violet" aria-hidden="true">&#10003;</span><span>x402 Bazaar discovery extension</span></li>
-            <li class="flex gap-2"><span class="mt-0.5 text-brand-violet" aria-hidden="true">&#10003;</span><span>Paid feedback &amp; support → Linear</span></li>
-          </ul>
-        </FeatureCard>
-      </div>
+      <h3 class="text-2xl font-heading font-bold text-primary mt-12 mb-4">The Tools</h3>
+      <dl class="divide-y divide-gray-200 border-y border-gray-200">
+        {tools.map(([name, what, price]) => (
+          <div class="flex items-baseline justify-between gap-4 py-3">
+            <dt><code class="font-semibold text-brand-purple">{name}</code> <span class="ml-2 text-gray-600">{what}</span></dt>
+            <dd class="whitespace-nowrap font-mono text-sm text-gray-500">{price}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="mt-4 text-gray-600">Agents can also pay to send feedback or ask for support, and each request lands in Linear.</p>
     </div>
   </section>
 
@@ -173,8 +155,8 @@ const tools = [
           with a protocol that's still taking shape. A few of the takeaways:
         </p>
       </div>
-      <div class="grid md:grid-cols-2 gap-6 mt-8">
-        <div class="p-6 bg-white rounded-xl shadow-sm">
+      <div class="grid md:grid-cols-2 gap-x-10 gap-y-8 mt-8">
+        <div class="border-t border-gray-300 pt-5">
           <h3 class="font-heading font-bold text-primary mb-2">One wallet beats N accounts</h3>
           <p class="text-gray-600">
             The single biggest unlock: an agent with one funded wallet can use
@@ -182,7 +164,7 @@ const tools = [
             dashboard sprawl — provisioning collapses to "send USDC."
           </p>
         </div>
-        <div class="p-6 bg-white rounded-xl shadow-sm">
+        <div class="border-t border-gray-300 pt-5">
           <h3 class="font-heading font-bold text-primary mb-2">Discovery is fragmented</h3>
           <p class="text-gray-600">
             There's no single x402 registry yet — it's a mix of crawlers, a DNS
@@ -190,7 +172,7 @@ const tools = [
             across all of them from one source-of-truth registry.
           </p>
         </div>
-        <div class="p-6 bg-white rounded-xl shadow-sm">
+        <div class="border-t border-gray-300 pt-5">
           <h3 class="font-heading font-bold text-primary mb-2">Mainnet ≠ testnet wiring</h3>
           <p class="text-gray-600">
             The default public facilitator is testnet-only; Base mainnet needs
@@ -199,7 +181,7 @@ const tools = [
             surface with real money.
           </p>
         </div>
-        <div class="p-6 bg-white rounded-xl shadow-sm">
+        <div class="border-t border-gray-300 pt-5">
           <h3 class="font-heading font-bold text-primary mb-2">Idempotency must live outside the paywall</h3>
           <p class="text-gray-600">
             Verify is free; settle is the on-chain write. We settle only on a 2xx,
@@ -211,6 +193,16 @@ const tools = [
       </div>
     </div>
   </section>
+
+  <BuiltWith background="white"
+    rows={[
+      ['Platform', ['Cloudflare Workers', 'Workers KV', 'R2']],
+      ['Payments', ['x402 v2', 'USDC on Base', 'Coinbase x402 facilitator']],
+      ['Discovery', ['OpenAPI 3.1', 'x402 Bazaar']],
+      ['Site and docs', ['Astro']],
+      ['Codebase', ['TypeScript', 'Turborepo', 'Bun']],
+    ]}
+  />
 
   <!-- CTA Section -->
   <section class="section bg-dark text-white">

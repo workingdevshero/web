@@ -1,25 +1,15 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Button from '@components/ui/Button.astro';
+import BuiltWith from '@components/portfolio/BuiltWith.astro';
 import Lightbox from '@components/ui/Lightbox.astro';
-import FeatureCard from '@components/ui/FeatureCard.astro';
-import CheckList from '@components/ui/CheckList.astro';
-import ChipList from '@components/ui/ChipList.astro';
 
 const destinations = ['X', 'LinkedIn', 'Instagram', 'Facebook', 'Threads', 'Bluesky', 'YouTube', 'TikTok', 'Google Business Profile', 'Discord', 'Ghost', 'RSS & podcast feeds'];
 const formats = ['Posts', 'Threads', 'Stories', 'Carousels', 'Articles', 'Podcasts'];
-const reviewPoints = [
-  'Every draft waits in one review queue',
-  'Swipe to approve or reject, on web or mobile',
-  'Administrator, reviewer & viewer roles, so clients can sign off',
-  'Recurring automations go through the same review',
-];
-const platform = [
-  ['Apps', 'Expo / React Native for web, iOS & Android'],
-  ['Backend', 'Bun + Express API & agent worker'],
-  ['Generation', 'Built-in text, image, speech, music & video'],
-  ['Infrastructure', 'Postgres (Drizzle), S3-compatible storage, Clerk, Stripe'],
-];
+const publishing = [
+  ['Destinations', destinations],
+  ['Formats', formats],
+] as const;
 ---
 
 <BaseLayout
@@ -134,59 +124,25 @@ const platform = [
           the social account credentials stay inside Automate It, so an agent
           can't publish anything a person hasn't approved.
         </p>
+        <p>
+          Administrator, reviewer and viewer roles let clients sign off on
+          their own posts, on the web or on a phone. A viewer's API key can't
+          approve a draft or skip review, and every agent action is logged.
+          Text, image, speech, music and video generation are built in.
+        </p>
       </div>
     </div>
 
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
-      <div class="grid gap-6 md:grid-cols-2">
-        <FeatureCard title="Publishing" icon="send">
-          <p class="mb-4">One approved draft goes out to every destination you connect.</p>
-          <ChipList tone="brand" items={destinations} />
-          <p class="mt-5 mb-2 text-xs font-semibold uppercase tracking-wider text-gray-400">Formats</p>
-          <ChipList items={formats} />
-        </FeatureCard>
-
-        <FeatureCard title="The Review Gate" icon="shield">
-          <div class="mb-5 rounded-xl bg-gray-50 p-3 ring-1 ring-gray-200" aria-hidden="true">
-            <div class="mb-3 flex items-center gap-2">
-              <span class="h-2 w-2 rounded-full bg-accent"></span>
-              <span class="text-xs font-semibold text-gray-500">LinkedIn post · Needs review</span>
-            </div>
-            <div class="mb-1.5 h-2 w-full rounded bg-gray-200"></div>
-            <div class="mb-3 h-2 w-2/3 rounded bg-gray-200"></div>
-            <div class="flex gap-2 text-xs font-semibold">
-              <span class="flex-1 rounded-lg bg-white py-1.5 text-center text-gray-500 ring-1 ring-gray-200">&larr; Reject</span>
-              <span class="flex-1 rounded-lg bg-brand-gradient py-1.5 text-center text-white">Approve &rarr;</span>
-            </div>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
+      <h3 class="text-2xl font-heading font-bold text-primary mb-4">Where It Publishes</h3>
+      <dl class="space-y-4 text-lg">
+        {publishing.map(([label, items]) => (
+          <div>
+            <dt class="font-semibold text-primary">{label}</dt>
+            <dd class="text-gray-600">{items.join(' · ')}</dd>
           </div>
-          <CheckList items={reviewPoints} />
-        </FeatureCard>
-
-        <FeatureCard title="Agents" icon="terminal">
-          <ul class="space-y-2 mb-5">
-            <li>Remote MCP for Claude Code, Codex, Grok Build &amp; Cursor</li>
-            <li><code class="text-brand-purple">ait</code> CLI &amp; ClawHub skill for OpenClaw, Hermes &amp; others</li>
-          </ul>
-          <div class="rounded-xl bg-dark p-4 font-mono text-sm">
-            <p class="mb-2 text-xs uppercase tracking-wider text-gray-500">Scoped API keys</p>
-            <p class="text-green-400">&#10003; tasks:write</p>
-            <p class="text-green-400">&#10003; content:write</p>
-            <p class="text-green-400">&#10003; tasks:read</p>
-          </div>
-          <p class="mt-4 text-sm text-gray-500">Viewer-role keys can&apos;t approve or skip review, and every agent action is logged.</p>
-        </FeatureCard>
-
-        <FeatureCard title="Platform" icon="stack">
-          <dl class="space-y-4">
-            {platform.map(([label, value]) => (
-              <div>
-                <dt class="text-xs font-semibold uppercase tracking-wider text-gray-400">{label}</dt>
-                <dd class="mt-1 text-gray-700">{value}</dd>
-              </div>
-            ))}
-          </dl>
-        </FeatureCard>
-      </div>
+        ))}
+      </dl>
     </div>
   </section>
 
@@ -213,6 +169,16 @@ const platform = [
       </div>
     </div>
   </section>
+
+  <BuiltWith background="white"
+    rows={[
+      ['Apps', ['Expo', 'React Native', 'iOS, Android and web']],
+      ['Backend', ['Bun', 'Express']],
+      ['Agents', ['Remote MCP server', 'ait CLI']],
+      ['Infrastructure', ['Postgres', 'Drizzle', 'S3-compatible storage']],
+      ['Services', ['Clerk', 'Stripe']],
+    ]}
+  />
 
   <!-- CTA Section -->
   <section class="section bg-dark text-white">
