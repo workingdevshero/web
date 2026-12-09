@@ -45,7 +45,7 @@ describe('service lineup', () => {
   it.each(lists)('%s lists AI Automations, Full-Stack Development, Software Factory and Consulting in that order', (path) => {
     const source = readFileSync(repoFile(path), 'utf8');
     const hrefs = [...source.matchAll(/href: '(\/services\/[^']+)'/g)].map((m) => m[1]);
-    expect(hrefs).toEqual(['/services/automations', '/services/full-stack', '/services/software-factory', '/services/consulting']);
+    expect(hrefs).toEqual(['/services/automations', '/services/full-stack', '/services/factory', '/services/consulting']);
   });
 
   it.each(['operations-ai', 'custom-automations'])('merges /services/%s into /services/automations with a redirect', (slug) => {
@@ -65,7 +65,7 @@ describe('service lineup', () => {
   });
 
   it('gives the Software Factory a services page that links its case study', () => {
-    const page = readFileSync(repoFile('src/pages/services/software-factory.astro'), 'utf8');
+    const page = readFileSync(repoFile('src/pages/services/factory.astro'), 'utf8');
     expect(page).toContain('title="Software Factory"');
     expect(page).toContain('href="/portfolio/factory"');
     expect(existsSync(repoFile('public/images/blog/pironman-fleet.jpg'))).toBe(true);
@@ -73,7 +73,7 @@ describe('service lineup', () => {
 });
 
 describe('service pages', () => {
-  const pages = ['automations', 'full-stack', 'software-factory', 'consulting'].map(
+  const pages = ['automations', 'full-stack', 'factory', 'consulting'].map(
     (slug) => [slug, readFileSync(repoFile(`src/pages/services/${slug}.astro`), 'utf8')] as const,
   );
 

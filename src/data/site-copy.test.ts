@@ -105,7 +105,7 @@ describe('navigation', () => {
 describe('contact form', () => {
   it('offers every service listed on the site', () => {
     const contact = repoFile('src/pages/contact.astro');
-    for (const value of ['automations', 'full-stack', 'software-factory', 'consulting']) {
+    for (const value of ['automations', 'full-stack', 'factory', 'consulting']) {
       expect(contact).toContain(`<option value="${value}">`);
     }
   });
