@@ -162,7 +162,7 @@ describe('renderLlmsTxt', () => {
 
     expect(headings).toEqual(['Services', 'Case Studies', 'Blog', 'Optional']);
     expect(txt).toContain(
-      '- [All Services](https://workingdevshero.com/services/): AI automations, full-stack development, software factories, and consulting'
+      '- [All Services](https://workingdevshero.com/services/): full-stack development, AI automations, software factories, and consulting'
     );
   });
 });
