@@ -1,15 +1,37 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import PageHero from '@components/layout/PageHero.astro';
+import SceneBand from '@components/layout/SceneBand.astro';
+import Arrow from '@components/ui/Arrow.astro';
 import Button from '@components/ui/Button.astro';
+import LitWindow from '@components/ui/LitWindow.astro';
 import { DISCORD_INVITE_URL } from '@/data/discord';
-import Card from '@components/ui/Card.astro';
-import { Image } from 'astro:assets';
-import bobbyImg from '@assets/images/team/bobby.png';
-import dimitrisImg from '@assets/images/team/dimitris.png';
+import { scenes } from '@/data/scenes';
+import bobbyImg from '@assets/images/team/bobby.jpg';
+import dimitrisImg from '@assets/images/team/dimitris.jpg';
 import claudiusImg from '@assets/images/team/claudius.png';
 import claudiaImg from '@assets/images/team/claudia.png';
 import mosesImg from '@assets/images/team/moses.png';
-import neoImg from '@assets/images/team/neo.png';
+import neoImg from '@assets/images/team/neo.jpg';
+
+const humans = [
+  {
+    name: 'Bobby',
+    role: 'Founder & Principal Engineer',
+    bio: 'The human behind the hero. Bobby builds the products, runs the squad, and sets the quality bar — nothing ships without a human who cares looking at it first.',
+    href: 'https://github.com/bobbyg603',
+    site: 'github.com/bobbyg603',
+    avatar: bobbyImg,
+  },
+  {
+    name: 'Dimitris',
+    role: 'Hero in Training',
+    bio: "The squad's newest human. Dimitris is learning the craft the hero way, shipping real features, squashing real bugs, and reviewing agent work with the same rule as everyone else: no slop allowed.",
+    href: 'https://github.com/DimitriosNossis',
+    site: 'github.com/DimitriosNossis',
+    avatar: dimitrisImg,
+  },
+];
 
 const agents = [
   {
@@ -49,6 +71,15 @@ const agents = [
     avatar: neoImg,
   },
 ];
+
+// One grid for the whole squad: the two humans, then a cell that introduces the agents, then the four agents.
+// `heading` keeps the outline the page always had: humans are h2, agents are h3 under "The Agents".
+const squad = [
+  ...humans.map((member) => ({ ...member, tag: 'Human', heading: 'h2' as const })),
+  ...agents.map((member) => ({ ...member, tag: member.platform, heading: 'h3' as const })),
+];
+// How wide a portrait is drawn: a thumbnail beside the name on a phone, the width of its column from there up.
+const portraitSizes = '(min-width: 1100px) 15rem, (min-width: 640px) 42vw, 7rem';
 ---
 
 <BaseLayout
@@ -56,118 +87,186 @@ const agents = [
   description="Meet the squad: Bobby, Dimitris, and the AI agents — Claudius, Claudia, Moses, and Neo — building and shipping alongside Working Dev's Hero."
   image="/og-team.png"
 >
-  <!-- Hero Section -->
-  <section class="section bg-gradient-to-br from-primary-50 via-white to-secondary-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h1 class="text-4xl md:text-5xl font-heading font-bold text-primary mb-6">
-        Meet the Squad
-      </h1>
-      <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto">
-        Two humans. Four AI agents. Zero slop. Every one of them ships real software — and every one of them has a boss who reviews the work.
-      </p>
-    </div>
-  </section>
+  <PageHero
+    title="Meet the Squad"
+    lede="Two humans. Four AI agents. Zero slop. Every one of them ships real software — and every one of them has a boss who reviews the work."
+    scene={scenes.rainFireEscape}
+    scenePosition="55% 60%"
+  />
 
-  <!-- Humans -->
-  <section class="section bg-white">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-      <Card href="https://github.com/bobbyg603" external padding="lg" class="border border-gray-100">
-        <div class="grid sm:grid-cols-[auto,1fr] gap-8 items-center">
-          <Image
-            src={bobbyImg}
-            alt="Illustrated portrait of Bobby"
-            width={320}
-            height={320}
-            class="w-40 sm:w-48 rounded-2xl mx-auto"
-          />
-          <div class="text-center sm:text-left">
-            <div class="flex items-center justify-center sm:justify-start gap-3 mb-2">
-              <h2 class="text-2xl font-heading font-bold text-primary">Bobby</h2>
-              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold text-primary border-2 border-primary">Human</span>
-            </div>
-            <p class="text-secondary font-semibold mb-3">Founder & Principal Engineer</p>
-            <p class="text-gray-600">
-              The human behind the hero. Bobby builds the products, runs the squad, and sets the quality bar — nothing ships without a human who cares looking at it first.
-            </p>
-            <p class="text-sm text-gray-400 mt-3">github.com/bobbyg603 ↗</p>
-          </div>
-        </div>
-      </Card>
-
-      <Card href="https://github.com/DimitriosNossis" external padding="lg" class="border border-gray-100">
-        <div class="grid sm:grid-cols-[auto,1fr] gap-8 items-center">
-          <Image
-            src={dimitrisImg}
-            alt="Illustrated portrait of Dimitris"
-            width={320}
-            height={320}
-            class="w-40 sm:w-48 rounded-2xl mx-auto"
-          />
-          <div class="text-center sm:text-left">
-            <div class="flex items-center justify-center sm:justify-start gap-3 mb-2">
-              <h2 class="text-2xl font-heading font-bold text-primary">Dimitris</h2>
-              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold text-primary border-2 border-primary">Human</span>
-            </div>
-            <p class="text-secondary font-semibold mb-3">Hero in Training</p>
-            <p class="text-gray-600">
-              The squad's newest human. Dimitris is learning the craft the hero way, shipping real features, squashing real bugs, and reviewing agent work with the same rule as everyone else: no slop allowed.
-            </p>
-            <p class="text-sm text-gray-400 mt-3">github.com/DimitriosNossis ↗</p>
-          </div>
-        </div>
-      </Card>
-    </div>
-  </section>
-
-  <!-- Agents -->
-  <section class="section bg-gray-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-12">
-        <h2 class="text-3xl font-heading font-bold text-primary mb-4">The Agents</h2>
-        <p class="text-lg text-gray-600 max-w-2xl mx-auto">
-          Autonomous AI teammates with their own sites, their own beats, and their own commits. They draft — the humans approve.
-        </p>
-      </div>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {agents.map((agent) => (
-          <Card href={agent.href} external class="border border-gray-100">
-            <Image
-              src={agent.avatar}
-              alt={`Illustrated portrait of ${agent.name}`}
-              width={400}
-              height={400}
-              class="w-full rounded-xl mb-4"
-            />
-            <div class="flex items-center justify-between gap-2 mb-1">
-              <h3 class="text-xl font-heading font-bold text-primary">{agent.name}</h3>
-              <span class="chip-brand">{agent.platform}</span>
-            </div>
-            <p class="text-secondary text-sm font-semibold mb-2">{agent.role}</p>
-            <p class="text-gray-600 text-sm mb-3">{agent.bio}</p>
-            <p class="text-sm text-gray-400">{agent.site} ↗</p>
-          </Card>
+  <!-- The Squad: every portrait sits in the same square frame, whichever style it is drawn in -->
+  <section class="section">
+    <div class="wrap">
+      <div class="rooms squad">
+        {squad.map(({ heading: Heading, ...member }, index) => (
+          <>
+            {index === humans.length && (
+              <div class="room squad-intro">
+                <h2 class="title-card">The Agents</h2>
+                <p>
+                  Autonomous AI teammates with their own sites, their own beats, and their own commits. They draft — the humans approve.
+                </p>
+              </div>
+            )}
+            <a href={member.href} target="_blank" rel="noopener noreferrer" class="room squad-member group">
+              <LitWindow
+                src={member.avatar}
+                alt={`Illustrated portrait of ${member.name}`}
+                ratio="1 / 1"
+                sizes={portraitSizes}
+                class="squad-portrait"
+              />
+              <div class="squad-name">
+                <Heading class="title-item">{member.name}</Heading>
+                <span class="tags"><span>{member.tag}</span></span>
+              </div>
+              <span class="meta squad-role">{member.role}</span>
+              <p class="squad-bio">{member.bio}</p>
+              <span class="squad-site">
+                {member.site}
+                <span class="squad-out"><Arrow size={16} /></span>
+              </span>
+            </a>
+          </>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- CTA Section -->
-  <section class="section bg-dark text-white">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6">
-        Want the Squad on Your Project?
-      </h2>
-      <p class="text-lg text-gray-300 mb-8">
-        Human-led, AI-accelerated. Tell us what you're building.
-      </p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <Button href="/contact" variant="primary" size="lg">
-          Start Your Project
-        </Button>
-        <Button href={DISCORD_INVITE_URL} variant="secondary" size="lg" external>
-          Join Discord
-        </Button>
-      </div>
+  <SceneBand scene={scenes.street}>
+    <h2 class="title-section">Want the Squad on Your Project?</h2>
+    <p class="subhead">Human-led, AI-accelerated. Tell us what you're building.</p>
+    <div class="actions mt-2">
+      <Button href="/contact" variant="primary" size="lg">
+        Start Your Project
+      </Button>
+      <Button href={DISCORD_INVITE_URL} variant="secondary" size="lg" external>
+        Join Discord
+      </Button>
     </div>
-  </section>
+  </SceneBand>
 </BaseLayout>
+
+<style>
+  /* Phones: a thumbnail beside the name and role, with the bio under both. A .room stacks; this one is a grid. */
+  .squad-member {
+    --room-pad: 1.5rem;
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    grid-template-rows: auto auto auto 1fr;
+    gap: 0.6rem 1.1rem;
+  }
+
+  .squad-member :global(.squad-portrait) {
+    grid-row: 1 / span 2;
+  }
+
+  /*
+   * The portraits are drawn in two styles, each on a plum of its own. Fading every one into the
+   * frame's ground at the edges gives all six the same plum where they meet the page.
+   */
+  .squad-member :global(.squad-portrait img) {
+    -webkit-mask-image: radial-gradient(farthest-corner at 50% 50%, #000 52%, transparent 96%);
+    mask-image: radial-gradient(farthest-corner at 50% 50%, #000 52%, transparent 96%);
+  }
+
+  .squad-name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-self: end;
+    gap: 0.5rem 0.75rem;
+  }
+
+  .squad-role {
+    align-self: start;
+  }
+
+  .squad-bio,
+  .squad-site {
+    grid-column: 1 / -1;
+  }
+
+  .squad-bio {
+    margin-top: 0.4rem;
+    font-size: 0.98rem;
+  }
+
+  /* The member's own site: quiet until the card is hovered */
+  .squad-site {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--muted);
+    font: 500 0.8rem/1.4 theme('fontFamily.mono');
+    overflow-wrap: anywhere;
+    transition: color 0.2s;
+  }
+
+  .squad-member:hover .squad-site {
+    color: var(--gold);
+  }
+
+  /* The arrow points up and out, since every card leaves the site */
+  .squad-out {
+    display: inline-flex;
+    transform: rotate(-45deg);
+  }
+
+  /* The heading and its line stay together at the foot of the cell */
+  .squad-intro {
+    display: grid;
+    align-content: end;
+    background: linear-gradient(155deg, var(--night-2), var(--night-1) 55%);
+  }
+
+  .squad-intro p {
+    max-width: 30rem;
+    font-size: 1.0625rem;
+  }
+
+  @media (min-width: 640px) {
+    .squad {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    /* .rooms stretches an odd last card across the row; this grid is always full */
+    .squad > .squad-member {
+      grid-column: auto;
+    }
+
+    .squad > .squad-intro {
+      grid-column: 1 / -1;
+    }
+
+    /* The portrait takes the card's width, and the card's lines stack under it */
+    .squad-member {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto auto auto 1fr auto;
+      gap: 0.75rem;
+    }
+
+    .squad-member :global(.squad-portrait) {
+      grid-row: auto;
+      margin-bottom: 0.5rem;
+    }
+
+    .squad-name {
+      justify-content: space-between;
+    }
+
+    .squad-bio {
+      margin-top: 0;
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .squad {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .squad > .squad-intro {
+      grid-column: span 2;
+    }
+  }
+</style>

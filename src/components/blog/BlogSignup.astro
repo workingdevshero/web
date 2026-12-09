@@ -1,0 +1,21 @@
+---
+/**
+ * The last section of every blog page: the newsletter, over a scene. Its words
+ * are the newsletter page's own, and its button leads there, as the footer's does.
+ */
+import SceneBand from '@components/layout/SceneBand.astro';
+import Button from '@components/ui/Button.astro';
+import SectionLabel from '@components/ui/SectionLabel.astro';
+import { scenes } from '@/data/scenes';
+---
+
+<SceneBand scene={scenes.waiting} scenePosition="60% 45%">
+  <SectionLabel>Newsletter</SectionLabel>
+  <h2 class="title-section">Join the Hero Squad</h2>
+  <p class="subhead">
+    What we're building with AI agents, what worked, and what didn't. For anyone putting AI to work in their business or their code.
+  </p>
+  <div class="actions mt-2">
+    <Button href="/newsletter">Subscribe</Button>
+  </div>
+</SceneBand>

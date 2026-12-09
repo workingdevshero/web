@@ -4,29 +4,42 @@
 ---
 
 <!-- Lightbox Modal -->
-<div id="lightbox" class="fixed inset-0 bg-black/90 z-50 hidden items-center justify-center p-4 cursor-pointer">
-  <button id="lightbox-close" class="absolute top-4 right-4 text-white hover:text-gray-300 transition-colors" aria-label="Close">
-    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<div
+  id="lightbox"
+  class="fixed inset-0 z-[60] hidden cursor-zoom-out items-center justify-center bg-night-street/95 p-4"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Enlarged image"
+>
+  <button
+    id="lightbox-close"
+    class="absolute right-4 top-4 rounded-control border border-line-strong p-2 text-cream transition-colors hover:border-gold hover:text-gold"
+    aria-label="Close"
+  >
+    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
     </svg>
   </button>
-  <img id="lightbox-img" src="" alt="" class="max-w-full max-h-full object-contain rounded-lg" />
+  <img id="lightbox-img" src="" alt="" class="max-h-full max-w-full rounded-xl border border-gold/40 object-contain shadow-window" />
 </div>
 
 <script>
   const lightbox = document.getElementById('lightbox');
-  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
   const lightboxClose = document.getElementById('lightbox-close');
   const images = document.querySelectorAll('.lightbox-img');
+  let opener: HTMLElement | null = null;
 
   images.forEach(img => {
     img.addEventListener('click', () => {
       if (lightboxImg && lightbox) {
+        opener = img as HTMLElement;
         lightboxImg.src = (img as HTMLImageElement).src;
         lightboxImg.alt = (img as HTMLImageElement).alt;
         lightbox.classList.remove('hidden');
         lightbox.classList.add('flex');
         document.body.style.overflow = 'hidden';
+        lightboxClose?.focus();
       }
     });
   });
@@ -36,6 +49,8 @@
       lightbox.classList.add('hidden');
       lightbox.classList.remove('flex');
       document.body.style.overflow = '';
+      opener?.focus?.();
+      opener = null;
     }
   }
 

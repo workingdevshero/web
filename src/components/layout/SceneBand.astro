@@ -1,0 +1,94 @@
+---
+/**
+ * A closing band: a scene from the set dissolving into the night, with a
+ * heading and its actions over the dark side. Use it for the last section of
+ * a page (the newsletter sign-up, a call to action). It runs under the
+ * footer's skyline, so the picture carries on behind the buildings.
+ *
+ * It renders the page's last `<section>`; put the heading, text and buttons
+ * in the slot.
+ */
+import { Image } from 'astro:assets';
+import { SCENE_WIDTHS, type Scene } from '@/data/scenes';
+
+interface Props {
+  scene: Scene;
+  /** Which part of the scene to keep, as a CSS object-position. */
+  scenePosition?: string;
+  class?: string;
+}
+
+const { scene, scenePosition = 'center', class: className } = Astro.props;
+---
+
+<section class:list={['scene-band tuck-skyline', className]}>
+  <Image
+    class="scene-band-art"
+    src={scene.src}
+    alt={scene.alt}
+    widths={SCENE_WIDTHS}
+    sizes="(min-width: 900px) 62vw, 100vw"
+    loading="lazy"
+    style={`object-position:${scenePosition}`}
+  />
+  <div class="wrap scene-band-inner">
+    <div class="scene-band-copy">
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .scene-band {
+    position: relative;
+    overflow: hidden;
+    padding-bottom: calc(var(--section-y) + 90px);
+    background: var(--night-1);
+    border-top: 1px solid var(--line);
+  }
+
+  .scene-band :global(.scene-band-art) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    -webkit-mask-image: linear-gradient(#000 45%, transparent);
+    mask-image: linear-gradient(#000 45%, transparent);
+  }
+
+  .scene-band-inner {
+    position: relative;
+    margin-top: -2.5rem;
+  }
+
+  .scene-band-copy {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+  }
+
+  @media (min-width: 900px) {
+    .scene-band {
+      padding-top: clamp(4.5rem, 9vw, 7.5rem);
+      padding-bottom: calc(clamp(4.5rem, 9vw, 7.5rem) + 90px);
+    }
+
+    .scene-band :global(.scene-band-art) {
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: 62%;
+      height: 100%;
+      aspect-ratio: auto;
+      -webkit-mask-image: linear-gradient(90deg, transparent 10%, #000 62%);
+      mask-image: linear-gradient(90deg, transparent 10%, #000 62%);
+    }
+
+    .scene-band-inner {
+      margin-top: 0;
+    }
+
+    .scene-band-copy {
+      max-width: 33rem;
+    }
+  }
+</style>

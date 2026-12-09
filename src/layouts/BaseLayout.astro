@@ -2,6 +2,7 @@
 import Header from '@components/layout/Header.astro';
 import Footer from '@components/layout/Footer.astro';
 import { PREVIEW_HEIGHT, PREVIEW_WIDTH, socialPreview } from '@/lib/social-preview';
+import { organizationId, organizationNode, organizationRef, type JsonLdNode } from '@/lib/structured-data';
 import { getCollection } from 'astro:content';
 import '@/styles/global.css';
 
@@ -13,7 +14,6 @@ interface Props {
   video?: string;
   type?: 'website' | 'article';
   chrome?: 'full' | 'none';
-  bodyClass?: string;
   /** Article-only: when the post was first published. */
   publishedDate?: Date;
   /** Article-only: when the post was last updated. */
@@ -22,6 +22,8 @@ interface Props {
   author?: string;
   /** Article-only: emitted as JSON-LD keywords. */
   tags?: string[];
+  /** Extra JSON-LD nodes for this page, such as the Service it sells; see src/lib/structured-data.ts. */
+  structuredData?: JsonLdNode[];
 }
 
 const {
@@ -31,11 +33,11 @@ const {
   video,
   type = 'website',
   chrome = 'full',
-  bodyClass = 'bg-white',
   publishedDate,
   updatedDate,
   author,
   tags = [],
+  structuredData = [],
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -50,6 +52,8 @@ const siteLatest = posts
 
 const siteURL = new URL('/', Astro.site).href;
 const isHome = Astro.url.pathname === '/';
+// The homepage and About describe the Organization in full; every other page cites it by @id.
+const describesOrganization = isHome || /^\/about\/?$/.test(Astro.url.pathname);
 const listsPosts = /^\/(?:blog(?:\/(?:category|tag)\/.*)?\/?)?$/.test(Astro.url.pathname);
 
 // Articles use their own dates; listing pages use the newest post; other pages emit no date.
@@ -57,16 +61,13 @@ const pub = type === 'article' ? (publishedDate ?? siteLatest) : undefined;
 const mod =
   type === 'article' ? (updatedDate ?? publishedDate ?? siteLatest) : listsPosts ? siteLatest : undefined;
 
-const publisher = {
-  '@type': 'Organization',
-  name: "Working Dev's Hero",
-  url: siteURL,
-  logo: { '@type': 'ImageObject', url: new URL('/logo.png', Astro.site).href },
-};
+const publisher = organizationRef(siteURL);
+const organization = { '@id': organizationId(siteURL) };
 const website = { '@type': 'WebSite', '@id': `${siteURL}#website`, name: "Working Dev's Hero", url: siteURL };
 
 // JSON-LD structured data: BlogPosting for articles; otherwise a WebPage (CollectionPage
-// for post listings) that is part of the WebSite, which is only described in full on the homepage.
+// for post listings, AboutPage for About) that is part of the WebSite, which is only described
+// in full on the homepage, followed by whatever nodes the page adds.
 const jsonLd =
   type === 'article'
     ? {
@@ -85,16 +86,19 @@ const jsonLd =
     : {
         '@context': 'https://schema.org',
         '@graph': [
-          isHome ? { ...website, description, publisher } : website,
+          isHome ? { ...website, description, publisher: organization } : website,
+          ...(describesOrganization ? [organizationNode(siteURL)] : []),
           {
-            '@type': listsPosts && !isHome ? 'CollectionPage' : 'WebPage',
+            '@type': describesOrganization && !isHome ? 'AboutPage' : listsPosts && !isHome ? 'CollectionPage' : 'WebPage',
             '@id': canonicalURL.href,
             url: canonicalURL.href,
             name: title,
             description,
             isPartOf: { '@id': website['@id'] },
+            ...(describesOrganization && { about: organization }),
             ...(mod && { dateModified: mod.toISOString() }),
           },
+          ...structuredData,
         ],
       };
 // Escape <, > and & so JSON-LD cannot break out of the surrounding <script> tag.
@@ -162,9 +166,10 @@ const jsonLdHtml = JSON.stringify(jsonLd)
     <!-- PostHog web analytics (shared WDH project, product = workingdevshero) -->
     <script>
       import posthog from 'posthog-js';
-      import { initAnalytics } from '@/lib/analytics';
+      import { initAnalytics, trackLinkClicks } from '@/lib/analytics';
 
-      initAnalytics(posthog);
+      // False when the client is already loaded (HMR in dev), so listeners attach once.
+      if (initAnalytics(posthog)) trackLinkClicks(posthog, document, () => location.href);
     </script>
 
     <!-- Feeds, and the plain-text site index for AI agents (see src/utils/agentContent.ts) -->
@@ -176,7 +181,8 @@ const jsonLdHtml = JSON.stringify(jsonLd)
 
     <slot name="head" />
   </head>
-  <body class:list={['min-h-screen flex flex-col', bodyClass]}>
+  <!-- global.css sets the night ground. -->
+  <body class="min-h-screen flex flex-col">
     {chrome === 'full' && <Header />}
     <main class="flex-grow">
       <slot />

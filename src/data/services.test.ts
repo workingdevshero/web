@@ -1,13 +1,15 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { serviceForPath, services } from './services';
 
 const repoFile = (path: string) => fileURLToPath(new URL(`../../${path}`, import.meta.url));
 
+// The home page preview shows the summary in src/data/services.ts.
 const fullStackCopy = [
   'src/pages/services/full-stack.astro',
   'src/pages/services/index.astro',
-  'src/components/home/ServicesPreview.astro',
+  'src/data/services.ts',
 ].map((path) => [path, readFileSync(repoFile(path), 'utf8')] as const);
 
 describe('Full-Stack Development copy', () => {
@@ -64,16 +66,45 @@ describe("Olympia Fitness's story on the Full-Stack Development page", () => {
 });
 
 describe('service lineup', () => {
-  const lists = [
+  it('lists Full-Stack Development, AI Automations, Software Factory and Consulting in that order', () => {
+    expect(services.map((service) => [service.name, service.path])).toEqual([
+      ['Full-Stack Development', '/services/full-stack/'],
+      ['AI Automations', '/services/automations/'],
+      ['Software Factory', '/services/factory/'],
+      ['Consulting', '/services/consulting/'],
+    ]);
+  });
+
+  it.each(services)('$name has a page at $path, titled with the same name', (service) => {
+    expect(service.path).toBe(`/services/${service.slug}/`);
+    const page = readFileSync(repoFile(`src/pages/services/${service.slug}.astro`), 'utf8');
+    expect(page).toContain(`title="${service.name}"`);
+  });
+
+  it('has no service page outside the lineup', () => {
+    const pages = readdirSync(repoFile('src/pages/services')).filter((file) => file !== 'index.astro');
+    expect(pages.sort()).toEqual(services.map((service) => `${service.slug}.astro`).sort());
+  });
+
+  // Each surface maps over the shared list and spells out no service link of its own, so none can name a different lineup.
+  it.each([
     'src/pages/services/index.astro',
     'src/components/home/ServicesPreview.astro',
     'src/components/layout/Footer.astro',
-  ];
-
-  it.each(lists)('%s lists Full-Stack Development, AI Automations, Software Factory and Consulting in that order', (path) => {
+    'src/pages/contact.astro',
+  ])('%s takes its services from src/data/services.ts', (path) => {
     const source = readFileSync(repoFile(path), 'utf8');
-    const hrefs = [...source.matchAll(/href: '(\/services\/[^']+)'/g)].map((m) => m[1]);
-    expect(hrefs).toEqual(['/services/full-stack', '/services/automations', '/services/factory', '/services/consulting']);
+    expect(source).toContain("import { services");
+    expect(source).toContain("from '@/data/services'");
+    expect(source).toContain('services.map((service) =>');
+    expect(source).not.toMatch(/href: '\/services\//);
+  });
+
+  it('finds a service by its page path, with or without the trailing slash', () => {
+    expect(serviceForPath('/services/factory/')?.name).toBe('Software Factory');
+    expect(serviceForPath('/services/factory')?.name).toBe('Software Factory');
+    expect(serviceForPath('/services/')).toBeUndefined();
+    expect(serviceForPath('/services/operations-ai/')).toBeUndefined();
   });
 
   it.each(['operations-ai', 'custom-automations'])('merges /services/%s into /services/automations with a redirect', (slug) => {
@@ -111,9 +142,9 @@ describe('service pages', () => {
     for (const name of caseStudies) expect(existsSync(repoFile(`src/pages/portfolio/${name}.astro`))).toBe(true);
   });
 
-  it.each(pages)('%s shows a hero image only if the file is in public/', (_slug, source) => {
-    const image = source.match(/heroImage="([^"]+)"/)?.[1];
-    if (image) expect(existsSync(repoFile(`public${image}`))).toBe(true);
+  // Each service's picture is listed in src/data/service-art.ts; service-art.test.ts checks the files.
+  it.each(pages)('%s names no hero image or icon of its own', (_slug, source) => {
+    expect(source).not.toMatch(/heroImage=|\bicon=/);
   });
 
   it.each(['development.png', 'consulting.png', 'custom-automations.png', 'code-review.png', 'services.png'])(
@@ -127,6 +158,12 @@ describe('service pages', () => {
     const consulting = readFileSync(repoFile('src/pages/services/consulting.astro'), 'utf8');
     expect(consulting).toContain('Find out where AI fits in your business');
     expect(consulting).not.toMatch(/due diligence/i);
+  });
+
+  it('refuses to build a service page the lineup does not list, so llms.txt and the JSON-LD cannot miss one', () => {
+    const layout = readFileSync(repoFile('src/layouts/ServicePage.astro'), 'utf8');
+    expect(layout).toContain('const service = serviceForPath(Astro.url.pathname);');
+    expect(layout).toMatch(/if \(service\?\.name !== title\) \{\s+throw new Error/);
   });
 
   it('shares a layout that shows case studies and has no fill-in-the-blank copy', () => {
@@ -143,7 +180,7 @@ describe('AI Automations copy', () => {
   it('says an automation ranges from a daily social media post to a custom data pipeline', () => {
     expect(page).toContain('daily social media post');
     expect(page).toContain('custom data pipeline');
-    for (const path of ['src/pages/services/index.astro', 'src/components/home/ServicesPreview.astro']) {
+    for (const path of ['src/pages/services/index.astro', 'src/data/services.ts']) {
       const card = readFileSync(repoFile(path), 'utf8');
       expect(card).toContain('daily social media post');
       expect(card).toContain('custom data pipeline');

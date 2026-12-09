@@ -1,4 +1,14 @@
 ---
+/**
+ * The site's main links, plus the contact button. `bar` is the row in the
+ * desktop header; `panel` is the same list stacked inside the phone menu.
+ */
+interface Props {
+  variant?: 'bar' | 'panel';
+}
+
+const { variant = 'bar' } = Astro.props;
+
 const navItems = [
   { label: 'Services', href: '/services' },
   { label: 'Portfolio', href: '/portfolio' },
@@ -8,26 +18,84 @@ const navItems = [
 ];
 
 const currentPath = Astro.url.pathname;
+const current = (href: string) => (currentPath.startsWith(href) ? 'page' : undefined);
 ---
 
-<nav class="hidden md:flex items-center space-x-1">
-  {navItems.map((item) => (
-    <a
-      href={item.href}
-      class:list={[
-        'px-4 py-2 rounded-lg font-medium transition-colors',
-        currentPath.startsWith(item.href)
-          ? 'text-primary bg-primary-50'
-          : 'text-gray-700 hover:text-primary hover:bg-primary-50',
-      ]}
-    >
-      {item.label}
-    </a>
-  ))}
-  <a
-    href="/contact"
-    class="ml-4 btn-primary text-sm"
-  >
-    Start Your Project
-  </a>
-</nav>
+{variant === 'bar' ? (
+  <nav class="site-nav" aria-label="Primary">
+    {navItems.map((item) => (
+      <a href={item.href} aria-current={current(item.href)}>{item.label}</a>
+    ))}
+    <a href="/contact" class="btn btn-gold btn-sm">Start Your Project</a>
+  </nav>
+) : (
+  <nav class="site-menu-panel" aria-label="Menu">
+    {navItems.map((item) => (
+      <a href={item.href} aria-current={current(item.href)}>{item.label}</a>
+    ))}
+    <a href="/contact" class="btn btn-gold">Start Your Project</a>
+  </nav>
+)}
+
+<style>
+  .site-nav {
+    display: none;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .site-nav a:not(.btn) {
+    color: var(--soft);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .site-nav a:not(.btn):hover {
+    color: var(--gold);
+  }
+
+  /* The page you are on: cream, over one lit hairline */
+  .site-nav a[aria-current='page'] {
+    color: var(--cream);
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.5em;
+  }
+
+  .site-menu-panel {
+    position: absolute;
+    inset: 100% 0 auto 0;
+    z-index: 1;
+    display: grid;
+    padding: 0.5rem;
+    background: var(--night-1);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: theme('boxShadow.menu');
+  }
+
+  .site-menu-panel a:not(.btn) {
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    color: var(--cream);
+    text-decoration: none;
+  }
+
+  .site-menu-panel a:not(.btn):hover,
+  .site-menu-panel a[aria-current='page'] {
+    color: var(--gold);
+  }
+
+  .site-menu-panel .btn {
+    margin-top: 0.25rem;
+  }
+
+  @media (min-width: 900px) {
+    .site-nav {
+      display: flex;
+    }
+  }
+</style>

@@ -1,0 +1,67 @@
+---
+/**
+ * The lit-window frame: every screenshot and scene on the night ground sits in one.
+ *
+ * - tone="dim" (default): a hairline edge, for scenes and other dark art. The
+ *   light comes on when the frame's link, or an ancestor with class `group`,
+ *   is hovered.
+ * - tone="lit": a gold edge and glow, for a light app screenshot, so its white
+ *   reads as lamplight and not as a hole in the page. Add `small` at thumbnail size.
+ *
+ * Pass an image imported from src/ and it ships as responsive WebP; pass a
+ * path under public/ (with width and height) and it is used as it is. Or pass
+ * no `src` and put your own `<img>` or `<video>` in the slot.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { SCENE_WIDTHS } from '@/data/scenes';
+
+interface Props {
+  src?: ImageMetadata | string;
+  alt?: string;
+  tone?: 'dim' | 'lit';
+  /** A smaller glow for a thumbnail-sized lit frame. */
+  small?: boolean;
+  /** The frame's aspect ratio, such as "16 / 10". Leave out to take the image's. */
+  ratio?: string;
+  /** Which part of the image to keep when the frame crops it, as a CSS object-position. */
+  position?: string;
+  /** The image's displayed width, as an `<img sizes>` value. */
+  sizes?: string;
+  /** Intrinsic size of an image under public/. */
+  width?: number;
+  height?: number;
+  loading?: 'lazy' | 'eager';
+  class?: string;
+}
+
+const {
+  src,
+  alt = '',
+  tone = 'dim',
+  small = false,
+  ratio,
+  position,
+  sizes = '(min-width: 900px) 50vw, 100vw',
+  width,
+  height,
+  loading = 'lazy',
+  class: className,
+} = Astro.props;
+
+const frameStyle = ratio ? `aspect-ratio:${ratio}` : undefined;
+const imageStyle = position ? `object-position:${position}` : undefined;
+---
+
+<figure
+  class:list={['lit-window', `lit-window-${tone}`, small && 'lit-window-sm', className]}
+  style={frameStyle}
+>
+  {typeof src === 'string' ? (
+    <img src={src} alt={alt} width={width} height={height} loading={loading} decoding="async" style={imageStyle} />
+  ) : src ? (
+    <Image src={src} alt={alt} widths={SCENE_WIDTHS} sizes={sizes} loading={loading} style={imageStyle} />
+  ) : (
+    <slot />
+  )}
+</figure>

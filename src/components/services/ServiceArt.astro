@@ -1,0 +1,25 @@
+---
+/**
+ * A service's Heroic Lofi scene in a window, for a card. The scenes are
+ * listed in src/data/service-art.ts.
+ */
+import LitWindow from '@components/ui/LitWindow.astro';
+import { serviceArt } from '@/data/service-art';
+import type { ServiceSlug } from '@/data/services';
+
+interface Props {
+  slug: ServiceSlug;
+  /** The frame's aspect ratio. Ignored with `fill`. */
+  ratio?: string;
+  /** Fill the container, a `.room-art`, instead of keeping a ratio. */
+  fill?: boolean;
+  /** How wide the frame is drawn, as an `<img sizes>` value. */
+  sizes: string;
+  class?: string;
+}
+
+const { slug, ratio = '16 / 10', fill = false, sizes, class: className } = Astro.props;
+const { scene } = serviceArt[slug];
+---
+
+<LitWindow src={scene.src} alt={scene.alt} ratio={fill ? undefined : ratio} sizes={sizes} class={className} />

@@ -1,7 +1,14 @@
 ---
+/**
+ * A button or a link that looks like one.
+ *
+ * - primary: the gold button. One per view: the action the page exists for.
+ * - secondary: the outline button, for every other action.
+ * - ghost: no edge until hovered, for an action that should not compete.
+ */
 interface Props {
   href?: string;
-  variant?: 'primary' | 'secondary' | 'accent' | 'ghost';
+  variant?: 'primary' | 'secondary' | 'ghost';
   size?: 'sm' | 'md' | 'lg';
   class?: string;
   type?: 'button' | 'submit';
@@ -17,35 +24,32 @@ const {
   external = false,
 } = Astro.props;
 
-const baseClasses = 'inline-flex items-center justify-center font-semibold rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2';
-
 const variantClasses = {
-  primary: 'bg-brand-gradient text-white hover:opacity-90 focus:ring-secondary shadow-lg hover:shadow-xl',
-  secondary: 'bg-white text-primary border-2 border-primary hover:bg-primary hover:text-white focus:ring-primary',
-  accent: 'bg-accent text-white hover:bg-accent-600 focus:ring-accent shadow-lg hover:shadow-xl',
-  ghost: 'text-gray-700 hover:text-primary hover:bg-primary-50 focus:ring-primary',
+  primary: 'btn-gold',
+  secondary: 'btn-outline',
+  ghost: 'btn-quiet',
 };
 
 const sizeClasses = {
-  sm: 'px-4 py-2 text-sm',
-  md: 'px-6 py-3 text-base',
-  lg: 'px-8 py-4 text-lg',
+  sm: 'btn-sm',
+  md: '',
+  lg: 'btn-lg',
 };
 
-const classes = `${baseClasses} ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
+const classes = ['btn', variantClasses[variant], sizeClasses[size], className];
 ---
 
 {href ? (
   <a
     href={href}
-    class={classes}
+    class:list={classes}
     target={external ? '_blank' : undefined}
     rel={external ? 'noopener noreferrer' : undefined}
   >
     <slot />
   </a>
 ) : (
-  <button type={type} class={classes}>
+  <button type={type} class:list={classes}>
     <slot />
   </button>
 )}

@@ -2,12 +2,13 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import BioLink from '@components/links/BioLink.astro';
 import BlogCard from '@components/links/BlogCard.astro';
+import SectionLabel from '@components/ui/SectionLabel.astro';
+import Skyline from '@components/ui/Skyline.astro';
 import SocialIcons from '@components/ui/SocialIcons.astro';
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import { featuredLinks, latestPublishedPosts } from '@/data/links';
-import heroMobile from '@assets/images/hero-scene-mobile.png';
-import heroScene from '@assets/images/hero-scene-wide.png';
+import { SCENE_WIDTHS, scenes } from '@/data/scenes';
 import bobbyImg from '@assets/images/team/bobby.png';
 import dimitrisImg from '@assets/images/team/dimitris.png';
 import claudiusImg from '@assets/images/team/claudius.png';
@@ -30,66 +31,58 @@ const squad = [
 ];
 ---
 
+<!--
+  The page our social profiles link to. It has no site header or footer
+  (chrome="none"), so it carries the theme itself: a scene dissolving into the
+  night at the top, and a skyline over the street at the bottom.
+-->
 <BaseLayout
   title="Links"
   description="Working Dev's Hero — Discord, Automate It, the newsletter, latest posts, and the rest of the squad."
   chrome="none"
-  bodyClass="bg-[#2d1941]"
 >
-  <div class="relative min-h-screen overflow-x-hidden">
-    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+  <section class="links-top">
+    <div class="links-art">
       <Image
-        src={heroMobile}
-        alt=""
-        width={720}
-        height={1280}
-        class="lg:hidden w-full h-full object-cover object-[center_18%]"
+        src={scenes.sideQuest.src}
+        alt={scenes.sideQuest.alt}
+        widths={SCENE_WIDTHS}
+        sizes="(min-width: 900px) 62vw, 100vw"
+        loading="eager"
+        fetchpriority="high"
       />
-      <Image
-        src={heroScene}
-        alt=""
-        width={2000}
-        height={848}
-        class="hidden lg:block absolute inset-y-0 right-0 h-full w-auto max-w-none"
-      />
-      <div class="absolute inset-0 bg-gradient-to-b from-[#180b26]/80 via-[#2d1941]/72 to-[#1a0f24]"></div>
     </div>
+    <header class="wrap links-head">
+      <a href="/" class="links-logo" aria-label="Working Dev's Hero home">
+        <img src="/logo.png" alt="" />
+      </a>
+      <h1 class="links-name">
+        Working Dev's <span class="text-gold">Hero</span>
+      </h1>
+      <p class="links-line">We ship real projects with AI agents, and show you exactly how.</p>
+      <SocialIcons
+        class="mt-1 flex flex-wrap gap-2 sm:gap-2.5"
+        linkClass="flex h-9 w-9 items-center justify-center rounded-full border border-line-strong text-cream transition-colors hover:border-gold hover:text-gold sm:h-10 sm:w-10"
+        iconClass="w-4 h-4"
+      />
+    </header>
+  </section>
 
-    <div class="relative w-full max-w-md md:max-w-2xl lg:max-w-5xl xl:max-w-6xl mx-auto px-5 pt-9 pb-10 min-w-0">
-      <header class="relative text-center mb-7">
-        <div
-          class="pointer-events-none absolute -inset-x-10 -top-8 -bottom-6 bg-[radial-gradient(ellipse_at_center,rgba(16,8,28,0.92)_0%,rgba(16,8,28,0.55)_42%,transparent_72%)]"
-          aria-hidden="true"
-        ></div>
-        <div class="relative">
-          <a
-            href="/"
-            class="w-24 h-24 mx-auto mb-4 rounded-full bg-[#2D0F2A] border-2 border-white shadow-[0_0_28px_18px_rgba(16,8,28,0.85)] overflow-hidden flex items-center justify-center"
-            aria-label="Working Dev's Hero home"
-          >
-            <img src="/logo.png" alt="" class="w-[70%] h-[70%] object-contain" />
-          </a>
-          <h1 class="font-heading text-2xl text-white tracking-tight mb-1 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
-            Working Dev's <span class="gradient-text">Hero</span>
-          </h1>
-          <p class="text-white/85 text-sm drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">We ship real projects with AI agents, and show you exactly how.</p>
-          <SocialIcons
-            class="flex flex-wrap justify-center gap-2.5 mt-4"
-            linkClass="w-8 h-8 rounded-full flex items-center justify-center bg-white/10 border border-white/15 text-white hover:bg-white/20 transition-colors"
-            iconClass="w-3.5 h-3.5"
-          />
-        </div>
-      </header>
-
-      <p class="mb-2 text-[0.68rem] font-bold tracking-[0.14em] uppercase text-secondary-300">Highlights</p>
-      <div class="flex flex-col gap-3 lg:grid lg:grid-cols-3">
+  <section class="links-part">
+    <div class="wrap">
+      <SectionLabel>Highlights</SectionLabel>
+      <div class="mt-4 grid gap-3 lg:grid-cols-3">
         {featuredLinks.map((link, index) => (
           <BioLink link={link} featured={index === 0} />
         ))}
       </div>
+    </div>
+  </section>
 
-      <p class="mt-6 mb-2 text-[0.68rem] font-bold tracking-[0.14em] uppercase text-secondary-300">From the blog</p>
-      <div class="flex flex-col gap-4 lg:grid lg:grid-cols-3">
+  <section class="links-part">
+    <div class="wrap">
+      <SectionLabel>From the blog</SectionLabel>
+      <div class="mt-4 grid gap-x-6 gap-y-8 md:grid-cols-3">
         {recentPosts.map((post) => (
           <BlogCard
             href={`/blog/${post.slug}`}
@@ -100,25 +93,188 @@ const squad = [
           />
         ))}
       </div>
+    </div>
+  </section>
 
-      <p class="mt-6 mb-2 text-[0.68rem] font-bold tracking-[0.14em] uppercase text-secondary-300">The squad</p>
-      <div class="grid grid-cols-6 gap-2 sm:gap-3 lg:gap-5">
+  <section class="links-part links-end">
+    <div class="wrap">
+      <SectionLabel>The squad</SectionLabel>
+      <div class="mt-4 grid grid-cols-6 gap-2 sm:gap-3 lg:gap-5">
         {squad.map((member) => (
-          <a href="/team" title={member.name} class="block min-w-0">
+          <a href="/team" title={member.name} class="links-face">
             <Image
               src={member.avatar}
               alt={member.name}
               width={240}
               height={240}
-              class="w-full aspect-square rounded-2xl object-cover border border-white/15 bg-[#1a0f24]"
             />
           </a>
         ))}
       </div>
-
-      <p class="text-center text-xs text-white/45 mt-6">
-        <a href="/" class="hover:text-white/70">workingdevshero.com</a>
-      </p>
     </div>
-  </div>
+
+    <!-- Street level, as in the site footer -->
+    <Skyline fill="street" seed={58} height={90} anchored={false} class="links-skyline" />
+    <p class="links-street">
+      <a href="/">workingdevshero.com</a>
+    </p>
+  </section>
 </BaseLayout>
+
+<style>
+  .links-top {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  /* The scene dissolves into the night under it */
+  .links-art {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    -webkit-mask-image: linear-gradient(#000 55%, transparent);
+    mask-image: linear-gradient(#000 55%, transparent);
+  }
+
+  .links-art :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 22%;
+  }
+
+  .links-head {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: start;
+    gap: 0.7rem;
+    margin-top: -2.5rem;
+    padding-bottom: 1rem;
+  }
+
+  /* The logo in a lit window */
+  .links-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.75rem;
+    height: 4.75rem;
+    margin-bottom: 0.15rem;
+    background: var(--night-2);
+    border: 1px solid rgb(246 189 75 / 0.5);
+    border-radius: 50%;
+    box-shadow: 0 0 34px rgb(246 189 75 / 0.18);
+  }
+
+  .links-logo img {
+    width: 70%;
+    height: 70%;
+    object-fit: contain;
+  }
+
+  .links-name {
+    font-size: clamp(2rem, 6vw, 2.75rem);
+  }
+
+  .links-line {
+    max-width: 30rem;
+    color: var(--soft);
+    font-size: 1.05rem;
+    line-height: 1.5;
+  }
+
+  .links-part {
+    padding-block: 1.25rem;
+  }
+
+  .links-face {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--night-2);
+    border: 1px solid var(--line);
+    border-radius: theme('borderRadius.control');
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+
+  .links-face:hover {
+    border-color: rgb(246 189 75 / 0.6);
+    box-shadow: 0 0 40px rgb(246 189 75 / 0.22);
+  }
+
+  .links-face :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  .links-end {
+    padding-bottom: 0;
+  }
+
+  /* The skyline is cut from the street, so the two must meet with no seam */
+  .links-end :global(.links-skyline) {
+    margin-top: 1.5rem;
+    margin-bottom: -1px;
+  }
+
+  .links-street {
+    padding: 1.25rem 1.25rem 2rem;
+    background: var(--night-street);
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-align: center;
+  }
+
+  .links-street a {
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .links-street a:hover {
+    color: var(--gold);
+  }
+
+  @media (min-width: 900px) {
+    /* The scene moves to the right and dissolves leftward, as in PageHero; a plum veil takes its bottom edge */
+    .links-art {
+      position: absolute;
+      inset: 0 0 0 auto;
+      z-index: 0;
+      width: 62%;
+      aspect-ratio: auto;
+      -webkit-mask-image: linear-gradient(90deg, transparent 12%, #000 58%);
+      mask-image: linear-gradient(90deg, transparent 12%, #000 58%);
+    }
+
+    .links-art::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(transparent 52%, var(--night-0));
+    }
+
+    .links-head {
+      gap: 1rem;
+      margin-top: 0;
+      padding-block: 4.5rem 3.5rem;
+    }
+
+    .links-logo {
+      width: 5.5rem;
+      height: 5.5rem;
+    }
+
+    .links-part {
+      padding-block: 1.75rem;
+    }
+
+    .links-end {
+      padding-bottom: 0;
+    }
+  }
+</style>

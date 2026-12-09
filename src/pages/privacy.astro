@@ -1,17 +1,20 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import PageHero from '@components/layout/PageHero.astro';
+import SceneBand from '@components/layout/SceneBand.astro';
+import { scenes } from '@/data/scenes';
 ---
 
 <BaseLayout
   title="Privacy Policy"
   description="Privacy Policy for Working Dev's Hero. Learn how we collect, use, and protect your personal information."
 >
-  <section class="section bg-white">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h1 class="text-4xl font-heading font-bold text-primary mb-4">Privacy Policy</h1>
-      <p class="text-gray-500 mb-8">Last updated: December 27, 2025</p>
+  <PageHero title="Privacy Policy">
+    <p slot="actions" class="meta">Last updated: December 27, 2025</p>
+  </PageHero>
 
-      <div class="prose prose-lg max-w-none">
+  <section class="section">
+    <div class="wrap-prose prose prose-rooftop">
         <p>
           This Privacy Policy describes Our policies and procedures on the collection, use and disclosure of Your information when You use the Service and tells You about Your privacy rights and how the law protects You.
         </p>
@@ -146,14 +149,16 @@ import BaseLayout from '@layouts/BaseLayout.astro';
         <p>
           You are advised to review this Privacy Policy periodically for any changes. Changes to this Privacy Policy are effective when they are posted on this page.
         </p>
-
-        <h2>Contact Us</h2>
-        <p>If you have any questions about this Privacy Policy, You can contact us:</p>
-        <ul>
-          <li>By email: <a href="mailto:bobby@workingdevshero.com">bobby@workingdevshero.com</a></li>
-          <li>By visiting the contact page on our website: <a href="/contact">/contact</a></li>
-        </ul>
-      </div>
     </div>
   </section>
+
+  <!-- Contact Us: the policy's last section, as the page's closing band -->
+  <SceneBand scene={scenes.coffee}>
+    <h2 class="title-section">Contact Us</h2>
+    <p class="subhead">If you have any questions about this Privacy Policy, You can contact us:</p>
+    <ul class="window-list w-full">
+      <li><span>By email: <a href="mailto:bobby@workingdevshero.com" class="text-link">bobby@workingdevshero.com</a></span></li>
+      <li><span>By visiting the contact page on our website: <a href="/contact" class="text-link">/contact</a></span></li>
+    </ul>
+  </SceneBand>
 </BaseLayout>

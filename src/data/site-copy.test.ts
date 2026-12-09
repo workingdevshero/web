@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { services } from './services';
 import { socialLinks } from './social';
 import { SITE_TAGLINE } from '../utils/agentContent';
 
@@ -13,6 +14,8 @@ describe('positioning', () => {
     'src/components/home/PortfolioPreview.astro',
     'src/components/home/ServicesPreview.astro',
     'src/components/layout/Footer.astro',
+    'src/data/case-studies.ts',
+    'src/data/services.ts',
     'src/layouts/BaseLayout.astro',
     'src/layouts/ServicePage.astro',
     'src/pages/about.astro',
@@ -103,17 +106,12 @@ describe('navigation', () => {
 });
 
 describe('contact form', () => {
-  it('offers every service listed on the site', () => {
+  it('offers every service listed on the site, then Other', () => {
     const contact = repoFile('src/pages/contact.astro');
-    for (const value of ['full-stack', 'automations', 'factory', 'consulting']) {
-      expect(contact).toContain(`<option value="${value}">`);
-    }
-  });
-
-  it('lists the services in the same order as the rest of the site, Full-Stack Development first', () => {
-    const contact = repoFile('src/pages/contact.astro');
-    const values = [...contact.matchAll(/<option value="([a-z-]+)">/g)].map((match) => match[1]);
-    expect(values).toEqual(['full-stack', 'automations', 'factory', 'consulting', 'other']);
+    expect(services.map((service) => service.slug)).toEqual(['full-stack', 'automations', 'factory', 'consulting']);
+    expect(contact).toMatch(
+      /\{services\.map\(\(service\) => <option value=\{service\.slug\}>\{service\.name\}<\/option>\)\}\s*<option value="other">Other<\/option>/,
+    );
   });
 });
 
@@ -217,7 +215,8 @@ describe('software factory case study', () => {
   it('targets "software factory" in the title, description and heading', () => {
     expect(page).toContain('title="AI Software Factory - Supermog Case Study"');
     expect(page).toMatch(/description="Our AI software factory/);
-    expect(page).toMatch(/<h1[^>]*>\s*Software Factory\s*<\/h1>/);
+    // PageHero renders its title as the page's <h1>
+    expect(page).toMatch(/<PageHero\b[^>]*\btitle="Software Factory"/);
   });
 
   it('presents Supermog as our instance that we also set up for clients', () => {

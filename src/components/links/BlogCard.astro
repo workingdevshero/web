@@ -1,5 +1,10 @@
 ---
+/**
+ * A recent post on the links page: its cover in a lit-window frame, its title
+ * and its date. The whole card is one link.
+ */
 import PostMedia from '@components/blog/PostMedia.astro';
+import LitWindow from '@components/ui/LitWindow.astro';
 
 interface Props {
   href: string;
@@ -18,27 +23,37 @@ const dateLabel = date.toLocaleDateString('en-US', {
 });
 ---
 
-<a
-  href={href}
-  class="group flex flex-col h-full w-full min-w-0 overflow-hidden rounded-2xl border border-white/15 bg-white/10 text-white hover:bg-white/15 backdrop-blur-md transition-colors"
->
-  <div class="aspect-video overflow-hidden bg-gradient-to-br from-primary/40 to-secondary/40">
-    {heroImage ? (
-      <PostMedia
-        image={heroImage}
-        video={heroVideo}
-        alt=""
-        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-      />
-    ) : (
-      <div class="w-full h-full flex items-center justify-center text-white/40 text-3xl" aria-hidden="true">
-        📝
-      </div>
-    )}
-  </div>
-  <div class="px-4 py-3 flex-grow">
-    <h3 class="font-heading text-base font-bold leading-snug break-words line-clamp-2">{title}</h3>
-    <time class="block text-xs text-white/65 mt-1.5" datetime={date.toISOString()}>{dateLabel}</time>
-  </div>
+<a href={href} class="blog-card group">
+  <LitWindow ratio="16 / 9" class="post-cover">
+    {heroImage && <PostMedia image={heroImage} video={heroVideo} alt="" loading="lazy" />}
+  </LitWindow>
+  <h3 class="blog-card-title">{title}</h3>
+  <time class="blog-card-date" datetime={date.toISOString()}>{dateLabel}</time>
 </a>
 
+<style>
+  .blog-card {
+    display: grid;
+    align-content: start;
+    gap: 0.7rem;
+    min-width: 0;
+    text-decoration: none;
+  }
+
+  .blog-card-title {
+    margin-top: 0.2rem;
+    font-size: 1.2rem;
+    line-height: 1.16;
+    overflow-wrap: break-word;
+    transition: color 0.2s;
+  }
+
+  .blog-card:hover .blog-card-title {
+    color: var(--gold);
+  }
+
+  .blog-card-date {
+    color: var(--muted);
+    font: 400 0.8rem/1 theme('fontFamily.mono');
+  }
+</style>
