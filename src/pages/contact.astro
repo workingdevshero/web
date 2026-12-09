@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import SocialIcons from '@components/ui/SocialIcons.astro';
+import { services } from '@/data/services';
 ---
 
 <BaseLayout
@@ -30,10 +31,15 @@ import SocialIcons from '@components/ui/SocialIcons.astro';
           <h2 class="text-2xl font-heading font-bold text-primary mb-6">
             Send Us a Message
           </h2>
+          <!--
+            Posts to Formspree as-is without JavaScript. The script below sends it from the page, and
+            shows the error and the confirmation by removing their hidden attribute.
+          -->
           <form
             action="https://formspree.io/f/mbdjoppd"
             method="POST"
             class="space-y-6"
+            data-contact-form
           >
             <div class="grid md:grid-cols-2 gap-6">
               <div>
@@ -87,10 +93,7 @@ import SocialIcons from '@components/ui/SocialIcons.astro';
                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary focus:border-transparent transition-colors"
               >
                 <option value="">Select a service...</option>
-                <option value="automations">AI Automations</option>
-                <option value="full-stack">Full-Stack Development</option>
-                <option value="factory">Software Factory</option>
-                <option value="consulting">Consulting</option>
+                {services.map((service) => <option value={service.slug}>{service.name}</option>)}
                 <option value="other">Other</option>
               </select>
             </div>
@@ -109,6 +112,11 @@ import SocialIcons from '@components/ui/SocialIcons.astro';
               ></textarea>
             </div>
 
+            <p class="text-red-700" role="alert" data-contact-error hidden>
+              Your message didn't send. Check your connection and try again, or email us at
+              <a href="mailto:hello@workingdevshero.com" class="underline">hello@workingdevshero.com</a>.
+            </p>
+
             <button
               type="submit"
               class="w-full btn-primary"
@@ -116,6 +124,15 @@ import SocialIcons from '@components/ui/SocialIcons.astro';
               Send Message
             </button>
           </form>
+
+          <div class="p-6 bg-primary-50 rounded-xl" role="status" tabindex="-1" data-contact-confirmation hidden>
+            <h3 class="font-heading font-semibold text-lg text-primary mb-2">
+              Thanks, We Got Your Message
+            </h3>
+            <p class="text-gray-600">
+              We typically respond within 24-48 hours, and we'll reply to the email address you gave us.
+            </p>
+          </div>
         </div>
 
         <!-- Contact Info -->
@@ -158,3 +175,45 @@ import SocialIcons from '@components/ui/SocialIcons.astro';
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  import posthog from 'posthog-js';
+  import { submitContactForm } from '@/lib/contact-form';
+
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  const confirmation = document.querySelector<HTMLElement>('[data-contact-confirmation]');
+  const error = document.querySelector<HTMLElement>('[data-contact-error]');
+  const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+  if (form && confirmation && error && button) {
+    const label = button.textContent;
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      void submitContactForm(
+        {
+          action: form.action,
+          data: () => new FormData(form),
+          setSending(sending) {
+            button.disabled = sending;
+            button.textContent = sending ? 'Sending...' : label;
+            if (sending) error.hidden = true;
+          },
+          showConfirmation() {
+            form.hidden = true;
+            confirmation.hidden = false;
+            confirmation.focus({ preventScroll: true });
+            // Hiding the form shortens the page, which can leave the message under the fixed header.
+            confirmation.scrollIntoView({ block: 'center' });
+          },
+          showError() {
+            error.hidden = false;
+          },
+          // form.submit() skips this listener, so the browser posts to Formspree as it would without the script.
+          submitNatively: () => form.submit(),
+        },
+        posthog,
+      );
+    });
+  }
+</script>

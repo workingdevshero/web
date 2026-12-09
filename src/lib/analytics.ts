@@ -7,6 +7,10 @@ import type { PostHogConfig } from 'posthog-js';
  * site registers a `product` super property and dashboards filter on it
  * (or on `$host`). The project key is a public, write-only token and is
  * meant to ship in the page source.
+ *
+ * Autocapture is off, so beyond pageviews PostHog only hears the events named
+ * below. They follow Automate It's convention: snake_case, the thing first and
+ * a past-tense verb after it (`task_created`, `signed_up`).
  */
 export const POSTHOG_KEY = 'phc_zJPF68yYJU8yJnwvBG9dss3CuvZN2NbBU4cr7W5qNYKU';
 
@@ -52,4 +56,96 @@ export function initAnalytics(client: AnalyticsClient): boolean {
   client.init(POSTHOG_KEY, posthogConfig);
   client.register({ product: PRODUCT });
   return true;
+}
+
+/** The contact form was sent. `service` is the service the visitor picked, or `unspecified`. */
+export const CONTACT_SUBMITTED = 'contact_submitted';
+
+/**
+ * The contact form could not be sent from the page. `status` is the HTTP status
+ * Formspree answered with, or `network` when the request never got there.
+ */
+export const CONTACT_SUBMIT_FAILED = 'contact_submit_failed';
+
+/** A link to the contact page was clicked. `location` says where on the page; `label` is the link text. */
+export const CONTACT_CTA_CLICKED = 'contact_cta_clicked';
+
+/** A link to automate.it.com was clicked. Same properties, plus the `href` it leads to. */
+export const AUTOMATE_IT_LINK_CLICKED = 'automate_it_link_clicked';
+
+/** The slice of the posthog-js client that sends events. Injected for tests. */
+export interface CaptureClient {
+  capture(event: string, properties?: Record<string, string>, options?: { send_instantly?: boolean }): unknown;
+}
+
+export type TrackedLink = 'contact' | 'automate-it';
+
+/**
+ * Which tracked destination a link leads to, if any. `pageUrl` is the page the
+ * link is on; a link to the contact page from the contact page is not a call to action.
+ */
+export function trackedLink(href: string, pageUrl: string): TrackedLink | null {
+  let url: URL;
+  let page: URL;
+  try {
+    page = new URL(pageUrl);
+    url = new URL(href, page);
+  } catch {
+    return null;
+  }
+  if (url.hostname === 'automate.it.com' || url.hostname.endsWith('.automate.it.com')) return 'automate-it';
+  const isContact = (pathname: string) => /^\/contact\/?$/.test(pathname);
+  if (url.origin === page.origin && isContact(url.pathname) && !isContact(page.pathname)) return 'contact';
+  return null;
+}
+
+/** A clicked link, reduced to what tracking reads from it. An `<a>` element fits. */
+export interface ClickedLink {
+  href: string;
+  textContent: string | null;
+  closest(selector: string): { getAttribute(name: string): string | null } | null;
+}
+
+/**
+ * Where on the page a link sits: the site `header` or `footer`, the page's
+ * first section (`hero`), its last (`closing`), or the `body` between them.
+ * It is read from the page structure, so new pages need no markup. A
+ * `data-cta-location` attribute on the link or an ancestor overrides it.
+ */
+export function linkLocation(link: ClickedLink): string {
+  const named = link.closest('[data-cta-location]')?.getAttribute('data-cta-location');
+  if (named) return named;
+  if (link.closest('body > header')) return 'header';
+  if (link.closest('body > footer')) return 'footer';
+  if (link.closest('main > section:first-of-type')) return 'hero';
+  if (link.closest('main > section:last-of-type')) return 'closing';
+  return 'body';
+}
+
+/** Something clicks can be listened for on. `document` fits. */
+export interface ClickSource {
+  addEventListener(type: 'click', listener: (event: { target: unknown }) => void): void;
+}
+
+/**
+ * Reports clicks on links to the contact page and to automate.it.com.
+ * One listener on the document covers every link, including ones added later.
+ */
+export function trackLinkClicks(client: CaptureClient, source: ClickSource, pageUrl: () => string): void {
+  source.addEventListener('click', (event) => {
+    const target = event.target as { closest?(selector: string): ClickedLink | null } | null;
+    const link = target?.closest?.('a[href]');
+    if (!link) return;
+    const destination = trackedLink(link.href, pageUrl());
+    if (!destination) return;
+
+    const properties = {
+      location: linkLocation(link),
+      label: (link.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 80),
+    };
+    // Sent at once: the click is about to navigate away, and a queued event could be lost.
+    const options = { send_instantly: true };
+    if (destination === 'contact') client.capture(CONTACT_CTA_CLICKED, properties, options);
+    else client.capture(AUTOMATE_IT_LINK_CLICKED, { ...properties, href: link.href }, options);
+  });
 }

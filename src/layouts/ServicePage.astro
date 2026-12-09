@@ -1,6 +1,8 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import Button from '@components/ui/Button.astro';
+import { serviceForPath } from '@/data/services';
+import { serviceNode } from '@/lib/structured-data';
 
 interface Props {
   title: string;
@@ -14,9 +16,15 @@ interface Props {
 }
 
 const { title, description, icon, heroImage, features, benefits, examples = [] } = Astro.props;
+
+// A service page has to be in the lineup, under the same name, or llms.txt and the JSON-LD would leave it out.
+const service = serviceForPath(Astro.url.pathname);
+if (service?.name !== title) {
+  throw new Error(`${Astro.url.pathname}: list this page in src/data/services.ts with the name "${title}"`);
+}
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} structuredData={[serviceNode(Astro.site!.href, service, description)]}>
   <!-- Hero Section -->
   <section class="section bg-gradient-to-br from-primary-50 via-white to-secondary-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

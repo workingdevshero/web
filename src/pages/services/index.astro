@@ -2,13 +2,13 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import SectionHeading from '@components/ui/SectionHeading.astro';
 import Button from '@components/ui/Button.astro';
+import { services, type ServiceSlug } from '@/data/services';
+import { serviceListNode } from '@/lib/structured-data';
 
-const services = [
-  {
-    title: 'AI Automations',
+/** The longer description and the highlights each card shows. Names, links and order come from src/data/services.ts. */
+const details: Record<ServiceSlug, { description: string; features: string[] }> = {
+  automations: {
     description: 'Hand your weekly busywork to AI agents and keep the final say. They draft the posts, reports and documents, and nothing goes out until you approve it.',
-    icon: '🤖',
-    href: '/services/automations',
     features: [
       'Social posts drafted in your brand voice',
       'Reports, documents and spreadsheets written for you',
@@ -16,11 +16,8 @@ const services = [
       'Powered by Automate It',
     ],
   },
-  {
-    title: 'Full-Stack Development',
+  'full-stack': {
     description: 'End-to-end web, mobile, and desktop application development. We design the app, build it, release it, and keep improving it after launch.',
-    icon: '⚡',
-    href: '/services/full-stack',
     features: [
       'Web, mobile, and desktop app development',
       'API, MCP, and CLI design and implementation',
@@ -28,11 +25,8 @@ const services = [
       'Cloud infrastructure',
     ],
   },
-  {
-    title: 'Software Factory',
+  factory: {
     description: 'Label a GitHub issue and a fleet of AI agents writes the code, reviews it, and proves it works before it merges. We set one up on your hardware and your repositories.',
-    icon: '🏭',
-    href: '/services/factory',
     features: [
       'Code written from your GitHub issues',
       'A second agent reviews every pull request',
@@ -40,11 +34,8 @@ const services = [
       "Your team's review and merge rules",
     ],
   },
-  {
-    title: 'Consulting',
+  consulting: {
     description: 'Find out where AI fits in your business, what to build, and what to buy off the shelf.',
-    icon: '🎯',
-    href: '/services/consulting',
     features: [
       "A review of your team's repeat work",
       'An AI roadmap: what to do first',
@@ -52,12 +43,15 @@ const services = [
       'Architecture and technology stack review',
     ],
   },
-];
+};
+
+const cards = services.map((service) => ({ ...service, ...details[service.slug] }));
 ---
 
 <BaseLayout
   title="Services"
   description="AI automations, full-stack development, software factories, and consulting from a team that ships real projects with AI agents."
+  structuredData={[serviceListNode(Astro.site!.href)]}
 >
   <!-- Hero Section -->
   <section class="section bg-gradient-to-br from-primary-50 via-white to-secondary-50">
@@ -75,11 +69,11 @@ const services = [
   <section class="section bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid md:grid-cols-2 gap-8">
-        {services.map((service) => (
+        {cards.map((service) => (
           <div class="card p-8 border border-gray-100">
             <span class="text-5xl mb-6 block">{service.icon}</span>
             <h2 class="text-2xl font-heading font-bold text-primary mb-4">
-              {service.title}
+              {service.name}
             </h2>
             <p class="text-gray-600 mb-6">
               {service.description}
@@ -94,7 +88,7 @@ const services = [
                 </li>
               ))}
             </ul>
-            <Button href={service.href} variant="secondary" size="sm">
+            <Button href={service.path} variant="secondary" size="sm">
               Learn More
             </Button>
           </div>

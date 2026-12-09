@@ -1,33 +1,7 @@
 ---
 import SectionHeading from '@components/ui/SectionHeading.astro';
 import Button from '@components/ui/Button.astro';
-
-const services = [
-  {
-    title: 'AI Automations',
-    description: 'Hand your weekly busywork to AI agents. They draft the posts, reports and documents, and you approve each one.',
-    icon: '🤖',
-    href: '/services/automations',
-  },
-  {
-    title: 'Full-Stack Development',
-    description: 'End-to-end web, mobile, and desktop application development for your business and your customers.',
-    icon: '⚡',
-    href: '/services/full-stack',
-  },
-  {
-    title: 'Software Factory',
-    description: 'AI agents that turn your GitHub issues into reviewed, verified pull requests, on your own hardware.',
-    icon: '🏭',
-    href: '/services/factory',
-  },
-  {
-    title: 'Consulting',
-    description: 'Find out where AI fits in your business, what to build, and what to buy off the shelf.',
-    icon: '🎯',
-    href: '/services/consulting',
-  },
-];
+import { services } from '@/data/services';
 ---
 
 <!-- -mt-0.5: paints over the hero's bottom rows so no hairline shows at fractional DPRs (incl. Safari) -->
@@ -41,15 +15,15 @@ const services = [
     <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
       {services.map((service) => (
         <a
-          href={service.href}
+          href={service.path}
           class="group p-6 bg-gradient-to-br from-primary-50 to-secondary-50 rounded-2xl hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
         >
           <span class="text-4xl mb-4 block">{service.icon}</span>
           <h3 class="text-xl font-heading font-bold text-primary mb-2 group-hover:text-secondary transition-colors">
-            {service.title}
+            {service.name}
           </h3>
           <p class="text-gray-600 text-sm">
-            {service.description}
+            {service.summary}
           </p>
         </a>
       ))}

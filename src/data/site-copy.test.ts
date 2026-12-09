@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { services } from './services';
 import { socialLinks } from './social';
 import { SITE_TAGLINE } from '../utils/agentContent';
 
@@ -13,6 +14,8 @@ describe('positioning', () => {
     'src/components/home/PortfolioPreview.astro',
     'src/components/home/ServicesPreview.astro',
     'src/components/layout/Footer.astro',
+    'src/data/case-studies.ts',
+    'src/data/services.ts',
     'src/layouts/BaseLayout.astro',
     'src/layouts/ServicePage.astro',
     'src/pages/about.astro',
@@ -103,11 +106,12 @@ describe('navigation', () => {
 });
 
 describe('contact form', () => {
-  it('offers every service listed on the site', () => {
+  it('offers every service listed on the site, then Other', () => {
     const contact = repoFile('src/pages/contact.astro');
-    for (const value of ['automations', 'full-stack', 'factory', 'consulting']) {
-      expect(contact).toContain(`<option value="${value}">`);
-    }
+    expect(services.map((service) => service.slug)).toEqual(['automations', 'full-stack', 'factory', 'consulting']);
+    expect(contact).toMatch(
+      /\{services\.map\(\(service\) => <option value=\{service\.slug\}>\{service\.name\}<\/option>\)\}\s*<option value="other">Other<\/option>/,
+    );
   });
 });
 
