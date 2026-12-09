@@ -46,7 +46,8 @@ function random(seed: number): () => number {
 }
 
 const BUILDING_WIDTHS = [34, 42, 52, 60, 72, 88, 104];
-const GAPS = [0, 0, 2, 6];
+/** Most buildings touch; some leave an alley. Nothing narrower, which would read as a crack over a bright scene. */
+const GAPS = [0, 0, 0, 6];
 /** Some buildings are dark, most are ordinary, a few have everyone working late. */
 const OCCUPANCY = [0, 0.5, 1, 1, 1.6];
 const WINDOW_GLOW = [0.5, 0.7, 0.9, 1];

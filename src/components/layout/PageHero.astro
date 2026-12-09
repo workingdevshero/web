@@ -8,7 +8,7 @@
  * `<LitWindow tone="lit">` holding a screenshot. With neither it is a plain
  * title block. Put buttons in the `actions` slot.
  */
-import { Image } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import Skyline from '@components/ui/Skyline.astro';
 import { SCENE_WIDTHS, type Scene } from '@/data/scenes';
 
@@ -21,35 +21,48 @@ interface Props {
   /** Which part of the scene to keep, as a CSS object-position. */
   scenePosition?: string;
   /**
-   * A loop of the same scene, under public/. It plays over the still on wide
-   * screens only, never for reduced motion, and costs nothing until played
+   * A loop of the scene, under public/, with its first frame as `poster`. It
+   * takes the still's place on wide screens only and never for reduced motion;
+   * everyone else keeps the still and never downloads the loop
    * (src/lib/hero-video.ts).
    */
-  sceneVideo?: string;
+  sceneVideo?: { src: string; poster: string };
   /** Each seed draws a different skyline. */
   skylineSeed?: number;
 }
 
 const { title, lede, crumbs = [], scene, scenePosition = '58% 40%', sceneVideo, skylineSeed = 19 } = Astro.props;
 const hasMedia = Astro.slots.has('media');
+
+const still = scene && (await getImage({ src: scene.src, widths: SCENE_WIDTHS, format: 'webp' }));
+// Where the loop plays. The still's <picture> loads a 1-pixel blank there, so the loop's viewers do not also download the still.
+const LOOP_MEDIA = '(min-width: 900px) and (prefers-reduced-motion: no-preference)';
+const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 ---
 
 <section class:list={['page-top under-header', scene && 'page-top-scene', hasMedia && 'page-top-media']}>
-  {scene && (
+  {scene && still && (
     <div class="page-art">
-      <Image
-        src={scene.src}
-        alt={scene.alt}
-        widths={SCENE_WIDTHS}
-        sizes="(min-width: 900px) 64vw, 100vw"
-        loading="eager"
-        fetchpriority="high"
-        style={`object-position:${scenePosition}`}
-      />
+      <picture>
+        {sceneVideo && <source media={LOOP_MEDIA} srcset={BLANK} />}
+        <img
+          src={still.src}
+          srcset={still.srcSet.attribute}
+          sizes="(min-width: 900px) 64vw, 100vw"
+          alt={scene.alt}
+          width={scene.src.width}
+          height={scene.src.height}
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          style={`object-position:${scenePosition}`}
+        />
+      </picture>
       {sceneVideo && (
         <video
           data-page-video
-          src={sceneVideo}
+          src={sceneVideo.src}
+          poster={sceneVideo.poster}
           muted
           loop
           playsinline
@@ -103,9 +116,6 @@ const hasMedia = Astro.slots.has('media');
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const sync = () => syncHeroVideos(videos, reduceMotion.matches);
 
-    // The loop fades in over the still once it has a frame to show, so nothing flashes.
-    for (const video of videos) video.addEventListener('playing', () => video.classList.add('is-playing'), { once: true });
-
     sync();
     reduceMotion.addEventListener('change', sync);
     // The loop is hidden below the width where the scene moves to the side.
@@ -139,7 +149,7 @@ const hasMedia = Astro.slots.has('media');
     mask-image: linear-gradient(#000 50%, transparent);
   }
 
-  .page-art :global(img),
+  .page-art img,
   .page-art video {
     position: absolute;
     inset: 0;
@@ -148,15 +158,9 @@ const hasMedia = Astro.slots.has('media');
     object-fit: cover;
   }
 
-  /* Phones keep the still: the loop is never shown, so never downloaded */
+  /* Phones, and anyone who asks for reduced motion, keep the still: the loop is never shown, so never downloaded */
   .page-art video {
     display: none;
-    opacity: 0;
-    transition: opacity 0.6s;
-  }
-
-  .page-art video:global(.is-playing) {
-    opacity: 1;
   }
 
   .page-head {
@@ -211,10 +215,6 @@ const hasMedia = Astro.slots.has('media');
       mask-image: linear-gradient(90deg, transparent 24%, #000 60%);
     }
 
-    .page-art video {
-      display: block;
-    }
-
     .page-head,
     .page-top-scene .page-head {
       margin-top: 0;
@@ -230,6 +230,13 @@ const hasMedia = Astro.slots.has('media');
       grid-template-columns: 5fr 6fr;
       align-items: center;
       gap: 3.5rem;
+    }
+  }
+
+  /* The same condition as LOOP_MEDIA above */
+  @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+    .page-art video {
+      display: block;
     }
   }
 </style>

@@ -1,14 +1,18 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import PageHero from '@components/layout/PageHero.astro';
+import SceneBand from '@components/layout/SceneBand.astro';
+import Arrow from '@components/ui/Arrow.astro';
 import Button from '@components/ui/Button.astro';
+import SectionHeading from '@components/ui/SectionHeading.astro';
+import { scenes } from '@/data/scenes';
+import { serviceArt } from '@/data/service-art';
 import { serviceForPath } from '@/data/services';
 import { serviceNode } from '@/lib/structured-data';
 
 interface Props {
   title: string;
   description: string;
-  icon: string;
-  heroImage?: string;
   features: string[];
   /** Heading over the features list. */
   featuresTitle?: string;
@@ -22,8 +26,6 @@ interface Props {
 const {
   title,
   description,
-  icon,
-  heroImage,
   features,
   featuresTitle = "What's Included",
   benefits,
@@ -36,95 +38,73 @@ const service = serviceForPath(Astro.url.pathname);
 if (service?.name !== title) {
   throw new Error(`${Astro.url.pathname}: list this page in src/data/services.ts with the name "${title}"`);
 }
+
+// The scene that dissolves into the sky at the top of the page.
+const art = serviceArt[service.slug];
 ---
 
 <BaseLayout title={title} description={description} structuredData={[serviceNode(Astro.site!.href, service, description)]}>
-  <!-- Hero Section -->
-  <section class="section bg-gradient-to-br from-primary-50 via-white to-secondary-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class:list={[heroImage ? "grid lg:grid-cols-2 gap-12 items-center" : ""]}>
-        <div class:list={[heroImage ? "" : "max-w-3xl"]}>
-          <span class="text-6xl mb-6 block">{icon}</span>
-          <h1 class="text-4xl md:text-5xl font-heading font-bold text-primary mb-6">
-            {title}
-          </h1>
-          <p class="text-lg md:text-xl text-gray-600 mb-8">
-            {description}
-          </p>
-          <Button href="/contact" variant="primary" size="lg">
-            Get Started
-          </Button>
-        </div>
-        {heroImage && (
-          <div class="hidden lg:block">
-            <img
-              src={heroImage}
-              alt={title}
-              class="rounded-2xl shadow-xl w-full"
-            />
-          </div>
-        )}
-      </div>
-    </div>
-  </section>
+  <PageHero
+    title={title}
+    lede={description}
+    crumbs={[{ label: 'Services', href: '/services' }, { label: title }]}
+    scene={art.scene}
+    scenePosition={art.position}
+    sceneVideo={art.video}
+  >
+    <Button slot="actions" href="/contact" variant="primary">
+      Get Started
+    </Button>
+  </PageHero>
 
   <!-- Features Section -->
-  <section class="section bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl font-heading font-bold text-primary mb-8">
-        {featuresTitle}
-      </h2>
-      <div class="grid md:grid-cols-2 gap-6">
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={featuresTitle} />
+      <ul class="window-list window-list-3">
         {features.map((feature) => (
-          <div class="flex items-start gap-4 p-6 bg-primary-50 rounded-xl">
-            <svg class="w-6 h-6 text-accent mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-              <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-            </svg>
-            <span class="text-gray-700 font-medium">{feature}</span>
-          </div>
+          <li>{feature}</li>
         ))}
-      </div>
+      </ul>
     </div>
   </section>
 
   <!-- Benefits Section -->
-  <section class="section bg-gray-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl font-heading font-bold text-primary mb-8">
-        What You Can Expect
-      </h2>
-      <div class="grid md:grid-cols-3 gap-8">
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title="What You Can Expect" />
+      <ul class="bays bays-3 bays-plain">
         {benefits.map((benefit) => (
-          <div class="bg-white p-6 rounded-xl shadow-sm">
-            <h3 class="text-xl font-heading font-bold text-primary mb-3">
-              {benefit.title}
-            </h3>
-            <p class="text-gray-600">
-              {benefit.description}
-            </p>
-          </div>
+          <li>
+            <div class="bay">
+              <h3 class="title-item">
+                {benefit.title}
+              </h3>
+              <p>
+                {benefit.description}
+              </p>
+            </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   </section>
 
   <!-- Case Studies Section -->
   {examples.length > 0 && (
-    <section class="section bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-3xl font-heading font-bold text-primary mb-8">
-          {examplesTitle}
-        </h2>
-        <div class="grid md:grid-cols-2 gap-8">
+    <section class="section">
+      <div class="wrap">
+        <SectionHeading title={examplesTitle} />
+        <div class:list={['rooms', examples.length % 3 === 0 && 'rooms-3']}>
           {examples.map((example) => (
-            <a href={example.href} class="block p-6 rounded-xl border border-gray-100 hover:shadow-lg transition-shadow">
-              <h3 class="text-xl font-heading font-bold text-primary mb-3">
+            <a href={example.href} class="room">
+              <h3 class="title-card">
                 {example.title}
               </h3>
-              <p class="text-gray-600 mb-4">
+              <p>
                 {example.description}
               </p>
-              <span class="text-secondary font-semibold">Read the case study →</span>
+              <span class="more">Read the case study <Arrow /></span>
             </a>
           ))}
         </div>
@@ -136,22 +116,20 @@ if (service?.name !== title) {
   <slot />
 
   <!-- CTA Section -->
-  <section class="section bg-dark text-white">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6">
-        Tell Us What You Need
-      </h2>
-      <p class="text-lg text-gray-300 mb-8">
-        A few lines about your business is enough to start. We typically respond within 24-48 hours.
-      </p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <Button href="/contact" variant="primary" size="lg">
-          Contact Us
-        </Button>
-        <Button href="/services" variant="secondary" size="lg">
-          View All Services
-        </Button>
-      </div>
+  <SceneBand scene={scenes.dawn}>
+    <h2 class="title-section">
+      Tell Us What You Need
+    </h2>
+    <p class="subhead">
+      A few lines about your business is enough to start. We typically respond within 24-48 hours.
+    </p>
+    <div class="actions mt-3">
+      <Button href="/contact" variant="primary">
+        Contact Us
+      </Button>
+      <Button href="/services" variant="secondary">
+        View All Services
+      </Button>
     </div>
-  </section>
+  </SceneBand>
 </BaseLayout>

@@ -114,9 +114,9 @@ describe('service pages', () => {
     for (const name of caseStudies) expect(existsSync(repoFile(`src/pages/portfolio/${name}.astro`))).toBe(true);
   });
 
-  it.each(pages)('%s shows a hero image only if the file is in public/', (_slug, source) => {
-    const image = source.match(/heroImage="([^"]+)"/)?.[1];
-    if (image) expect(existsSync(repoFile(`public${image}`))).toBe(true);
+  // Each service's picture is listed in src/data/service-art.ts; service-art.test.ts checks the files.
+  it.each(pages)('%s names no hero image or icon of its own', (_slug, source) => {
+    expect(source).not.toMatch(/heroImage=|\bicon=/);
   });
 
   it.each(['development.png', 'consulting.png', 'custom-automations.png', 'code-review.png', 'services.png'])(
