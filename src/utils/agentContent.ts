@@ -99,7 +99,7 @@ ${postList}
 ## Optional
 
 - [About](${absoluteUrl(site, '/about/')}): Who we are and how we work
-- [Services](${absoluteUrl(site, '/services/')}): AI automations, full-stack development, software factories, and consulting
+- [Services](${absoluteUrl(site, '/services/')}): full-stack development, AI automations, software factories, and consulting
 - [Portfolio](${absoluteUrl(site, '/portfolio/')}): Selected projects and case studies
 - [Contact](${absoluteUrl(site, '/contact/')}): Get in touch
 `;

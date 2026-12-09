@@ -128,7 +128,7 @@ describe('renderLlmsTxt', () => {
       '> We build AI-powered software that ships: custom apps, AI agents that take on your busywork, and software factories for dev teams.'
     );
     expect(txt).toContain(
-      '- [Services](https://workingdevshero.com/services/): AI automations, full-stack development, software factories, and consulting'
+      '- [Services](https://workingdevshero.com/services/): full-stack development, AI automations, software factories, and consulting'
     );
   });
 });

@@ -105,9 +105,15 @@ describe('navigation', () => {
 describe('contact form', () => {
   it('offers every service listed on the site', () => {
     const contact = repoFile('src/pages/contact.astro');
-    for (const value of ['automations', 'full-stack', 'factory', 'consulting']) {
+    for (const value of ['full-stack', 'automations', 'factory', 'consulting']) {
       expect(contact).toContain(`<option value="${value}">`);
     }
+  });
+
+  it('lists the services in the same order as the rest of the site, Full-Stack Development first', () => {
+    const contact = repoFile('src/pages/contact.astro');
+    const values = [...contact.matchAll(/<option value="([a-z-]+)">/g)].map((match) => match[1]);
+    expect(values).toEqual(['full-stack', 'automations', 'factory', 'consulting', 'other']);
   });
 });
 

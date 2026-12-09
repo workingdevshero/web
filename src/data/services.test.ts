@@ -70,10 +70,10 @@ describe('service lineup', () => {
     'src/components/layout/Footer.astro',
   ];
 
-  it.each(lists)('%s lists AI Automations, Full-Stack Development, Software Factory and Consulting in that order', (path) => {
+  it.each(lists)('%s lists Full-Stack Development, AI Automations, Software Factory and Consulting in that order', (path) => {
     const source = readFileSync(repoFile(path), 'utf8');
     const hrefs = [...source.matchAll(/href: '(\/services\/[^']+)'/g)].map((m) => m[1]);
-    expect(hrefs).toEqual(['/services/automations', '/services/full-stack', '/services/factory', '/services/consulting']);
+    expect(hrefs).toEqual(['/services/full-stack', '/services/automations', '/services/factory', '/services/consulting']);
   });
 
   it.each(['operations-ai', 'custom-automations'])('merges /services/%s into /services/automations with a redirect', (slug) => {
