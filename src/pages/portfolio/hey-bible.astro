@@ -1,107 +1,106 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import PageHero from '@components/layout/PageHero.astro';
+import SceneBand from '@components/layout/SceneBand.astro';
 import Button from '@components/ui/Button.astro';
 import BuiltWith from '@components/portfolio/BuiltWith.astro';
+import CaseSection from '@components/portfolio/CaseSection.astro';
 import Lightbox from '@components/ui/Lightbox.astro';
+import LitWindow from '@components/ui/LitWindow.astro';
+import { scenes } from '@/data/scenes';
 ---
 
 <BaseLayout
-  bodyClass="legacy-light"
   title="Hey Bible - Case Study"
   description="An AI-powered Bible companion for iPhone and Android, with verse search, notes, AI chat, verse art, and an audiobook."
 >
-  <Fragment slot="head">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap" />
-  </Fragment>
-
   <!-- Hero Section -->
-  <section class="section hey-bible-hero relative overflow-hidden">
-    <img src="/images/portfolio/hey-bible/sprig-sage.svg" alt="" class="sprig sprig-top" />
-    <img src="/images/portfolio/hey-bible/sprig-rose.svg" alt="" class="sprig sprig-bottom" />
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-10 items-center">
-      <div>
-        <div class="flex flex-wrap gap-2 mb-6">
-          <span class="px-3 py-1 bg-white rounded-full text-sm font-semibold shadow-sm">Mobile App</span>
-          <span class="px-3 py-1 bg-white rounded-full text-sm font-semibold shadow-sm">iOS</span>
-          <span class="px-3 py-1 bg-white rounded-full text-sm font-semibold shadow-sm">Android</span>
-          <span class="px-3 py-1 bg-white rounded-full text-sm font-semibold shadow-sm">Capacitor</span>
-        </div>
-        <h1 class="wordmark flex items-center gap-4 text-5xl md:text-6xl mb-6">
-          <img src="/images/portfolio/hey-bible/mark.svg" alt="" width="48" height="57" class="w-10 md:w-12 h-auto" />
-          Hey Bible
-        </h1>
-        <p class="tagline text-xl">
-          Your AI-powered Bible companion. Find a verse, ask about it, hear it read aloud, and turn it into art to share.
-        </p>
-      </div>
-      <img src="/images/portfolio/hey-bible/meadow.svg" alt="Sticker of a shepherd with two sheep on a green hill" width="220" height="200" class="sticker w-64 md:w-96 h-auto mx-auto" />
+  <PageHero
+    crumbs={[{ label: 'Portfolio', href: '/portfolio' }, { label: 'Hey Bible' }]}
+    title="Hey Bible"
+    lede="Your AI-powered Bible companion. Find a verse, ask about it, hear it read aloud, and turn it into art to share."
+  >
+    <ul slot="actions" class="tags w-full">
+      <li>Mobile App</li>
+      <li>iOS</li>
+      <li>Android</li>
+      <li>Capacitor</li>
+    </ul>
+    <div slot="media" class="flex items-start justify-center gap-4 sm:gap-6">
+      <LitWindow tone="lit" ratio="750 / 1629" class="w-[min(46%,15rem)] rounded-panel">
+        <img src="/images/portfolio/hey-bible/search.webp" alt="Hey Bible: Search screen with Bible verses on cream sticker cards" width="750" height="1629" fetchpriority="high" class="lightbox-img cursor-zoom-in" />
+      </LitWindow>
+      <LitWindow tone="lit" ratio="750 / 1629" class="mt-10 w-[min(46%,15rem)] rounded-panel">
+        <img src="/images/portfolio/hey-bible/verse.webp" alt="Hey Bible: Psalm 119:105 with sticker art of a child carrying a lantern beside a sheep" width="750" height="1629" class="lightbox-img cursor-zoom-in" />
+      </LitWindow>
     </div>
-  </section>
+  </PageHero>
 
   <!-- Screenshots Section -->
-  <section class="section bg-white">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl font-heading font-bold text-primary mb-8 text-center">App Screenshots</h2>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-        <img src="/images/portfolio/hey-bible/search.webp" alt="Hey Bible: Search screen with Bible verses on cream sticker cards" class="rounded-2xl shadow-lg cursor-pointer hover:opacity-90 transition-opacity lightbox-img" />
-        <img src="/images/portfolio/hey-bible/verse.webp" alt="Hey Bible: Psalm 119:105 with sticker art of a child carrying a lantern beside a sheep" class="rounded-2xl shadow-lg cursor-pointer hover:opacity-90 transition-opacity lightbox-img" />
-        <img src="/images/portfolio/hey-bible/chat.webp" alt="Hey Bible: AI chat answering a question about Psalm 23" class="rounded-2xl shadow-lg cursor-pointer hover:opacity-90 transition-opacity lightbox-img" />
-        <img src="/images/portfolio/hey-bible/audiobook.webp" alt="Hey Bible: Audiobook playing Psalm 23, with art of David and his sheep" class="rounded-2xl shadow-lg cursor-pointer hover:opacity-90 transition-opacity lightbox-img" />
-        <img src="/images/portfolio/hey-bible/library.webp" alt="Hey Bible: Library of personal notes and chats" class="rounded-2xl shadow-lg cursor-pointer hover:opacity-90 transition-opacity lightbox-img" />
-        <img src="/images/portfolio/hey-bible/gallery.webp" alt="Hey Bible: Gallery of verse art in several styles" class="rounded-2xl shadow-lg cursor-pointer hover:opacity-90 transition-opacity lightbox-img" />
-        <img src="/images/portfolio/hey-bible/feed.webp" alt="Hey Bible: Feed post sharing John 10:27 with sticker art of a shepherd and sheep" class="rounded-2xl shadow-lg cursor-pointer hover:opacity-90 transition-opacity lightbox-img" />
-        <img src="/images/portfolio/hey-bible/9-widget.webp" alt="Hey Bible: iOS widget" class="rounded-2xl shadow-lg cursor-pointer hover:opacity-90 transition-opacity lightbox-img" />
-      </div>
-      <div class="text-center mt-8">
-        <a href="https://apps.apple.com/us/app/hey-bible/id6474075530" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-[#a4573e] hover:text-[#7d3f2b] transition-colors font-semibold">
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-          View on App Store
-        </a>
-      </div>
-
-      <div class="mt-12">
-        <h2 class="text-3xl font-heading font-bold text-primary mb-6">Overview</h2>
-        <div class="prose prose-lg max-w-none">
-          <p class="text-gray-600">
-            Hey Bible is an AI-powered Bible companion for iPhone and Android. Look up a verse in seven translations, save it, write notes, and chat with AI about what it means. Or listen: the Audiobook reads the whole Bible aloud, Genesis to Revelation. Any verse can become a picture, ready to share with friends in the app's Feed or on social media.
-          </p>
-        </div>
-      </div>
+  <CaseSection title="App Screenshots" wide>
+    <div class="grid grid-cols-3 gap-3 sm:gap-4 lg:grid-cols-6 lg:gap-5">
+      <LitWindow tone="lit" small ratio="750 / 1629" class="rounded-panel">
+        <img src="/images/portfolio/hey-bible/chat.webp" alt="Hey Bible: AI chat answering a question about Psalm 23" width="750" height="1629" loading="lazy" decoding="async" class="lightbox-img cursor-zoom-in" />
+      </LitWindow>
+      <LitWindow tone="lit" small ratio="750 / 1629" class="rounded-panel">
+        <img src="/images/portfolio/hey-bible/audiobook.webp" alt="Hey Bible: Audiobook playing Psalm 23, with art of David and his sheep" width="750" height="1629" loading="lazy" decoding="async" class="lightbox-img cursor-zoom-in" />
+      </LitWindow>
+      <LitWindow tone="lit" small ratio="750 / 1629" class="rounded-panel">
+        <img src="/images/portfolio/hey-bible/library.webp" alt="Hey Bible: Library of personal notes and chats" width="750" height="1629" loading="lazy" decoding="async" class="lightbox-img cursor-zoom-in" />
+      </LitWindow>
+      <LitWindow tone="lit" small ratio="750 / 1629" class="rounded-panel">
+        <img src="/images/portfolio/hey-bible/gallery.webp" alt="Hey Bible: Gallery of verse art in several styles" width="750" height="1629" loading="lazy" decoding="async" class="lightbox-img cursor-zoom-in" />
+      </LitWindow>
+      <LitWindow tone="lit" small ratio="750 / 1629" class="rounded-panel">
+        <img src="/images/portfolio/hey-bible/feed.webp" alt="Hey Bible: Feed post sharing John 10:27 with sticker art of a shepherd and sheep" width="750" height="1629" loading="lazy" decoding="async" class="lightbox-img cursor-zoom-in" />
+      </LitWindow>
+      <LitWindow tone="lit" small ratio="750 / 1629" class="rounded-panel">
+        <img src="/images/portfolio/hey-bible/9-widget.webp" alt="Hey Bible: iOS widget" width="750" height="1622" loading="lazy" decoding="async" class="lightbox-img cursor-zoom-in" />
+      </LitWindow>
     </div>
-  </section>
+    <div class="actions mt-8">
+      <Button href="https://apps.apple.com/us/app/hey-bible/id6474075530" variant="secondary" external>
+        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        View on App Store
+      </Button>
+    </div>
+  </CaseSection>
+
+  <!-- Overview Section -->
+  <CaseSection title="Overview">
+    <div class="prose prose-rooftop">
+      <p>
+        Hey Bible is an AI-powered Bible companion for iPhone and Android. Look up a verse in seven translations, save it, write notes, and chat with AI about what it means. Or listen: the Audiobook reads the whole Bible aloud, Genesis to Revelation. Any verse can become a picture, ready to share with friends in the app's Feed or on social media.
+      </p>
+    </div>
+  </CaseSection>
 
   <!-- Challenge Section -->
-  <section class="section bg-gray-50">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl font-heading font-bold text-primary mb-6">The Challenge</h2>
-      <div class="prose prose-lg max-w-none text-gray-600">
-        <p>
-          There are a lot of things to consider when creating an app and releasing it to the app store. In order to learn those skills it's important to go through the entire process multiple times. The Hey Bible app is the first app released by Working Dev's Hero LLC and paved the way for many to come.
-        </p>
-      </div>
+  <CaseSection title="The Challenge">
+    <div class="prose prose-rooftop">
+      <p>
+        There are a lot of things to consider when creating an app and releasing it to the app store. In order to learn those skills it's important to go through the entire process multiple times. The Hey Bible app is the first app released by Working Dev's Hero LLC and paved the way for many to come.
+      </p>
     </div>
-  </section>
+  </CaseSection>
 
   <!-- Solution Section -->
-  <section class="section bg-white">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl font-heading font-bold text-primary mb-6">Our Solution</h2>
-      <div class="prose prose-lg max-w-none text-gray-600">
-        <p>
-          A hybrid-mobile app built with Angular, Ionic, and Capacitor. The Hey Bible app leverages Supabase for its backend which is built to scale, and offers authentication via social providers.
-        </p>
-        <p>
-          The app leverages several AI Image Generator APIs which allows users to effortlessly generate beautiful representations of their favorite verses and share them directly to social media.
-        </p>
-        <p>
-          In November 2026 we redesigned the app around a look we call Storybook Sticker: cream pages, rounded type, and cards and characters cut out like stickers. The same design carries through dark mode, the website, the docs, and the podcast.
-        </p>
-        <p>
-          The app was created using the Cursor IDE and leveraged a variety of AI models including Claude Sonnet, Grok Code Fast, Gemini Pro, and Claude Opus.
-        </p>
-      </div>
+  <CaseSection title="Our Solution">
+    <div class="prose prose-rooftop">
+      <p>
+        A hybrid-mobile app built with Angular, Ionic, and Capacitor. The Hey Bible app leverages Supabase for its backend which is built to scale, and offers authentication via social providers.
+      </p>
+      <p>
+        The app leverages several AI Image Generator APIs which allows users to effortlessly generate beautiful representations of their favorite verses and share them directly to social media.
+      </p>
+      <p>
+        In November 2026 we redesigned the app around a look we call Storybook Sticker: cream pages, rounded type, and cards and characters cut out like stickers. The same design carries through dark mode, the website, the docs, and the podcast.
+      </p>
+      <p>
+        The app was created using the Cursor IDE and leveraged a variety of AI models including Claude Sonnet, Grok Code Fast, Gemini Pro, and Claude Opus.
+      </p>
     </div>
-  </section>
+  </CaseSection>
 
   <BuiltWith
     rows={[
@@ -113,68 +112,18 @@ import Lightbox from '@components/ui/Lightbox.astro';
   />
 
   <!-- CTA Section -->
-  <section class="section bg-dark text-white">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6">
-        Have an AI-Powered App Idea?
-      </h2>
-      <p class="text-lg text-gray-300 mb-8">
-        Let's discuss how we can bring intelligence to your application.
-      </p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <Button href="/contact" variant="primary" size="lg">
-          Start Your Project
-        </Button>
-        <Button href="/portfolio" variant="secondary" size="lg">
-          View More Projects
-        </Button>
-      </div>
+  <SceneBand scene={scenes.keyboard} scenePosition="60% center">
+    <h2 class="title-section">Have an AI-Powered App Idea?</h2>
+    <p class="subhead">Let's discuss how we can bring intelligence to your application.</p>
+    <div class="actions mt-3">
+      <Button href="/contact" variant="primary" size="lg">
+        Start Your Project
+      </Button>
+      <Button href="/portfolio" variant="secondary" size="lg">
+        View More Projects
+      </Button>
     </div>
-  </section>
+  </SceneBand>
 
   <Lightbox />
 </BaseLayout>
-
-<style>
-  /* Hey Bible's own palette and type, for this page's hero only. */
-  .hey-bible-hero {
-    background: #f3e8d6;
-    color: #43302a;
-  }
-
-  .wordmark {
-    font-family: 'Fredoka', sans-serif;
-    font-weight: 600;
-    color: #43302a;
-  }
-
-  .tagline {
-    color: #6b5347;
-  }
-
-  /* A white die-cut edge, then a soft shadow. */
-  .sticker {
-    filter: drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff)
-      drop-shadow(0 -5px 0 #fff) drop-shadow(0 10px 12px rgba(67, 48, 42, 0.22));
-    transform: rotate(2deg);
-  }
-
-  .sprig {
-    position: absolute;
-    width: 120px;
-    opacity: 0.6;
-    pointer-events: none;
-  }
-
-  .sprig-top {
-    top: -28px;
-    right: -20px;
-    transform: rotate(204deg);
-  }
-
-  .sprig-bottom {
-    bottom: -28px;
-    left: -24px;
-    transform: rotate(-24deg);
-  }
-</style>

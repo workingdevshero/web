@@ -1,90 +1,85 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import PageHero from '@components/layout/PageHero.astro';
+import SceneBand from '@components/layout/SceneBand.astro';
 import Button from '@components/ui/Button.astro';
 import BuiltWith from '@components/portfolio/BuiltWith.astro';
+import CaseSection from '@components/portfolio/CaseSection.astro';
 import Lightbox from '@components/ui/Lightbox.astro';
+import LitWindow from '@components/ui/LitWindow.astro';
+import { scenes } from '@/data/scenes';
 ---
 
 <BaseLayout
-  bodyClass="legacy-light"
   title="Chart Splat - Case Study"
   description="A serverless Chart.js API that converts JSON data into beautiful PNG charts in milliseconds."
 >
   <!-- Hero Section -->
-  <section class="section bg-gradient-to-br from-purple-600 to-pink-500 text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl">
-        <div class="flex flex-wrap gap-2 mb-6">
-          <span class="px-3 py-1 bg-white/20 rounded-full text-sm">API Service</span>
-          <span class="px-3 py-1 bg-white/20 rounded-full text-sm">Serverless</span>
-          <span class="px-3 py-1 bg-white/20 rounded-full text-sm">SaaS</span>
-        </div>
-        <h1 class="text-4xl md:text-5xl font-heading font-bold mb-6">
-          Chart Splat
-        </h1>
-        <p class="text-xl text-white/80">
-          A serverless Chart.js API that converts JSON data into beautiful PNG charts in milliseconds.
-        </p>
-      </div>
-    </div>
-  </section>
+  <PageHero
+    crumbs={[{ label: 'Portfolio', href: '/portfolio' }, { label: 'Chart Splat' }]}
+    title="Chart Splat"
+    lede="A serverless Chart.js API that converts JSON data into beautiful PNG charts in milliseconds."
+  >
+    <ul slot="actions" class="tags w-full">
+      <li>API Service</li>
+      <li>Serverless</li>
+      <li>SaaS</li>
+    </ul>
+    <LitWindow slot="media" tone="lit" ratio="16 / 10">
+      <img src="/images/portfolio/chart-splat/chart-splat-home.png" alt="Chart Splat homepage" width="1920" height="1200" fetchpriority="high" class="lightbox-img cursor-zoom-in" />
+    </LitWindow>
+  </PageHero>
 
   <!-- Screenshots Section -->
-  <section class="section bg-white">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl font-heading font-bold text-primary mb-8 text-center">Screenshots</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
-        <img src="/images/portfolio/chart-splat/chart-splat-home.png" alt="Chart Splat homepage" class="rounded-2xl shadow-lg cursor-pointer hover:opacity-90 transition-opacity lightbox-img" />
-        <img src="/images/portfolio/chart-splat/chart-splat-demo.png" alt="Chart Splat demo" class="rounded-2xl shadow-lg cursor-pointer hover:opacity-90 transition-opacity lightbox-img" />
-        <img src="/images/portfolio/chart-splat/chart-splat-pricing.png" alt="Chart Splat pricing" class="rounded-2xl shadow-lg cursor-pointer hover:opacity-90 transition-opacity lightbox-img" />
-      </div>
-      <div class="flex flex-wrap justify-center gap-4 mt-8">
-        <a href="https://chartsplat.com" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors font-semibold">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
-          Visit Website
-        </a>
-      </div>
-
-      <div class="mt-12">
-        <h2 class="text-3xl font-heading font-bold text-primary mb-6">Overview</h2>
-        <div class="prose prose-lg max-w-none">
-          <p class="text-gray-600">
-            Chart Splat is a chart generation API powered by Chart.js v4 that converts JSON data requests into PNG images. Simply submit an API call with your chart configuration and receive a base64-encoded PNG image ready to use anywhere. The service supports Line, Bar, Pie, Doughnut, Radar, and Polar Area charts with full Chart.js customization options.
-          </p>
-        </div>
-      </div>
+  <CaseSection title="Screenshots" wide>
+    <div class="grid gap-5 sm:grid-cols-2 lg:gap-8">
+      <LitWindow tone="lit" small ratio="16 / 10">
+        <img src="/images/portfolio/chart-splat/chart-splat-demo.png" alt="Chart Splat demo" width="1920" height="1200" loading="lazy" decoding="async" class="lightbox-img cursor-zoom-in" />
+      </LitWindow>
+      <LitWindow tone="lit" small ratio="16 / 10">
+        <img src="/images/portfolio/chart-splat/chart-splat-pricing.png" alt="Chart Splat pricing" width="1920" height="1200" loading="lazy" decoding="async" class="lightbox-img cursor-zoom-in" />
+      </LitWindow>
     </div>
-  </section>
+    <div class="actions mt-8">
+      <Button href="https://chartsplat.com" variant="secondary" external>
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+        Visit Website
+      </Button>
+    </div>
+  </CaseSection>
+
+  <!-- Overview Section -->
+  <CaseSection title="Overview">
+    <div class="prose prose-rooftop">
+      <p>
+        Chart Splat is a chart generation API powered by Chart.js v4 that converts JSON data requests into PNG images. Simply submit an API call with your chart configuration and receive a base64-encoded PNG image ready to use anywhere. The service supports Line, Bar, Pie, Doughnut, Radar, and Polar Area charts with full Chart.js customization options.
+      </p>
+    </div>
+  </CaseSection>
 
   <!-- Challenge Section -->
-  <section class="section bg-gray-50">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl font-heading font-bold text-primary mb-6">The Challenge</h2>
-      <div class="prose prose-lg max-w-none text-gray-600">
-        <p>
-          Options for server-side chart rendering in PHP are limited. While Node.js has excellent charting libraries like Chart.js, integrating them into PHP applications or other backend systems requires running a separate Node.js service or using complex headless browser solutions.
-        </p>
-        <p>
-          Developers needed a simple way to generate charts from any backend language without managing Node.js infrastructure or dealing with browser automation complexity.
-        </p>
-      </div>
+  <CaseSection title="The Challenge">
+    <div class="prose prose-rooftop">
+      <p>
+        Options for server-side chart rendering in PHP are limited. While Node.js has excellent charting libraries like Chart.js, integrating them into PHP applications or other backend systems requires running a separate Node.js service or using complex headless browser solutions.
+      </p>
+      <p>
+        Developers needed a simple way to generate charts from any backend language without managing Node.js infrastructure or dealing with browser automation complexity.
+      </p>
     </div>
-  </section>
+  </CaseSection>
 
   <!-- Solution Section -->
-  <section class="section bg-white">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl font-heading font-bold text-primary mb-6">Our Solution</h2>
-      <div class="prose prose-lg max-w-none text-gray-600">
-        <p>
-          Chart Splat provides a simple REST API that accepts a JSON blob containing Chart.js configuration and returns a beautiful PNG chart. Charts are generated in milliseconds using serverless infrastructure that scales automatically from 100 to over 1 million charts per month.
-        </p>
-        <p>
-          The service offers 99.9% uptime with built-in rate limiting and API key security. Developers can use all Chart.js customization options including colors, fonts, legends, and tooltips. The pay-per-use pricing model includes 100 free charts per month with no credit card required.
-        </p>
-      </div>
+  <CaseSection title="Our Solution">
+    <div class="prose prose-rooftop">
+      <p>
+        Chart Splat provides a simple REST API that accepts a JSON blob containing Chart.js configuration and returns a beautiful PNG chart. Charts are generated in milliseconds using serverless infrastructure that scales automatically from 100 to over 1 million charts per month.
+      </p>
+      <p>
+        The service offers 99.9% uptime with built-in rate limiting and API key security. Developers can use all Chart.js customization options including colors, fonts, legends, and tooltips. The pay-per-use pricing model includes 100 free charts per month with no credit card required.
+      </p>
     </div>
-  </section>
+  </CaseSection>
 
   <BuiltWith
     rows={[
@@ -96,24 +91,18 @@ import Lightbox from '@components/ui/Lightbox.astro';
   />
 
   <!-- CTA Section -->
-  <section class="section bg-dark text-white">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6">
-        Need a Serverless API Built?
-      </h2>
-      <p class="text-lg text-gray-300 mb-8">
-        Let's discuss how we can create scalable, pay-per-use services for your business.
-      </p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <Button href="/contact" variant="primary" size="lg">
-          Start Your Project
-        </Button>
-        <Button href="/portfolio" variant="secondary" size="lg">
-          View More Projects
-        </Button>
-      </div>
+  <SceneBand scene={scenes.dawn}>
+    <h2 class="title-section">Need a Serverless API Built?</h2>
+    <p class="subhead">Let's discuss how we can create scalable, pay-per-use services for your business.</p>
+    <div class="actions mt-3">
+      <Button href="/contact" variant="primary" size="lg">
+        Start Your Project
+      </Button>
+      <Button href="/portfolio" variant="secondary" size="lg">
+        View More Projects
+      </Button>
     </div>
-  </section>
+  </SceneBand>
 
   <Lightbox />
 </BaseLayout>

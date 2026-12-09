@@ -19,12 +19,14 @@ import capeOnDusk from '../assets/images/scenes/05-cape-on-dusk.jpg';
 import lair from '../assets/images/scenes/06-lair.jpg';
 import ledge from '../assets/images/scenes/07-ledge.jpg';
 import rainFireEscape from '../assets/images/scenes/08-rain-fire-escape.jpg';
+import keyboard from '../assets/images/scenes/09-keyboard.jpg';
 import waiting from '../assets/images/scenes/11-waiting.jpg';
 import alley from '../assets/images/scenes/12-alley.jpg';
 import street from '../assets/images/scenes/13-street.jpg';
 import onCall from '../assets/images/scenes/14-on-call.jpg';
 import fog from '../assets/images/scenes/15-fog.jpg';
 import sideQuest from '../assets/images/scenes/16-side-quest.jpg';
+import lastTodo from '../assets/images/scenes/18-last-todo.jpg';
 import greenGlow from '../assets/images/scenes/19-green-glow.jpg';
 import dawn from '../assets/images/scenes/20-dawn.jpg';
 
@@ -46,6 +48,10 @@ export const scenes = {
     src: lair,
     alt: 'The Hero typing at a desk in front of a wall of monitors, with Claudius the lobster beside him',
   },
+  keyboard: {
+    src: keyboard,
+    alt: 'The Hero typing on a gold laptop at an arched window under a full moon, with Claudius the lobster on the sill beside him',
+  },
   waiting: {
     src: waiting,
     alt: 'Claudius the lobster sitting with his eyes closed on a rooftop walkway, while the Hero leans on the railing beside a gold laptop under a full moon',
@@ -65,6 +71,10 @@ export const scenes = {
   onCall: {
     src: onCall,
     alt: 'Neo in a long black coat and dark glasses, seated in a dim server room among monitors of code and a chart that climbs',
+  },
+  lastTodo: {
+    src: lastTodo,
+    alt: 'The Hero typing on a gold laptop beside an open roof hatch at night, with Claudius the lobster in front of him, arms crossed',
   },
   dawn: {
     src: dawn,
