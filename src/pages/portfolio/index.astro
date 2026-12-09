@@ -6,30 +6,25 @@ import Arrow from '@components/ui/Arrow.astro';
 import Button from '@components/ui/Button.astro';
 import LitWindow from '@components/ui/LitWindow.astro';
 import { scenes, type Scene } from '@/data/scenes';
-
-/**
- * The picture in a card's window: a screenshot under public/, or a scene for
- * a project that has none. `phone` stands a phone screenshot in the middle of
- * the window; `dark` is for a screenshot that is dark already; `crop` enlarges
- * part of a desktop screenshot so it stays legible (see LitWindow).
- */
-interface Shot {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-  phone?: boolean;
-  dark?: boolean;
-  crop?: { zoom: number; x?: number; y?: number };
-}
+import { screens, supermogActivity, type PublicScreen, type Screen } from '@/data/screens';
 
 interface Project {
   title: string;
   description: string;
   tags: string[];
   href: string;
-  shot?: Shot;
-  scene?: Scene;
+  /**
+   * The picture in the card's window: a screenshot, or a scene for a project
+   * that has none. The first four are the ones the home page shows for the
+   * same projects.
+   */
+  art: Screen | PublicScreen | Scene;
+  /**
+   * How the picture sits in the window. A light desktop screenshot needs
+   * nothing. `phone` stands a phone screenshot in the middle, `dark` is for a
+   * screenshot that is dark already, and `scene` fills the window edge to edge.
+   */
+  frame?: 'phone' | 'dark' | 'scene';
 }
 
 const projects: Project[] = [
@@ -38,78 +33,54 @@ const projects: Project[] = [
     description: 'Your social calendar, on autopilot. No slop allowed. AI agents draft on-brand content, you approve with a swipe, and the same engine runs our client automations.',
     tags: ['Our Product', 'AI Agents', 'Social Media'],
     href: '/portfolio/automate-it',
-    shot: {
-      src: '/images/portfolio/automate-it/board.png',
-      alt: "Automate It's task board, with columns for upcoming, in progress, needs review and approved",
-      width: 1600,
-      height: 1000,
-      crop: { zoom: 1.5, x: 3, y: 7 },
-    },
+    art: screens.automateItBoard,
   },
   {
     title: 'Software Factory',
     description: 'A fleet of AI agents turns GitHub issues into reviewed pull requests, verified in a browser, on a phone, in an emulator, or on a desktop. Supermog is our instance: we build client apps with it, and we set up software factories for clients under an Enterprise agreement.',
     tags: ['Software Factory', 'AI Agents'],
     href: '/portfolio/factory',
-    shot: {
-      src: '/images/blog/supermog-dash/activity.webp',
-      alt: "Supermog's activity page, with jobs moving through the develop, QA and release lanes",
-      width: 1440,
-      height: 900,
-      crop: { zoom: 1.7, x: 16.5, y: 1.5 },
-    },
+    art: supermogActivity,
   },
   {
     title: 'Olympia Fitness',
     description: 'A performance tracking application for CSCS trainers to administer tests, track athlete progress, and share results with parents.',
     tags: ['Mobile App', 'iOS', 'Android', 'Capacitor'],
     href: '/portfolio/olympia-fitness',
-    shot: {
-      src: '/images/portfolio/olympia-fitness/screenshot-1.png',
-      alt: 'Olympia Fitness sign-in screen with a training video playing behind the logo',
-      width: 600,
-      height: 1300,
-      phone: true,
-    },
+    art: screens.olympiaSignIn,
+    frame: 'phone',
   },
   {
     title: 'Hey Bible',
     description: 'An AI-powered Bible companion. Find a verse, ask about it, and turn it into art to share.',
     tags: ['Mobile App', 'iOS', 'Android', 'Capacitor'],
     href: '/portfolio/hey-bible',
-    shot: {
-      src: '/images/portfolio/hey-bible/feed.webp',
-      alt: 'The Hey Bible feed: a post sharing John 10:27 with sticker art of a shepherd and sheep',
-      width: 750,
-      height: 1629,
-      phone: true,
-    },
+    art: screens.heyBibleFeed,
+    frame: 'phone',
   },
   {
     title: 'WDH.sh',
     description: 'An x402 shell toolkit: five pay-per-call CLI tools an AI agent can discover and use with a single funded wallet. No accounts, no API keys.',
     tags: ['x402', 'AI Agents', 'Cloudflare Workers', 'USDC'],
     href: '/portfolio/wdh-sh',
-    shot: {
+    art: {
       src: '/images/portfolio/wdh-sh/wdh-sh-home.png',
-      alt: 'The WDH.sh homepage: the x402 shell toolkit, with its install command and its list of tools',
       width: 1440,
       height: 900,
-      dark: true,
-      crop: { zoom: 1.5, x: 5, y: 7 },
+      alt: 'The WDH.sh homepage: the x402 shell toolkit, with its install command and its list of tools',
     },
+    frame: 'dark',
   },
   {
     title: 'Markydowny',
     description: 'A markdown viewer and editor for the web and macOS. Watch Claude edit your docs live, edit them formatted or as raw markdown, and open them as native tabs on macOS.',
     tags: ['macOS App', 'Web App', 'Open Source'],
     href: '/portfolio/markydowny',
-    shot: {
+    art: {
       src: '/images/portfolio/markydowny/markydowny-web.png',
-      alt: 'The Markydowny website: drop a markdown file or folder anywhere on the page',
       width: 1920,
       height: 1200,
-      crop: { zoom: 1.5, x: 16.5, y: 6 },
+      alt: 'The Markydowny website: drop a markdown file or folder anywhere on the page',
     },
   },
   {
@@ -117,12 +88,11 @@ const projects: Project[] = [
     description: 'A serverless Chart.js API that converts JSON data into beautiful PNG charts in milliseconds.',
     tags: ['API Service', 'Serverless', 'SaaS'],
     href: '/portfolio/chartsplat',
-    shot: {
+    art: {
       src: '/images/portfolio/chart-splat/chart-splat-home.png',
-      alt: 'The Chart Splat homepage: Beautiful Charts via API, above a sample request',
       width: 1920,
       height: 1200,
-      crop: { zoom: 1.5, x: 16.5, y: 9 },
+      alt: 'The Chart Splat homepage: Beautiful Charts via API, above a sample request',
     },
   },
   {
@@ -130,9 +100,17 @@ const projects: Project[] = [
     description: 'Enhanced an open-source project connecting AI assistants to Revit, enabling natural language building design for smart fire suppression prototyping.',
     tags: ['Open Source', 'MCP', 'Revit', 'BIM'],
     href: '/portfolio/mcp-servers-for-revit',
-    scene: scenes.cityLights,
+    art: scenes.cityLights,
+    frame: 'scene',
   },
 ];
+
+// How wide each kind of picture is drawn, so a phone downloads a small file.
+const artSizes = {
+  phone: '180px',
+  scene: '(min-width: 800px) 50vw, 100vw',
+  screen: '(min-width: 800px) 560px, 100vw',
+};
 ---
 
 <BaseLayout
@@ -151,20 +129,17 @@ const projects: Project[] = [
   <section class="section">
     <div class="wrap">
       <div class="rooms">
-        {projects.map(({ title, description, tags, href, shot, scene }) => (
-          <a href={href} class="room room-with-art group">
-            <div class:list={['room-art', shot?.phone && 'room-art-phone', scene && 'room-art-scene']}>
-              {shot && (
-                <LitWindow
-                  src={shot.src}
-                  alt={shot.alt}
-                  width={shot.width}
-                  height={shot.height}
-                  tone={shot.dark ? 'dim' : 'lit'}
-                  crop={shot.crop}
-                />
-              )}
-              {scene && <LitWindow src={scene.src} alt={scene.alt} sizes="(min-width: 800px) 50vw, 100vw" />}
+        {projects.map(({ title, description, tags, href, art, frame }) => (
+          <a href={href} class="room group">
+            <div class:list={['room-art', frame === 'phone' && 'room-art-phone', frame === 'scene' && 'room-art-scene']}>
+              <LitWindow
+                tone={frame === 'dark' || frame === 'scene' ? 'dim' : 'lit'}
+                src={art.src}
+                alt={art.alt}
+                width={'width' in art ? art.width : undefined}
+                height={'height' in art ? art.height : undefined}
+                sizes={artSizes[frame === 'phone' || frame === 'scene' ? frame : 'screen']}
+              />
             </div>
             <ul class="tags">
               {tags.map((tag) => <li>{tag}</li>)}

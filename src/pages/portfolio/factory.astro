@@ -196,7 +196,8 @@ const track = 'h-2.5 overflow-hidden rounded-full border border-line bg-night-2'
         <div class="room">
           <dt class="font-semibold text-cream">{item.label}</dt>
           <dd class:list={[figure, 'text-[clamp(2rem,3.4vw,2.6rem)]']}>{item.value}</dd>
-          <dd class="text-[0.95rem] text-muted">{item.note}</dd>
+          {/* A room keeps its last child on the floor; the note stays under its label instead */}
+          <dd class="!mt-0 text-[0.95rem] text-muted">{item.note}</dd>
         </div>
       ))}
     </dl>

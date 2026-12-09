@@ -129,8 +129,9 @@ const unsureTest = '10-yard sprint';
     wide
   >
     <!-- The three pictures are drawn in the theme's own colors: cream for paper and a light screen, the street's dark for a terminal, gold for what needs a look. They use no <p>, which .room would turn muted. -->
+    {/* A room keeps its last child on the floor; these captions stay under their headings instead (!mt-0) */}
     <ol class="rooms rooms-3">
-      <li class="room room-with-art">
+      <li class="room">
         <div class="room-art flex h-60 items-center justify-center pb-7" aria-hidden="true">
           <div class="w-48 -rotate-3 rounded-[3px] bg-cream p-4 text-gold-ink">
             <div class="border-b-2 border-gold-ink/30 pb-1 text-xs font-bold">Performance Testing</div>
@@ -143,10 +144,10 @@ const unsureTest = '10-yard sprint';
           </div>
         </div>
         <h3 class="title-item">1. Snap a photo</h3>
-        <p>A trainer photographs the front and back of a paper test sheet.</p>
+        <p class="!mt-0">A trainer photographs the front and back of a paper test sheet.</p>
       </li>
 
-      <li class="room room-with-art">
+      <li class="room">
         <div class="room-art flex h-60 items-center justify-center pb-7" aria-hidden="true">
           <div class="w-48 rounded-control border border-line-strong bg-night-street p-4 font-mono text-xs leading-6 text-soft">
             {sampleSheet.map(([test, value]) => (
@@ -156,10 +157,10 @@ const unsureTest = '10-yard sprint';
           </div>
         </div>
         <h3 class="title-item">2. AI reads the sheet</h3>
-        <p>Grok's vision model picks out handwritten scores, checked boxes and circled numbers, and flags anything it isn't sure of.</p>
+        <p class="!mt-0">Grok's vision model picks out handwritten scores, checked boxes and circled numbers, and flags anything it isn't sure of.</p>
       </li>
 
-      <li class="room room-with-art">
+      <li class="room">
         <div class="room-art flex h-60 items-center justify-center pb-7" aria-hidden="true">
           <div class="w-48 rounded-xl bg-cream p-4 text-gold-ink">
             {sampleSheet.map(([test, value]) => (
@@ -171,7 +172,7 @@ const unsureTest = '10-yard sprint';
           </div>
         </div>
         <h3 class="title-item">3. The trainer approves</h3>
-        <p>The form arrives filled in. The trainer checks it, fixes what needs fixing, and saves.</p>
+        <p class="!mt-0">The form arrives filled in. The trainer checks it, fixes what needs fixing, and saves.</p>
       </li>
     </ol>
 

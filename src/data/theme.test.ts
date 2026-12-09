@@ -23,7 +23,7 @@ const SHARED_COMPONENTS = ['src/components/ui', 'src/components/layout'];
  * Component folders that are on the Midnight Rooftop theme. Add a folder here
  * when you restyle the components in it.
  */
-const THEMED_COMPONENTS = [...SHARED_COMPONENTS, 'src/components/home', 'src/components/services'];
+const THEMED_COMPONENTS = [...SHARED_COMPONENTS, 'src/components/home', 'src/components/services', 'src/components/portfolio'];
 
 /**
  * Pages and layouts that are neither restyled nor marked legacy-light yet.
