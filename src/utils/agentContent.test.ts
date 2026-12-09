@@ -120,6 +120,17 @@ describe('renderLlmsTxt', () => {
   it('points agents at the public source so they can copy what a post describes', () => {
     expect(renderLlmsTxt(SITE, [makePost()])).toContain('https://github.com/workingdevshero/web');
   });
+
+  it('says what we build and names the services we offer', () => {
+    const txt = renderLlmsTxt(SITE, [makePost()]);
+
+    expect(txt).toContain(
+      '> We build AI-powered software that ships: custom apps, AI agents that take on your busywork, and software factories for dev teams.'
+    );
+    expect(txt).toContain(
+      '- [Services](https://workingdevshero.com/services/): AI automations, full-stack development, software factories, and consulting'
+    );
+  });
 });
 
 describe('renderLlmsFullTxt', () => {

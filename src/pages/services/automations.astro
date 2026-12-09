@@ -27,6 +27,19 @@ const benefits = [
     description: 'Your automations run on Automate It, the platform we build and run our own social accounts and podcasts on.',
   },
 ];
+
+const examples = [
+  {
+    title: 'Workout Plans, Written and Filed',
+    description: "An Automate It workspace writes Olympia Fitness's workout plans and delivers them to Dropbox. Olympia's app also reads years of paper test sheets from a photo, and a trainer checks each result before saving it.",
+    href: '/portfolio/olympia-fitness',
+  },
+  {
+    title: 'Our Own Social Accounts and Podcasts',
+    description: 'Agents draft our posts, podcast episodes and their cover art in Automate It. We approve each one before it goes out.',
+    href: '/portfolio/automate-it',
+  },
+];
 ---
 
 <ServicePage
@@ -35,30 +48,8 @@ const benefits = [
   icon="🤖"
   features={features}
   benefits={benefits}
+  examples={examples}
 >
-  <!-- Examples -->
-  <section class="section bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl font-heading font-bold text-primary mb-8">
-        What We've Automated
-      </h2>
-      <div class="grid md:grid-cols-2 gap-8">
-        <a href="/portfolio/olympia-fitness" class="block p-6 rounded-xl border border-gray-100 hover:shadow-lg transition-shadow">
-          <h3 class="text-xl font-heading font-bold text-primary mb-3">Workout Plans, Written and Filed</h3>
-          <p class="text-gray-600">
-            An Automate It workspace writes Olympia Fitness's workout plans and delivers them to Dropbox. Olympia's app also reads years of paper test sheets from a photo, so trainers check the results instead of typing them in.
-          </p>
-        </a>
-        <a href="/portfolio/automate-it" class="block p-6 rounded-xl border border-gray-100 hover:shadow-lg transition-shadow">
-          <h3 class="text-xl font-heading font-bold text-primary mb-3">Our Own Social Accounts and Podcasts</h3>
-          <p class="text-gray-600">
-            Agents draft our posts, podcast episodes and their cover art in Automate It. We approve each one before it goes out.
-          </p>
-        </a>
-      </div>
-    </div>
-  </section>
-
   <!-- Powered by Automate It -->
   <section class="section bg-gray-50">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">

@@ -9,9 +9,11 @@ interface Props {
   heroImage?: string;
   features: string[];
   benefits: { title: string; description: string }[];
+  /** Case studies that show this service in use. */
+  examples?: { title: string; description: string; href: string }[];
 }
 
-const { title, description, icon, heroImage, features, benefits } = Astro.props;
+const { title, description, icon, heroImage, features, benefits, examples = [] } = Astro.props;
 ---
 
 <BaseLayout title={title} description={description}>
@@ -67,7 +69,7 @@ const { title, description, icon, heroImage, features, benefits } = Astro.props;
   <section class="section bg-gray-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 class="text-3xl font-heading font-bold text-primary mb-8">
-        Why Choose Us
+        What You Can Expect
       </h2>
       <div class="grid md:grid-cols-3 gap-8">
         {benefits.map((benefit) => (
@@ -84,6 +86,30 @@ const { title, description, icon, heroImage, features, benefits } = Astro.props;
     </div>
   </section>
 
+  <!-- Case Studies Section -->
+  {examples.length > 0 && (
+    <section class="section bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-heading font-bold text-primary mb-8">
+          Case Studies
+        </h2>
+        <div class="grid md:grid-cols-2 gap-8">
+          {examples.map((example) => (
+            <a href={example.href} class="block p-6 rounded-xl border border-gray-100 hover:shadow-lg transition-shadow">
+              <h3 class="text-xl font-heading font-bold text-primary mb-3">
+                {example.title}
+              </h3>
+              <p class="text-gray-600 mb-4">
+                {example.description}
+              </p>
+              <span class="text-secondary font-semibold">Read the case study →</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
   <!-- Custom Content Slot -->
   <slot />
 
@@ -91,10 +117,10 @@ const { title, description, icon, heroImage, features, benefits } = Astro.props;
   <section class="section bg-dark text-white">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6">
-        Ready to Get Started?
+        Tell Us What You Need
       </h2>
       <p class="text-lg text-gray-300 mb-8">
-        Let's discuss how we can help with your {title.toLowerCase()} needs.
+        A few lines about your business is enough to start. We typically respond within 24-48 hours.
       </p>
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
         <Button href="/contact" variant="primary" size="lg">

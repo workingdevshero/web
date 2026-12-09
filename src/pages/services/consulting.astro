@@ -1,38 +1,52 @@
 ---
 import ServicePage from '@layouts/ServicePage.astro';
+import { formatCount, mergedTotal, supermogStats } from '@/data/supermog-stats';
 
 const features = [
+  "A review of your team's repeat work, to find what AI agents can take on",
+  'An AI roadmap: what to do first and what to skip',
+  'Build vs. buy analysis for AI tools',
   'Technical architecture review and recommendations',
-  'AI strategy development and roadmap planning',
   'Technology stack evaluation and selection',
-  'Performance optimization and scalability planning',
+  'Performance and scalability planning',
   'Security assessment and best practices',
-  'Team structure and process optimization',
-  'Build vs. buy analysis for AI/ML solutions',
-  'Technical due diligence for investments',
+  'Coding-agent setup advice for your development team',
 ];
 
 const benefits = [
   {
-    title: 'Strategic Guidance',
-    description: 'Get expert advice on technical decisions that align with your business goals and long-term vision.',
+    title: 'Advice From Daily Use',
+    description: `We run our own business on AI agents. They draft our social posts and podcasts, and our Software Factory has merged ${formatCount(mergedTotal())} pull requests across ${formatCount(supermogStats.repositories)} projects.`,
   },
   {
-    title: 'Risk Mitigation',
-    description: 'Identify potential issues early and make informed decisions to avoid costly mistakes down the road.',
+    title: 'Costs We Have Measured',
+    description: `Our agents report what each step costs, and we keep the log. The typical merged pull request cost $${formatCount(supermogStats.spend.medianUsdPerMergedPullRequest)} in model spend.`,
   },
   {
-    title: 'Accelerated Growth',
-    description: 'Leverage our experience to fast-track your technical initiatives and get to market faster.',
+    title: 'A Plan in Plain Language',
+    description: 'You leave with a short list: what to automate first, what to build, what to buy off the shelf, and what to leave alone.',
+  },
+];
+
+const examples = [
+  {
+    title: 'Sparx Fire',
+    description: 'Sparx Fire prototypes smart fire sprinkler systems in Revit. We extended the open-source mcp-servers-for-revit project so an AI assistant can build and modify the models from a plain-language request. Sparx now generates a building model with sprinkler layouts in minutes.',
+    href: '/portfolio/mcp-servers-for-revit',
+  },
+  {
+    title: 'Software Factory',
+    description: 'Before we advise a development team on coding agents, we show our own results: what happened to every pull request our agents opened, and what each step cost.',
+    href: '/portfolio/factory',
   },
 ];
 ---
 
 <ServicePage
   title="Consulting"
-  description="Expert guidance on technical architecture, AI strategy, and technology decisions. We help you make informed choices that drive your business forward."
+  description="Find out where AI fits in your business before you spend money on it. We look at how your team works and point out the repeat work an AI agent could take over."
   icon="🎯"
-  heroImage="/images/pages/consulting.png"
   features={features}
   benefits={benefits}
+  examples={examples}
 />

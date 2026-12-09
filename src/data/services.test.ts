@@ -69,3 +69,40 @@ describe('service lineup', () => {
     expect(existsSync(repoFile('public/images/blog/pironman-fleet.jpg'))).toBe(true);
   });
 });
+
+describe('service pages', () => {
+  const pages = ['automations', 'full-stack', 'software-factory', 'consulting'].map(
+    (slug) => [slug, readFileSync(repoFile(`src/pages/services/${slug}.astro`), 'utf8')] as const,
+  );
+
+  it.each(pages)('%s links case studies that exist', (_slug, source) => {
+    const caseStudies = [...source.matchAll(/href(?::|=)\s*['"]\/portfolio\/([a-z-]+)['"]/g)].map((m) => m[1]);
+    expect(caseStudies.length).toBeGreaterThan(0);
+    for (const name of caseStudies) expect(existsSync(repoFile(`src/pages/portfolio/${name}.astro`))).toBe(true);
+  });
+
+  it.each(pages)('%s shows a hero image only if the file is in public/', (_slug, source) => {
+    const image = source.match(/heroImage="([^"]+)"/)?.[1];
+    if (image) expect(existsSync(repoFile(`public${image}`))).toBe(true);
+  });
+
+  it.each(['development.png', 'consulting.png', 'custom-automations.png', 'code-review.png', 'services.png'])(
+    'no longer ships the off-brand or unused %s',
+    (file) => {
+      expect(existsSync(repoFile(`public/images/pages/${file}`))).toBe(false);
+    },
+  );
+
+  it('offers consulting in plain language, without investor due diligence', () => {
+    const consulting = readFileSync(repoFile('src/pages/services/consulting.astro'), 'utf8');
+    expect(consulting).toContain('Find out where AI fits in your business');
+    expect(consulting).not.toMatch(/due diligence/i);
+  });
+
+  it('shares a layout that shows case studies and has no fill-in-the-blank copy', () => {
+    const layout = readFileSync(repoFile('src/layouts/ServicePage.astro'), 'utf8');
+    expect(layout).toContain('{examples.map((example) => (');
+    expect(layout).not.toContain('Why Choose Us');
+    expect(layout).not.toContain('title.toLowerCase()');
+  });
+});

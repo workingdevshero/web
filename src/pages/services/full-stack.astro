@@ -1,39 +1,54 @@
 ---
 import ServicePage from '@layouts/ServicePage.astro';
+import { olympiaStats } from '@/data/olympia-stats';
+import { formatCount } from '@/data/supermog-stats';
 
 const features = [
   'Web application development',
-  'Mobile app development',
+  'Mobile app development for iPhone and Android',
   'Desktop app development',
   'API, MCP, and CLI design and implementation',
   'Database architecture and optimization',
   'Cloud infrastructure setup',
-  'CI/CD pipeline configuration',
-  'Microservices architecture design',
-  'Real-time features and WebSocket implementations',
+  'App Store submission and releases',
+  'AI features, such as reading paper forms from a photo',
+  'Updates and new features after launch',
 ];
 
 const benefits = [
   {
-    title: 'End-to-End Expertise',
-    description: 'From frontend to backend to infrastructure, we handle the entire stack so you get a cohesive, well-architected solution.',
+    title: 'An App That Fits How You Work',
+    description: "We build around your team's routine. Olympia Fitness's trainers pick which tests to run, look up how to run each one, and share results with parents, all in one app.",
   },
   {
-    title: 'Modern Best Practices',
-    description: 'We follow industry best practices including test-driven development, code reviews, and comprehensive documentation.',
+    title: 'Changes Reviewed and Recorded',
+    description: 'We build with our Software Factory, where a second AI agent reviews each pull request and a QA session records the change working in the running app.',
   },
   {
-    title: 'Scalable Architecture',
-    description: 'Our solutions are built to grow with your business, from MVP to enterprise-scale applications.',
+    title: 'One Team From Idea to Release',
+    description: 'We handle the app, the backend, the hosting and the store release, so you deal with one team.',
+  },
+];
+
+const examples = [
+  {
+    title: 'Olympia Fitness',
+    description: `Olympia Fitness moved its athlete testing from paper to an app we built for iOS and Android. Trainers have recorded ${formatCount(olympiaStats.results)} test results for ${formatCount(olympiaStats.athletes)} athletes.`,
+    href: '/portfolio/olympia-fitness',
+  },
+  {
+    title: 'Hey Bible',
+    description: 'Hey Bible is our AI-powered Bible companion for iPhone and Android. Look up a verse in seven translations, chat with AI about what it means, and turn it into a picture to share.',
+    href: '/portfolio/hey-bible',
   },
 ];
 ---
 
 <ServicePage
   title="Full-Stack Development"
-  description="End-to-end web, mobile, and desktop application development with modern technologies. We build scalable, maintainable applications that deliver results."
+  description="End-to-end web, mobile, and desktop application development. Tell us what your business needs, and we design the app, build it, release it, and keep improving it after launch."
   icon="⚡"
-  heroImage="/images/pages/development.png"
   features={features}
   benefits={benefits}
+  examples={examples}
 />

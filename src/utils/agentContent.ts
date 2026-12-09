@@ -14,7 +14,7 @@ export interface AgentPost {
 
 export const SITE_NAME = "Working Dev's Hero";
 export const SITE_TAGLINE =
-  'AI-enabled software development company. We build AI-powered software that ships.';
+  'We build AI-powered software that ships: custom apps, AI agents that take on your busywork, and software factories for dev teams.';
 /** This site's public repo, so agents copying a pattern from a post can read the real code. */
 export const SOURCE_URL = 'https://github.com/workingdevshero/web';
 
@@ -99,7 +99,7 @@ ${postList}
 ## Optional
 
 - [About](${absoluteUrl(site, '/about/')}): Who we are and how we work
-- [Services](${absoluteUrl(site, '/services/')}): What we build for clients
+- [Services](${absoluteUrl(site, '/services/')}): AI automations, full-stack development, software factories, and consulting
 - [Portfolio](${absoluteUrl(site, '/portfolio/')}): Selected projects and case studies
 - [Contact](${absoluteUrl(site, '/contact/')}): Get in touch
 `;

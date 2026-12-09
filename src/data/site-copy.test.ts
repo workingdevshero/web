@@ -2,8 +2,72 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { socialLinks } from './social';
+import { SITE_TAGLINE } from '../utils/agentContent';
 
 const repoFile = (path: string) => readFileSync(fileURLToPath(new URL(`../../${path}`, import.meta.url)), 'utf8');
+
+describe('positioning', () => {
+  const surfaces = [
+    'src/components/home/Hero.astro',
+    'src/components/home/NewsletterCTA.astro',
+    'src/components/home/PortfolioPreview.astro',
+    'src/components/home/ServicesPreview.astro',
+    'src/components/layout/Footer.astro',
+    'src/layouts/BaseLayout.astro',
+    'src/layouts/ServicePage.astro',
+    'src/pages/about.astro',
+    'src/pages/contact.astro',
+    'src/pages/index.astro',
+    'src/pages/newsletter.astro',
+    'src/pages/portfolio/index.astro',
+    'src/pages/services/consulting.astro',
+    'src/pages/services/full-stack.astro',
+    'src/pages/services/index.astro',
+    'src/utils/agentContent.ts',
+  ];
+  const boilerplate = [
+    /AI-enabled/i,
+    /startups? (?:and|to) enterprises?/i,
+    /intelligent software/i,
+    /democratize/i,
+    /builders who ship/i,
+    /bring your ideas to life/i,
+    /amazing/i,
+  ];
+
+  it.each(surfaces)('%s speaks to a business owner, with none of the old agency boilerplate', (path) => {
+    const text = repoFile(path);
+    for (const phrase of boilerplate) expect(text).not.toMatch(phrase);
+  });
+
+  it('keeps the homepage headline the social art carries, and says what we do for a business under it', () => {
+    const hero = repoFile('src/components/home/Hero.astro');
+    expect(hero).toMatch(/We Build\s+<span[^>]*> AI&#8209;Powered<\/span>\s+<br \/>Software That Ships/);
+    expect(hero).toContain('put AI agents to work on your busywork');
+    expect(hero).toContain('Nothing goes out until you approve it.');
+  });
+
+  it('describes us the same way in the footer, the default description and llms.txt', () => {
+    expect(SITE_TAGLINE).toContain('custom apps, AI agents that take on your busywork, and software factories for dev teams');
+    expect(repoFile('src/components/layout/Footer.astro')).toContain(SITE_TAGLINE);
+    expect(repoFile('src/layouts/BaseLayout.astro')).toContain(`"Working Dev's Hero - ${SITE_TAGLINE}"`);
+  });
+});
+
+describe('about page', () => {
+  const about = repoFile('src/pages/about.astro');
+
+  it('tells our story through work the site documents', () => {
+    for (const href of ['/portfolio/hey-bible', '/portfolio/automate-it', '/portfolio/factory', '/portfolio/olympia-fitness', '/portfolio/mcp-servers-for-revit', '/team']) {
+      expect(about).toContain(`href="${href}"`);
+    }
+    expect(about).toContain('formatCount(mergedTotal())');
+  });
+
+  it('leaves the head count to the team page', () => {
+    expect(about).not.toMatch(/two humans|four AI agents/i);
+  });
+});
 
 describe('newsletter copy', () => {
   const surfaces = {
@@ -19,6 +83,16 @@ describe('newsletter copy', () => {
   it('describes the build log on the homepage and newsletter page', () => {
     expect(surfaces.homepage).toContain("What we're building with AI agents");
     expect(surfaces.page).toContain("What we're building with AI agents");
+  });
+
+  it.each(Object.entries(surfaces))('invites business owners as well as developers on the %s', (_, text) => {
+    expect(text).toContain('For anyone putting AI to work in their business or their code.');
+  });
+
+  it('describes the same build log in the footer', () => {
+    const footer = repoFile('src/components/layout/Footer.astro');
+    expect(footer).toContain("What we're building with AI agents, what worked, and what didn't.");
+    expect(footer).not.toMatch(/dev tips/i);
   });
 });
 

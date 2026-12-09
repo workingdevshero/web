@@ -3,11 +3,14 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import Button from '@components/ui/Button.astro';
 import heroImage from '@assets/images/hero-mascot.png';
 import { Image } from 'astro:assets';
+import { formatCount, mergedTotal, supermogStats } from '@/data/supermog-stats';
+
+const factorySince = new Date(`${supermogStats.since}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 
 <BaseLayout
   title="About"
-  description="Learn about Working Dev's Hero - an AI-enabled software development company helping businesses build intelligent software solutions."
+  description="Working Dev's Hero is a small software company that runs on AI agents. We build our own products, our clients' apps, and automations that take the busywork out of running a business."
 >
   <!-- Hero Section -->
   <section class="section bg-gradient-to-br from-primary-50 via-white to-secondary-50">
@@ -18,10 +21,10 @@ import { Image } from 'astro:assets';
             About Working Dev's Hero
           </h1>
           <p class="text-lg text-gray-600 mb-6">
-            We're an AI-enabled software development company on a mission to help businesses harness the power of artificial intelligence and modern technologies.
+            We're a small software company that runs on AI agents. People set the direction and review the work. Agents do much of the drafting, coding and testing.
           </p>
           <p class="text-lg text-gray-600">
-            From startups to enterprises, we partner with teams to build intelligent software solutions that drive real results.
+            We use that setup to build our own products, our clients' apps, and automations that take the busywork out of running a business.
           </p>
         </div>
         <div class="flex justify-center">
@@ -44,7 +47,7 @@ import { Image } from 'astro:assets';
         Our Mission
       </h2>
       <p class="text-xl text-gray-600 text-center max-w-2xl mx-auto">
-        To democratize AI and modern software development, making cutting-edge technology accessible to businesses of all sizes.
+        To put AI agents to work on the jobs that eat up a business's week, and keep a person in charge of what goes out.
       </p>
     </div>
   </section>
@@ -58,23 +61,23 @@ import { Image } from 'astro:assets';
       <div class="grid md:grid-cols-3 gap-8">
         <div class="bg-white p-8 rounded-2xl shadow-sm">
           <span class="text-4xl mb-4 block">🎯</span>
-          <h3 class="text-xl font-heading font-bold text-primary mb-3">Quality First</h3>
+          <h3 class="text-xl font-heading font-bold text-primary mb-3">No Slop Allowed</h3>
           <p class="text-gray-600">
-            We believe in doing things right the first time. Every line of code, every architecture decision is made with quality in mind.
+            Agents draft, and people approve. Our content waits in a review queue until someone signs off, and our pull requests arrive with a review and a recording of the change working.
           </p>
         </div>
         <div class="bg-white p-8 rounded-2xl shadow-sm">
-          <span class="text-4xl mb-4 block">🤝</span>
-          <h3 class="text-xl font-heading font-bold text-primary mb-3">Partnership</h3>
+          <span class="text-4xl mb-4 block">🔧</span>
+          <h3 class="text-xl font-heading font-bold text-primary mb-3">We Use What We Sell</h3>
           <p class="text-gray-600">
-            We're not just vendors—we're partners invested in your success. Your wins are our wins.
+            Automate It runs our own social accounts and podcasts. Our Software Factory builds our products and our clients' apps.
           </p>
         </div>
         <div class="bg-white p-8 rounded-2xl shadow-sm">
-          <span class="text-4xl mb-4 block">🚀</span>
-          <h3 class="text-xl font-heading font-bold text-primary mb-3">Innovation</h3>
+          <span class="text-4xl mb-4 block">📊</span>
+          <h3 class="text-xl font-heading font-bold text-primary mb-3">We Show Our Work</h3>
           <p class="text-gray-600">
-            We stay at the forefront of technology, constantly learning and adopting new tools and techniques to deliver the best solutions.
+            We publish the numbers: what our agents merged, what got closed, and what each step cost. Our blog covers what worked and what didn't.
           </p>
         </div>
       </div>
@@ -89,13 +92,13 @@ import { Image } from 'astro:assets';
       </h2>
       <div class="prose prose-lg max-w-none text-gray-600">
         <p>
-          Working Dev's Hero started with a simple observation: too many businesses were struggling to adopt AI and modern software practices, not because the technology wasn't ready, but because they lacked the right expertise.
+          Bobby started Working Dev's Hero in 2023, after ten years in software development, as a newsletter for developers and entrepreneurs who wanted to do more with limited resources.
         </p>
         <p>
-          We founded this company to bridge that gap—to be the technical partner that helps businesses navigate the rapidly evolving landscape of AI and software development.
+          The newsletter grew into a software company. We released <a href="/portfolio/hey-bible">Hey Bible</a>, our first app, and built <a href="/portfolio/automate-it">Automate It</a>, where AI agents draft our content and nothing publishes until a person approves it. Since {factorySince}, our <a href="/portfolio/factory">Software Factory</a> has merged {formatCount(mergedTotal())} pull requests across {formatCount(supermogStats.repositories)} projects.
         </p>
         <p>
-          Today, we work with clients across industries, from fitness apps to educational technology, helping them build intelligent software that makes a real difference.
+          Today we build apps and automations for clients too. <a href="/portfolio/olympia-fitness">Olympia Fitness</a> moved its athlete testing from paper to an app we built, and <a href="/portfolio/mcp-servers-for-revit">Sparx Fire</a> prototypes fire sprinkler layouts in Revit with an AI assistant.
         </p>
       </div>
       <div class="mt-8">
@@ -113,7 +116,7 @@ import { Image } from 'astro:assets';
         Ready to Work Together?
       </h2>
       <p class="text-lg text-gray-300 mb-8">
-        Let's discuss how we can help bring your ideas to life.
+        Tell us what you need built or automated. We typically respond within 24-48 hours.
       </p>
       <Button href="/contact" variant="primary" size="lg">
         Get in Touch
