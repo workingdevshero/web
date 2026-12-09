@@ -123,7 +123,8 @@
 
   /* ---- Type ---- */
 
-  .title-hero { font-size: clamp(2.05rem, 8.6vw, 4.25rem); }
+  /* Tops out where "Software That Ships" still clears the hero's laptop on one line */
+  .title-hero { font-size: clamp(2.05rem, 8.6vw, 4rem); }
   .title-page { font-size: clamp(2.8rem, 9vw, 5.75rem); }
   .title-section { font-size: clamp(2.1rem, 5vw, 3.4rem); }
   .title-feature { font-size: clamp(1.9rem, 4vw, 2.75rem); }
@@ -306,7 +307,8 @@
     width: 100%;
     padding: 0.9rem 1rem;
     background: rgb(24 11 38 / 0.65);
-    border: 1px solid var(--line-strong);
+    /* An input is found by its edge alone, so the edge is a step brighter than line-strong: 3.3:1 on every ground */
+    border: 1px solid rgb(237 230 255 / 0.4);
     border-radius: theme('borderRadius.control');
     color: var(--cream);
     font: 400 1rem/1.4 theme('fontFamily.sans');
@@ -392,18 +394,6 @@
     box-shadow: 0 0 34px rgb(246 189 75 / 0.18);
   }
 
-  /* crop: show part of a wide screenshot enlarged, so it stays legible in a small frame */
-  .lit-window-crop > img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: calc(var(--zoom, 2) * 100%);
-    max-width: none;
-    height: auto;
-    object-fit: fill;
-    transform: translate(calc(var(--crop-x, 0) * -1%), calc(var(--crop-y, 0) * -1%));
-  }
-
   /* Bays: parallel items divided by hairlines instead of boxed in cards */
   .bays {
     display: grid;
@@ -485,9 +475,8 @@
 
   .room {
     --room-pad: clamp(1.5rem, 3.5vw, 2.75rem);
-    display: grid;
-    grid-template-rows: auto auto 1fr auto;
-    align-content: start;
+    display: flex;
+    flex-direction: column;
     gap: 1rem;
     padding: var(--room-pad);
     background: var(--night-0);
@@ -503,13 +492,19 @@
     color: var(--muted);
   }
 
-  /* A room with art on top has one more row */
-  .room-with-art {
-    grid-template-rows: auto auto auto 1fr auto;
+  /* Whatever closes a room (its "more" line, its button) sits on the floor, level with its neighbours' */
+  .room > :last-child:not(:first-child) {
+    margin-top: auto;
+  }
+
+  .room > .more,
+  .room > .btn {
+    align-self: flex-start;
   }
 
   /* The window at the top of a room. Put a LitWindow in it: tone="lit" for a screenshot. */
   .room-art {
+    flex: none;
     overflow: hidden;
     height: clamp(190px, 20vw, 250px);
     margin: calc(-1 * var(--room-pad)) calc(-1 * var(--room-pad)) 0.75rem;

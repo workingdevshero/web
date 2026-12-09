@@ -37,11 +37,39 @@ describe('Full-Stack Development copy', () => {
   });
 });
 
+describe("Olympia Fitness's story on the Full-Stack Development page", () => {
+  const page = readFileSync(repoFile('src/pages/services/full-stack.astro'), 'utf8');
+  const cardStart = page.indexOf("title: 'Olympia Fitness'");
+  const card = page.slice(cardStart, page.indexOf('href:', cardStart));
+
+  it('starts from pen and paper in both the short and the long version', () => {
+    expect(page.match(/assessed athletes with pen and paper on clipboards/g)).toHaveLength(2);
+  });
+
+  it('tells the whole story on the case study card', () => {
+    for (const part of [
+      'choose which tests to run',
+      'handles the scoring',
+      'captures photos and videos',
+      'reminds the trainer how to administer each test',
+      'Results are sent to the athlete',
+      'progress is tracked over time',
+      'a leaderboard shows athletes how they stack up against their peers',
+    ]) {
+      expect(card).toContain(part);
+    }
+  });
+
+  it('no longer describes the app as a list of trainer chores', () => {
+    expect(page).not.toContain("We build around your team's routine");
+  });
+});
+
 describe('service lineup', () => {
-  it('lists AI Automations, Full-Stack Development, Software Factory and Consulting in that order', () => {
+  it('lists Full-Stack Development, AI Automations, Software Factory and Consulting in that order', () => {
     expect(services.map((service) => [service.name, service.path])).toEqual([
-      ['AI Automations', '/services/automations/'],
       ['Full-Stack Development', '/services/full-stack/'],
+      ['AI Automations', '/services/automations/'],
       ['Software Factory', '/services/factory/'],
       ['Consulting', '/services/consulting/'],
     ]);
@@ -114,9 +142,9 @@ describe('service pages', () => {
     for (const name of caseStudies) expect(existsSync(repoFile(`src/pages/portfolio/${name}.astro`))).toBe(true);
   });
 
-  it.each(pages)('%s shows a hero image only if the file is in public/', (_slug, source) => {
-    const image = source.match(/heroImage="([^"]+)"/)?.[1];
-    if (image) expect(existsSync(repoFile(`public${image}`))).toBe(true);
+  // Each service's picture is listed in src/data/service-art.ts; service-art.test.ts checks the files.
+  it.each(pages)('%s names no hero image or icon of its own', (_slug, source) => {
+    expect(source).not.toMatch(/heroImage=|\bicon=/);
   });
 
   it.each(['development.png', 'consulting.png', 'custom-automations.png', 'code-review.png', 'services.png'])(

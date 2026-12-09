@@ -26,13 +26,7 @@ interface Props {
   ratio?: string;
   /** Which part of the image to keep when the frame crops it, as a CSS object-position. */
   position?: string;
-  /**
-   * Show part of a wide screenshot enlarged, so it stays legible in a small
-   * frame: `zoom` times its fitted size, skipping `x` and `y` percent of the
-   * image from its left and top. Needs `ratio`.
-   */
-  crop?: { zoom: number; x?: number; y?: number };
-  /** The image's displayed width, as an `<img sizes>` value. Multiply by `crop.zoom` when cropping. */
+  /** The image's displayed width, as an `<img sizes>` value. */
   sizes?: string;
   /** Intrinsic size of an image under public/. */
   width?: number;
@@ -48,7 +42,6 @@ const {
   small = false,
   ratio,
   position,
-  crop,
   sizes = '(min-width: 900px) 50vw, 100vw',
   width,
   height,
@@ -56,18 +49,13 @@ const {
   class: className,
 } = Astro.props;
 
-const frameStyle = [
-  ratio && `aspect-ratio:${ratio}`,
-  crop && `--zoom:${crop.zoom};--crop-x:${crop.x ?? 0};--crop-y:${crop.y ?? 0}`,
-]
-  .filter(Boolean)
-  .join(';');
+const frameStyle = ratio ? `aspect-ratio:${ratio}` : undefined;
 const imageStyle = position ? `object-position:${position}` : undefined;
 ---
 
 <figure
-  class:list={['lit-window', `lit-window-${tone}`, small && 'lit-window-sm', crop && 'lit-window-crop', className]}
-  style={frameStyle || undefined}
+  class:list={['lit-window', `lit-window-${tone}`, small && 'lit-window-sm', className]}
+  style={frameStyle}
 >
   {typeof src === 'string' ? (
     <img src={src} alt={alt} width={width} height={height} loading={loading} decoding="async" style={imageStyle} />
