@@ -66,10 +66,10 @@ describe("Olympia Fitness's story on the Full-Stack Development page", () => {
 });
 
 describe('service lineup', () => {
-  it('lists AI Automations, Full-Stack Development, Software Factory and Consulting in that order', () => {
+  it('lists Full-Stack Development, AI Automations, Software Factory and Consulting in that order', () => {
     expect(services.map((service) => [service.name, service.path])).toEqual([
-      ['AI Automations', '/services/automations/'],
       ['Full-Stack Development', '/services/full-stack/'],
+      ['AI Automations', '/services/automations/'],
       ['Software Factory', '/services/factory/'],
       ['Consulting', '/services/consulting/'],
     ]);
