@@ -9,7 +9,7 @@ Tokens are in `tailwind.config.mjs`. Shared classes are in `src/styles/global.cs
 1. Remove `bodyClass="legacy-light"` from its `<BaseLayout>`. That prop keeps a page on its old light ground, with the old header height and button colors, until it is restyled.
 2. Start the page with `<PageHero>` and end it with `<SceneBand>`. Between them, every part of the page is a `<section class="section">` directly under `<main>`, with a `<div class="wrap">` inside. Click tracking reads `main > section`, so do not wrap sections in a `div` and do not use `<section>` for anything else.
 3. Replace every old color class (`primary`, `secondary`, `accent`, `dark`, `hero`, `brand`, `gray`, `white`, `slate` and the rest of Tailwind's palette) with the tokens below.
-4. If the file is a component outside `src/components/ui`, `layout`, `home`, add its folder to `THEMED_COMPONENTS` in `src/data/theme.test.ts`. If it is `src/pages/links.astro`, take it off `PENDING`.
+4. If the file is a component outside `src/components/ui`, `layout`, `home` and `services`, add its folder to `THEMED_COMPONENTS` in `src/data/theme.test.ts`. If it is `src/pages/links.astro`, take it off `PENDING`.
 
 ## Tokens
 
@@ -65,6 +65,7 @@ Headings are left-aligned, in Title Case, and never gold except one phrase in th
 - **`SectionHeading`**: `title`, with optional `label` and `subtitle`. Use it at the top of every section.
 - **`SectionLabel`**: the small label alone, for a heading you write by hand. It names the section in a word or two.
 - **`LitWindow`**: the frame for every picture; see Images.
+- **`ScreenPanel`**: a raised panel for one product or feature, with its copy on the left and one lit screenshot running off the right edge. Put the label, heading, text and actions in its slot. The home page's Automate It section is one.
 - **`Skyline`**: the row of buildings that marks a change of ground. It is pinned to the bottom of the section above the change, which must be `relative` and keep about 9rem of bottom padding; `fill` is the ground below. `PageHero` and the footer already have one, so a page rarely needs another. Give each one on a page a different `seed`.
 - **`Arrow`**: the arrow after a link's text. It nudges when its link, or an ancestor with class `group`, is hovered. Use it where the old pages typed `→`.
 - **`Card`**: a boxed card, for one item that stands alone, such as a person or a form. For several parallel items use `.bays` or `.rooms`.
@@ -74,15 +75,15 @@ Headings are left-aligned, in Title Case, and never gold except one phrase in th
 
 `src/components/layout`:
 
-- **`PageHero`**: the top of an interior page: `crumbs`, `title`, `lede`, and buttons in the `actions` slot. Pass `scene` and the picture dissolves into the sky on the right. Or fill the `media` slot with a `<LitWindow tone="lit">` for a screenshot.
+- **`PageHero`**: the top of an interior page: `crumbs`, `title`, `lede`, and buttons in the `actions` slot. Pass `scene` and the picture dissolves into the sky on the right; `scenePosition` picks the part to keep. Or fill the `media` slot with a `<LitWindow tone="lit">` for a screenshot. `sceneVideo` plays a loop of the scene in the still's place, on wide screens only and never for reduced motion.
 - **`SceneBand`**: the last section of a page: a scene dissolving into the night, with a heading and buttons in the slot. It runs under the footer's skyline.
 - **`Header`**, **`Navigation`**, **`Footer`**: `BaseLayout` adds them. The header is transparent and 5rem tall (`--header-h`); it scrolls away with the page. A first section that is not a `PageHero` needs `class="under-header"` and its own top padding if its ground should show behind the header.
 
 Patterns, as classes:
 
 - **`.bays`** (`ul` > `li` > `.bay`): three or four parallel items in columns divided by hairlines. Add `bays-3` for three and `bays-plain` for text only. Use it where an old page had a row of cards.
-- **`.rooms`** (`.rooms` > `.room`): cards behind one frame, divided by hairlines. Two columns; add `rooms-3` for three. For a picture, add `room-with-art` to the room and put a `<div class="room-art">` first in it, holding a `LitWindow`. `room-art-phone` suits a phone screenshot, `room-art-scene` a scene.
-- **`.panel`**: one raised panel with a plum gradient, for a feature that needs a box of its own.
+- **`.rooms`** (`.rooms` > `.room`): cards behind one frame, divided by hairlines. Two columns; add `rooms-3` for three. A room stacks whatever you put in it and keeps its last child, the `.more` line or a button, at the bottom. For a picture, put a `<div class="room-art">` first in the room, holding a `LitWindow`. `room-art-phone` suits a phone screenshot; `room-art-scene` lets a scene fill the window.
+- **`.panel`**: one raised panel with a plum gradient, for a feature that needs a box of its own. With a screenshot, use `ScreenPanel`.
 - **`.window-list`**: a list of short lines divided by hairlines, each marked with a gold window. Add `window-list-2` or `window-list-3` for columns, `window-list-plain` inside a card.
 - **`.text-link`**: a link that stands alone. **`.more`**: the gold "read more" line at the foot of a linked card.
 - **`.field`**, **`.field-label`**: inputs, selects and textareas.
@@ -91,6 +92,8 @@ Patterns, as classes:
 ## Images
 
 Scenes come from `src/data/scenes.ts`, which imports each one once from `src/assets/images/scenes/` with its alt text. To add one, copy the 2560x1440 master from `~/Desktop/heroic-lofi/scenes/dressed-2x/` into that folder and list it there. Never import a scene anywhere else. `01-midnight` is the home hero and `17-docs-rain` was rejected; use neither.
+
+App screenshots shown outside their case study come from `src/data/screens.ts` in the same way. The scene each service is shown with, on the home page, on `/services` and at the top of its own page, is in `src/data/service-art.ts`.
 
 - A scene at the top or bottom of a page dissolves into the ground: `PageHero scene={scenes.x}` or `SceneBand scene={scenes.x}`.
 - Any other picture goes in a `LitWindow`. A scene or other dark art: `<LitWindow src={scenes.x.src} alt={scenes.x.alt} ratio="16 / 10" sizes="…" />`. Its edge lights up when its link is hovered.
@@ -102,8 +105,8 @@ A white app screenshot is the brightest thing on the page, so it is framed as a 
 
 - Import the file from `src/assets/images/` so it ships as responsive WebP, or pass a path under `public/` with `width` and `height`.
 - Never place a screenshot without the frame, edge to edge, or on a white or gradient card.
-- At most one large lit screenshot in a view. In a grid, put each in a `.room-art`, which shows the top of the screenshot rising from the bottom of a glowing window.
-- In a small frame, a full desktop screenshot is unreadable. Crop it: `crop={{ zoom: 3, x: 16, y: 2 }}` shows it three times its fitted size, skipping 16% from the left and 2% from the top. Add `small` for a thumbnail-sized glow, and `ratio`.
+- At most one large lit screenshot in a view: a `ScreenPanel`, or the `media` slot of a `PageHero`. In a grid, put each in a `.room-art`, which shows the top of the screenshot rising from the bottom of a glowing window.
+- Add `small` for a thumbnail-sized glow. A full desktop screenshot is unreadable at that size, so use a scene there, or a screenshot of one part of the screen.
 - Write alt text that says what the screen shows.
 
 ## Long-Form Text

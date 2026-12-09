@@ -1,7 +1,8 @@
 ---
 import PostMedia from '@components/blog/PostMedia.astro';
-import SectionHeading from '@components/ui/SectionHeading.astro';
 import Button from '@components/ui/Button.astro';
+import LitWindow from '@components/ui/LitWindow.astro';
+import SectionHeading from '@components/ui/SectionHeading.astro';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
@@ -17,66 +18,105 @@ function formatDate(date: Date): string {
 }
 ---
 
-<section class="section bg-white">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<section class="section">
+  <div class="wrap">
     <SectionHeading
+      label="Blog"
       title="Latest from the Blog"
       subtitle="Tips, tutorials, and insights on AI and software development."
     />
 
     {posts.length > 0 ? (
-      <div class="grid md:grid-cols-3 gap-8 mb-12">
+      <div class="posts">
         {posts.map((post) => (
-          <a
-            href={`/blog/${post.slug}`}
-            class="group card p-0 flex flex-col"
-          >
-            {post.data.heroImage && (
-              <div class="aspect-video bg-gradient-to-br from-primary-100 to-secondary-100 overflow-hidden">
+          <a href={`/blog/${post.slug}`} class="post">
+            {/* A post with no picture keeps an unlit window, so the three titles stay level */}
+            <LitWindow ratio="16 / 9">
+              {post.data.heroImage && (
                 <PostMedia
                   image={post.data.heroImage}
                   video={post.data.heroVideo}
                   alt={post.data.title}
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />
-              </div>
-            )}
-            {!post.data.heroImage && (
-              <div class="aspect-video bg-gradient-to-br from-primary-100 to-secondary-100 flex items-center justify-center">
-                <span class="text-6xl opacity-50">📝</span>
-              </div>
-            )}
-            <div class="p-6 flex-grow flex flex-col">
-              <div class="flex flex-wrap gap-2 mb-3">
-                {post.data.categories.slice(0, 2).map((category) => (
-                  <span class="px-2 py-1 bg-primary-50 text-primary text-xs font-medium rounded">
-                    {category}
-                  </span>
-                ))}
-              </div>
-              <h3 class="text-lg font-heading font-bold text-gray-900 mb-2 group-hover:text-primary transition-colors line-clamp-2">
-                {post.data.title}
-              </h3>
-              <p class="text-gray-600 text-sm mb-4 line-clamp-2 flex-grow">
-                {post.data.description}
-              </p>
-              <time class="text-gray-400 text-xs">
-                {formatDate(post.data.pubDate)}
-              </time>
-            </div>
+              )}
+            </LitWindow>
+            <p class="meta post-categories">
+              {post.data.categories.slice(0, 2).map((category) => (
+                <span>{category}</span>
+              ))}
+            </p>
+            <h3 class="post-title">
+              {post.data.title}
+            </h3>
+            <p class="post-description">
+              {post.data.description}
+            </p>
+            <time class="post-date" datetime={post.data.pubDate.toISOString().slice(0, 10)}>
+              {formatDate(post.data.pubDate)}
+            </time>
           </a>
         ))}
       </div>
     ) : (
-      <div class="text-center py-12 text-gray-500 mb-12">
-        <p>Blog posts coming soon!</p>
-      </div>
+      <p class="subhead">Blog posts coming soon!</p>
     )}
 
-    <div class="text-center">
+    <p class="mt-10">
       <Button href="/blog" variant="secondary">
         View All Posts
       </Button>
-    </div>
+    </p>
   </div>
 </section>
+
+<style>
+  .posts {
+    display: grid;
+    gap: 2.5rem 2rem;
+  }
+
+  .post {
+    display: grid;
+    align-content: start;
+    gap: 0.9rem;
+    text-decoration: none;
+  }
+
+  .post-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.9rem;
+    margin-top: 0.3rem;
+  }
+
+  .post-title {
+    font-size: 1.4rem;
+    line-height: 1.14;
+    transition: color 0.2s;
+  }
+
+  .post:hover .post-title {
+    color: var(--gold);
+  }
+
+  .post-description {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 0.96rem;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+
+  .post-date {
+    color: var(--muted);
+    font: 400 0.8rem/1 theme('fontFamily.mono');
+  }
+
+  @media (min-width: 860px) {
+    .posts {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

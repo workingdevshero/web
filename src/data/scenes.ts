@@ -13,12 +13,19 @@
  */
 import type { ImageMetadata } from 'astro';
 import coffee from '../assets/images/scenes/02-coffee.jpg';
+import goldenHour from '../assets/images/scenes/03-golden-hour.jpg';
 import cityLights from '../assets/images/scenes/04-city-lights.jpg';
+import capeOnDusk from '../assets/images/scenes/05-cape-on-dusk.jpg';
 import lair from '../assets/images/scenes/06-lair.jpg';
+import ledge from '../assets/images/scenes/07-ledge.jpg';
+import rainFireEscape from '../assets/images/scenes/08-rain-fire-escape.jpg';
 import waiting from '../assets/images/scenes/11-waiting.jpg';
 import alley from '../assets/images/scenes/12-alley.jpg';
 import street from '../assets/images/scenes/13-street.jpg';
+import onCall from '../assets/images/scenes/14-on-call.jpg';
+import fog from '../assets/images/scenes/15-fog.jpg';
 import sideQuest from '../assets/images/scenes/16-side-quest.jpg';
+import greenGlow from '../assets/images/scenes/19-green-glow.jpg';
 import dawn from '../assets/images/scenes/20-dawn.jpg';
 
 export interface Scene {
@@ -55,9 +62,37 @@ export const scenes = {
     src: sideQuest,
     alt: 'Neo sitting cross-legged on a rooftop beside a gold laptop and Claudius the lobster, under a moonlit billboard for @workingdevshero',
   },
+  onCall: {
+    src: onCall,
+    alt: 'Neo in a long black coat and dark glasses, seated in a dim server room among monitors of code and a chart that climbs',
+  },
   dawn: {
     src: dawn,
     alt: 'The Hero on a rooftop with his laptop under a full moon, as the sky turns gold over the city',
+  },
+  goldenHour: {
+    src: goldenHour,
+    alt: 'The Hero seen from behind, working on a glowing laptop on a rooftop ledge as the sun goes down over the city',
+  },
+  capeOnDusk: {
+    src: capeOnDusk,
+    alt: 'The Hero typing on a gold laptop on a rooftop ledge at dusk, with his sidekick in a green suit looking over his shoulder',
+  },
+  ledge: {
+    src: ledge,
+    alt: 'The Hero sitting on a rooftop ledge beside his gold laptop, talking with Claudius the lobster under a full moon',
+  },
+  rainFireEscape: {
+    src: rainFireEscape,
+    alt: 'The Hero and Claudius the lobster on a fire escape in the rain, under an awning, the Hero holding a glowing laptop',
+  },
+  fog: {
+    src: fog,
+    alt: 'The Hero typing on a gold laptop on a rooftop bench beside Claudia the lobster, under a full moon on a foggy night',
+  },
+  greenGlow: {
+    src: greenGlow,
+    alt: 'An empty chair at a workbench where two monitors and a laptop glow green under a hanging lamp',
   },
 } satisfies Record<string, Scene>;
 

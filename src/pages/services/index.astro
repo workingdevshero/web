@@ -1,7 +1,10 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import SectionHeading from '@components/ui/SectionHeading.astro';
+import PageHero from '@components/layout/PageHero.astro';
+import SceneBand from '@components/layout/SceneBand.astro';
+import ServiceArt from '@components/services/ServiceArt.astro';
 import Button from '@components/ui/Button.astro';
+import { scenes } from '@/data/scenes';
 import { services, type ServiceSlug } from '@/data/services';
 import { serviceListNode } from '@/lib/structured-data';
 
@@ -50,65 +53,55 @@ const cards = services.map((service) => ({ ...service, ...details[service.slug] 
 
 <BaseLayout
   title="Services"
-  description="AI automations, full-stack development, software factories, and consulting from a team that ships real projects with AI agents."
+  description="Full-stack development, AI automations, software factories, and consulting from a team that ships real projects with AI agents."
   structuredData={[serviceListNode(Astro.site!.href)]}
 >
-  <!-- Hero Section -->
-  <section class="section bg-gradient-to-br from-primary-50 via-white to-secondary-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h1 class="text-4xl md:text-5xl font-heading font-bold text-primary mb-6">
-        Our Services
-      </h1>
-      <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto">
-        AI automations for your busywork, custom apps, a software factory for your developers, and advice on where AI fits in your business.
-      </p>
-    </div>
-  </section>
+  <PageHero
+    title="Our Services"
+    lede="Custom apps, AI automations for your busywork, a software factory for your developers, and advice on where AI fits in your business."
+  />
 
   <!-- Services Grid -->
-  <section class="section bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid md:grid-cols-2 gap-8">
+  <section class="section">
+    <div class="wrap">
+      <div class="rooms">
         {cards.map((service) => (
-          <div class="card p-8 border border-gray-100">
-            <span class="text-5xl mb-6 block">{service.icon}</span>
-            <h2 class="text-2xl font-heading font-bold text-primary mb-4">
+          <article class="room">
+            <div class="room-art room-art-scene">
+              <ServiceArt slug={service.slug} fill sizes="(min-width: 800px) 600px, 100vw" />
+            </div>
+            <h2 class="title-card">
               {service.name}
             </h2>
-            <p class="text-gray-600 mb-6">
+            <p>
               {service.description}
             </p>
-            <ul class="space-y-2 mb-6">
+            <ul class="window-list window-list-plain">
               {service.features.map((feature) => (
-                <li class="flex items-start gap-2 text-gray-700">
-                  <svg class="w-5 h-5 text-accent mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-                  </svg>
-                  {feature}
-                </li>
+                <li>{feature}</li>
               ))}
             </ul>
             <Button href={service.path} variant="secondary" size="sm">
               Learn More
             </Button>
-          </div>
+          </article>
         ))}
       </div>
     </div>
   </section>
 
   <!-- CTA Section -->
-  <section class="section bg-dark text-white">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6">
-        Not Sure Which One Fits?
-      </h2>
-      <p class="text-lg text-gray-300 mb-8">
-        Tell us what's taking up your time, and we'll point you to the right service.
-      </p>
-      <Button href="/contact" variant="primary" size="lg">
+  <SceneBand scene={scenes.dawn}>
+    <h2 class="title-section">
+      Not Sure Which One Fits?
+    </h2>
+    <p class="subhead">
+      Tell us what's taking up your time, and we'll point you to the right service.
+    </p>
+    <div class="actions mt-3">
+      <Button href="/contact" variant="primary">
         Talk to Us
       </Button>
     </div>
-  </section>
+  </SceneBand>
 </BaseLayout>
