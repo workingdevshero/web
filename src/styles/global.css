@@ -210,23 +210,13 @@
     transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s, color 0.2s;
   }
 
-  /* Old names for the gold button, still used standalone by pages not yet restyled */
-  .btn-primary,
-  .btn-accent {
-    @apply btn;
-  }
-
   /* The one gold action in a view */
-  .btn-gold,
-  .btn-primary,
-  .btn-accent {
+  .btn-gold {
     background: var(--gold);
     color: var(--gold-ink);
   }
 
-  .btn-gold:hover,
-  .btn-primary:hover,
-  .btn-accent:hover {
+  .btn-gold:hover {
     background: var(--gold-bright);
     box-shadow: theme('boxShadow.glow');
   }
@@ -630,118 +620,6 @@
     position: absolute;
     inset: auto 0 -1px 0;
     z-index: 3;
-  }
-
-  /*
-   * ---- Legacy ----
-   * A page that is not on Midnight Rooftop yet passes bodyClass="legacy-light"
-   * to BaseLayout and keeps its light ground. When you restyle a page, drop
-   * that prop from it. When no page has it, delete everything from here to the
-   * end of this file, and the old tokens in tailwind.config.mjs.
-   */
-  body.legacy-light {
-    @apply bg-white text-gray-800;
-    color-scheme: light;
-  }
-
-  /* The old header was fixed over a light page, 4rem tall on phones */
-  body.legacy-light .site-head {
-    position: sticky;
-    top: 0;
-    background: var(--night-1);
-  }
-
-  @media (max-width: 767px) {
-    body.legacy-light {
-      --header-h: 4rem;
-    }
-  }
-
-  body.legacy-light .site-foot > .skyline {
-    display: none;
-  }
-
-  /* Gold is too faint a focus ring on white */
-  body.legacy-light main :focus-visible {
-    outline-color: theme('colors.secondary.DEFAULT');
-  }
-
-  /* The outline button was a white one with a plum edge, which also read on the old dark bands */
-  body.legacy-light main .btn-outline {
-    @apply border-2 border-primary bg-white text-primary;
-  }
-
-  body.legacy-light main .btn-outline:hover {
-    @apply bg-primary text-white;
-  }
-
-  body.legacy-light main .btn-quiet {
-    @apply text-gray-700;
-  }
-
-  body.legacy-light main .rt-card {
-    @apply rounded-2xl border-0 bg-white shadow-lg;
-  }
-
-  body.legacy-light main .rt-card-hover:hover {
-    @apply bg-white shadow-xl;
-  }
-
-  .card {
-    @apply bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden;
-  }
-
-  .card-gradient {
-    @apply bg-gradient-to-br from-primary-50 to-secondary-50 rounded-2xl p-8;
-  }
-
-  .section-dark {
-    @apply bg-dark text-white;
-  }
-
-  .container-narrow {
-    @apply max-w-4xl mx-auto px-4 sm:px-6 lg:px-8;
-  }
-
-  .gradient-text {
-    @apply bg-brand-gradient-text bg-clip-text text-transparent;
-  }
-
-  /* Brand gradient chip (platform / product badges) */
-  .chip-brand {
-    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold text-white bg-brand-gradient;
-  }
-
-  .hero-pattern {
-    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%237C3AED' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-  }
-
-  .code-block {
-    @apply bg-dark rounded-lg p-4 overflow-x-auto font-mono text-sm;
-  }
-}
-
-@layer utilities {
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
-  }
-
-  @keyframes float {
-    0%, 100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-10px);
-    }
-  }
-
-  .animate-pulse-slow {
-    animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  }
-
-  .backdrop-blur-nav {
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
   }
 }
 

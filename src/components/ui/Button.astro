@@ -5,11 +5,10 @@
  * - primary: the gold button. One per view: the action the page exists for.
  * - secondary: the outline button, for every other action.
  * - ghost: no edge until hovered, for an action that should not compete.
- * - accent: an old name for primary, kept for pages not yet restyled.
  */
 interface Props {
   href?: string;
-  variant?: 'primary' | 'secondary' | 'accent' | 'ghost';
+  variant?: 'primary' | 'secondary' | 'ghost';
   size?: 'sm' | 'md' | 'lg';
   class?: string;
   type?: 'button' | 'submit';
@@ -27,7 +26,6 @@ const {
 
 const variantClasses = {
   primary: 'btn-gold',
-  accent: 'btn-gold',
   secondary: 'btn-outline',
   ghost: 'btn-quiet',
 };

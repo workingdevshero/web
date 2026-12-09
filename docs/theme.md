@@ -2,14 +2,13 @@
 
 The site's theme. The page stays in the home hero's night from top to bottom: plum grounds that get darker toward the footer, cream and lilac type, gold as the only accent, hairline rules, a skyline where the ground changes, and pictures framed as lit windows.
 
-Tokens are in `tailwind.config.mjs`. Shared classes are in `src/styles/global.css`. `src/data/theme.test.ts` fails if a restyled file uses the old palette, an emoji, gradient text or a blurred blob.
+Tokens are in `tailwind.config.mjs`. Shared classes are in `src/styles/global.css`. `src/data/theme.test.ts` fails if a page, layout or themed component uses a color outside the theme, an emoji, gradient text or a blurred blob.
 
-## Restyling a Page
+## Adding a Page
 
-1. Remove `bodyClass="legacy-light"` from its `<BaseLayout>`. That prop keeps a page on its old light ground, with the old header height and button colors, until it is restyled.
-2. Start the page with `<PageHero>` and end it with `<SceneBand>`. Between them, every part of the page is a `<section class="section">` directly under `<main>`, with a `<div class="wrap">` inside. Click tracking reads `main > section`, so do not wrap sections in a `div` and do not use `<section>` for anything else.
-3. Replace every old color class (`primary`, `secondary`, `accent`, `dark`, `hero`, `brand`, `gray`, `white`, `slate` and the rest of Tailwind's palette) with the tokens below.
-4. If the file is a component outside `src/components/ui`, `layout`, `home` and `services`, add its folder to `THEMED_COMPONENTS` in `src/data/theme.test.ts`. If it is `src/pages/links.astro`, take it off `PENDING`.
+1. Start the page with `<PageHero>` and end it with `<SceneBand>`. Between them, every part of the page is a `<section class="section">` directly under `<main>`, with a `<div class="wrap">` inside. Click tracking reads `main > section`, so do not wrap sections in a `div` and do not use `<section>` for anything else.
+2. Color everything with the tokens below. Tailwind's own palette (`gray`, `white`, `slate` and the rest) is not part of the theme, and the site's old colors (`primary`, `secondary`, `accent`, `dark`, `hero`, `brand`) no longer exist.
+3. If you add a folder of components outside the ones listed in `THEMED_COMPONENTS` in `src/data/theme.test.ts`, add the folder to that list.
 
 ## Tokens
 
@@ -61,7 +60,7 @@ Headings are left-aligned, in Title Case, and never gold except one phrase in th
 
 `src/components/ui`:
 
-- **`Button`**: `variant="primary"` is the gold button, one per view, for the action the page exists for. `secondary` is the outline button, for every other action. `ghost` has no edge until hovered. `accent` is an old name for `primary`. The same styles as classes: `btn btn-gold`, `btn btn-outline`, `btn btn-quiet`, with `btn-sm` or `btn-lg`.
+- **`Button`**: `variant="primary"` is the gold button, one per view, for the action the page exists for. `secondary` is the outline button, for every other action. `ghost` has no edge until hovered. The same styles as classes: `btn btn-gold`, `btn btn-outline`, `btn btn-quiet`, with `btn-sm` or `btn-lg`.
 - **`SectionHeading`**: `title`, with optional `label` and `subtitle`. Use it at the top of every section.
 - **`SectionLabel`**: the small label alone, for a heading you write by hand. It names the section in a word or two.
 - **`LitWindow`**: the frame for every picture; see Images.

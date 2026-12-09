@@ -32,22 +32,13 @@ const THEMED_COMPONENTS = [
   'src/components/links',
 ];
 
-/**
- * Pages and layouts that are neither restyled nor marked legacy-light yet.
- * Take a file off this list when you restyle it; the list should end up empty.
- */
-const PENDING: string[] = [];
-
+/** Every page and layout is on the theme, and so is every folder in THEMED_COMPONENTS. */
 const pages = [...astroFiles('src/pages'), ...astroFiles('src/layouts')].filter((path) => path !== 'src/layouts/BaseLayout.astro');
-const legacy = pages.filter((path) => read(path).includes('legacy-light'));
-const themed = [
-  ...pages.filter((path) => !legacy.includes(path) && !PENDING.includes(path)),
-  ...THEMED_COMPONENTS.flatMap(astroFiles),
-];
+const themed = [...pages, ...THEMED_COMPONENTS.flatMap(astroFiles)];
 
 describe('Midnight Rooftop tokens', () => {
   const config = read('tailwind.config.mjs');
-  const tokens = config.slice(config.indexOf('// ---- Midnight Rooftop'), config.indexOf('// ---- Legacy'));
+  const tokens = config.slice(config.indexOf('// ---- Midnight Rooftop'), config.indexOf('fontFamily:'));
   const guide = read('docs/theme.md');
 
   it('keeps the plum grounds, cream and lilac type, and gold the prototype was approved with', () => {
@@ -110,16 +101,13 @@ describe('themed files', () => {
     expect(source).not.toMatch(/gradient-text|bg-clip-text|chip-brand|bg-brand-gradient|blur-(?:2xl|3xl)/);
   });
 
-  it.each(PENDING)('%s is still waiting to be restyled', (path) => {
-    // A file that is restyled or deleted has to come off the list.
-    expect(existsSync(join(root, path))).toBe(true);
-    expect(read(path)).not.toContain('legacy-light');
-  });
-
-  it('keeps the old light ground only for pages that ask for it', () => {
-    const layout = read('src/layouts/BaseLayout.astro');
-    expect(layout).toContain("bodyClass !== 'bg-white' && bodyClass");
-    expect(read('src/styles/global.css')).toContain('body.legacy-light {');
+  it('has no page left on the old light ground, and no old palette to go back to', () => {
+    for (const path of [...pages, 'src/layouts/BaseLayout.astro', 'src/styles/global.css']) {
+      expect(read(path)).not.toMatch(/legacy-light|bodyClass/);
+    }
+    const config = read('tailwind.config.mjs');
+    expect(config).not.toMatch(/^\s+(?:primary|secondary|accent|dark|hero|brand): \{/m);
+    expect(config).not.toContain('brand-gradient');
   });
 });
 
@@ -154,12 +142,12 @@ describe('shared components', () => {
     expect(navigation.match(/href="\/contact"/g)).toHaveLength(2);
   });
 
-  it('keeps the old button and heading props working for pages not yet restyled', () => {
+  it('has one name for each button, with the old aliases and light-page classes removed', () => {
     const button = read('src/components/ui/Button.astro');
-    expect(button).toContain("variant?: 'primary' | 'secondary' | 'accent' | 'ghost'");
+    expect(button).toContain("variant?: 'primary' | 'secondary' | 'ghost'");
     expect(button).toContain("size?: 'sm' | 'md' | 'lg'");
     const css = read('src/styles/global.css');
-    for (const name of ['.btn-primary', '.btn-accent', '.card {', '.gradient-text', '.chip-brand']) expect(css).toContain(name);
+    for (const name of ['.btn-primary', '.btn-accent', '.card {', '.gradient-text', '.chip-brand']) expect(css).not.toContain(name);
   });
 });
 
