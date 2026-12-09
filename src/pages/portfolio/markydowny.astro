@@ -1,114 +1,113 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import PageHero from '@components/layout/PageHero.astro';
+import SceneBand from '@components/layout/SceneBand.astro';
 import Button from '@components/ui/Button.astro';
 import BuiltWith from '@components/portfolio/BuiltWith.astro';
+import CaseSection from '@components/portfolio/CaseSection.astro';
 import Lightbox from '@components/ui/Lightbox.astro';
+import LitWindow from '@components/ui/LitWindow.astro';
+import { scenes } from '@/data/scenes';
 ---
 
 <BaseLayout
-  bodyClass="legacy-light"
   title="Markydowny - Case Study"
   description="A markdown viewer and editor for the web and macOS: live reload as Claude edits your docs, an editor that only changes what you change, and native tabs in the macOS app."
 >
   <!-- Hero Section -->
-  <section class="section bg-gradient-to-br from-purple-500 to-purple-700 text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl">
-        <div class="flex flex-wrap gap-2 mb-6">
-          <span class="px-3 py-1 bg-white/20 rounded-full text-sm">macOS App</span>
-          <span class="px-3 py-1 bg-white/20 rounded-full text-sm">Web App</span>
-          <span class="px-3 py-1 bg-white/20 rounded-full text-sm">Open Source</span>
-        </div>
-        <h1 class="text-4xl md:text-5xl font-heading font-bold mb-6">
-          Markydowny
-        </h1>
-        <p class="text-xl text-white/80">
-          A markdown viewer and editor for the web and macOS. Leave a doc open and watch Claude edit it live, and edit formatted or as raw markdown. On macOS, documents open as native window tabs.
-        </p>
-      </div>
-    </div>
-  </section>
+  <PageHero
+    crumbs={[{ label: 'Portfolio', href: '/portfolio' }, { label: 'Markydowny' }]}
+    title="Markydowny"
+    lede="A markdown viewer and editor for the web and macOS. Leave a doc open and watch Claude edit it live, and edit formatted or as raw markdown. On macOS, documents open as native window tabs."
+  >
+    <ul slot="actions" class="tags">
+      <li>macOS App</li>
+      <li>Web App</li>
+      <li>Open Source</li>
+    </ul>
+    <LitWindow slot="media" tone="lit" ratio="16 / 10">
+      <img src="/images/portfolio/markydowny/markydowny-web.png" alt="The Markydowny website: drop a markdown file or folder anywhere on the page" width="1920" height="1200" fetchpriority="high" class="lightbox-img cursor-zoom-in" />
+    </LitWindow>
+  </PageHero>
 
   <!-- Screenshots Section -->
-  <section class="section bg-white">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl font-heading font-bold text-primary mb-8 text-center">Screenshots</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
-        <img src="/images/portfolio/markydowny/markydowny-web.png" alt="The Markydowny website: drop a markdown file or folder anywhere on the page" class="rounded-2xl shadow-lg cursor-pointer hover:opacity-90 transition-opacity lightbox-img" />
-        <img src="/images/portfolio/markydowny/markydowny-live-reload.png" alt="The macOS app live-reloading a roadmap, with the changed checklist highlighted" class="rounded-2xl shadow-lg cursor-pointer hover:opacity-90 transition-opacity lightbox-img" />
-        <img src="/images/portfolio/markydowny/markydowny-tabs.png" alt="Three markdown documents open as native tabs in one macOS window" class="rounded-2xl shadow-lg cursor-pointer hover:opacity-90 transition-opacity lightbox-img" />
-        <img src="/images/portfolio/markydowny/markydowny-rich-mode.png" alt="Editing a README in Rich mode, with the formatting toolbar and the Rich, Markdown and Split switch" class="rounded-2xl shadow-lg cursor-pointer hover:opacity-90 transition-opacity lightbox-img" />
-        <img src="/images/portfolio/markydowny/markydowny-markychecky.png" alt="A markychecky board in Markydowny: what each Claude Code session is working on, updating live" class="rounded-2xl shadow-lg cursor-pointer hover:opacity-90 transition-opacity lightbox-img" />
-      </div>
-      <div class="flex flex-wrap justify-center gap-4 mt-8">
-        <a href="https://markydowny.com" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors font-semibold">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
-          Visit Website
-        </a>
-        <a href="https://github.com/workingdevshero/markydowny" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 bg-gray-800 text-white rounded-lg hover:bg-gray-900 transition-colors font-semibold">
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-          View on GitHub
-        </a>
-      </div>
-
-      <div class="mt-12">
-        <h2 class="text-3xl font-heading font-bold text-primary mb-6">Overview</h2>
-        <div class="prose prose-lg max-w-none">
-          <p class="text-gray-600">
-            Markydowny started as a drag-and-drop markdown viewer in the browser. It's now also a native macOS app that opens <code>.md</code> files from Finder, reloads them live as they change on disk, opens them as native window tabs, and edits them in place. The website and the app run the same code, and your files never leave your device.
-          </p>
-        </div>
-      </div>
+  <CaseSection title="Screenshots" wide>
+    <div class="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+      <LitWindow tone="lit" small ratio="1800 / 1898">
+        <img src="/images/portfolio/markydowny/markydowny-live-reload.png" alt="The macOS app live-reloading a roadmap, with the changed checklist highlighted" width="1800" height="1898" loading="lazy" decoding="async" class="lightbox-img cursor-zoom-in" />
+      </LitWindow>
+      <LitWindow tone="lit" small ratio="1800 / 1898">
+        <img src="/images/portfolio/markydowny/markydowny-tabs.png" alt="Three markdown documents open as native tabs in one macOS window" width="1800" height="1898" loading="lazy" decoding="async" class="lightbox-img cursor-zoom-in" />
+      </LitWindow>
+      <LitWindow tone="lit" small ratio="1800 / 1898">
+        <img src="/images/portfolio/markydowny/markydowny-rich-mode.png" alt="Editing a README in Rich mode, with the formatting toolbar and the Rich, Markdown and Split switch" width="1800" height="1898" loading="lazy" decoding="async" class="lightbox-img cursor-zoom-in" />
+      </LitWindow>
+      <LitWindow tone="lit" small ratio="1800 / 1898">
+        <img src="/images/portfolio/markydowny/markydowny-markychecky.png" alt="A markychecky board in Markydowny: what each Claude Code session is working on, updating live" width="1800" height="1898" loading="lazy" decoding="async" class="lightbox-img cursor-zoom-in" />
+      </LitWindow>
     </div>
-  </section>
+    <div class="actions mt-8">
+      <Button href="https://markydowny.com" variant="secondary" external>
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+        Visit Website
+      </Button>
+      <Button href="https://github.com/workingdevshero/markydowny" variant="secondary" external>
+        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+        View on GitHub
+      </Button>
+    </div>
+  </CaseSection>
+
+  <!-- Overview Section -->
+  <CaseSection title="Overview">
+    <div class="prose prose-rooftop">
+      <p>
+        Markydowny started as a drag-and-drop markdown viewer in the browser. It's now also a native macOS app that opens <code>.md</code> files from Finder, reloads them live as they change on disk, opens them as native window tabs, and edits them in place. The website and the app run the same code, and your files never leave your device.
+      </p>
+    </div>
+  </CaseSection>
 
   <!-- Challenge Section -->
-  <section class="section bg-gray-50">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl font-heading font-bold text-primary mb-6">The Challenge</h2>
-      <div class="prose prose-lg max-w-none text-gray-600">
-        <p>
-          Markdown rendering options for cloned GitHub repos are limited. When you clone a repository locally, viewing README files and documentation with proper formatting typically requires installing tools, setting up local servers, or copying content into online editors.
-        </p>
-        <p>
-          Most existing solutions either require installation, lack support for embedded images with relative paths, or can't handle entire folders of markdown files. Developers needed a simpler way to quickly preview markdown content without any setup friction.
-        </p>
-        <p>
-          Then coding agents changed how docs get written. When Claude Code is rewriting a README or a design doc, you want to see the rendered result as it changes, not reopen the file after every edit. And when you want to fix something yourself, most rich-text editors rewrite the whole file on save: lists change bullet style, tables get re-padded and lines get re-wrapped. That's a messy diff in a git repo.
-        </p>
-      </div>
+  <CaseSection title="The Challenge">
+    <div class="prose prose-rooftop">
+      <p>
+        Markdown rendering options for cloned GitHub repos are limited. When you clone a repository locally, viewing README files and documentation with proper formatting typically requires installing tools, setting up local servers, or copying content into online editors.
+      </p>
+      <p>
+        Most existing solutions either require installation, lack support for embedded images with relative paths, or can't handle entire folders of markdown files. Developers needed a simpler way to quickly preview markdown content without any setup friction.
+      </p>
+      <p>
+        Then coding agents changed how docs get written. When Claude Code is rewriting a README or a design doc, you want to see the rendered result as it changes, not reopen the file after every edit. And when you want to fix something yourself, most rich-text editors rewrite the whole file on save: lists change bullet style, tables get re-padded and lines get re-wrapped. That's a messy diff in a git repo.
+      </p>
     </div>
-  </section>
+  </CaseSection>
 
   <!-- Solution Section -->
-  <section class="section bg-white">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl font-heading font-bold text-primary mb-6">Our Solution</h2>
-      <div class="prose prose-lg max-w-none text-gray-600">
-        <p>
-          Markydowny is a zero-installation markdown viewer that works entirely in the browser, and a native macOS app for when you want <code>.md</code> files to open with a double-click. Drag and drop a markdown file or an entire folder to instantly see beautifully rendered content with syntax highlighting.
-        </p>
-        <p>
-          What sets Markydowny apart is its intelligent handling of folders and images. When you drop a folder containing markdown files, the app automatically finds all markdown files and lets you select which one to view. In the macOS app, that list can also open them all as tabs or watch the folder. Relative image paths are automatically resolved from the folder structure, so embedded images display correctly.
-        </p>
-        <p>
-          <strong>Watch Claude edit your docs.</strong> An open document re-renders the moment the file changes on disk. Follow mode highlights the blocks that changed and scrolls them into view. In the macOS app, watch a folder and one window follows whichever markdown file changed most recently. A documented Claude Code hook opens every markdown file Claude edits, without pulling focus from your terminal. In Chrome and Edge, the website live-reloads a file you open with the file picker; Safari and Firefox read files once and don't watch them.
-        </p>
-        <p>
-          <strong>A live board of every Claude Code session.</strong> <a href="https://markydowny.com/docs/markychecky/" target="_blank" rel="noopener">markychecky</a> is a Claude Code plugin from the same repository. It keeps one markdown file with a section for each session: what it's working on now, and its checklist, ticked off as it goes. Open the board in Markydowny and watch your agents work, with a "Waiting on you" section at the top for the questions that need you. It installs with one command.
-        </p>
-        <p>
-          <strong>Tabs, the macOS way.</strong> Documents open as native window tabs in the macOS app. Open several files at once and you get one window with a tab per file, or open all of a dropped folder's files as tabs. Drag a tab out to its own window or into another one, and merge windows from the Window menu.
-        </p>
-        <p>
-          <strong>An editor that only changes what you change.</strong> A pencil button switches any document into an editor built on CodeMirror 6, with markdown as the only document model. Rich mode shows formatting in place and reveals the markdown syntax on the line you're editing. Markdown mode shows the raw source. There's a split view too, along with find and replace. A toolbar and keyboard shortcuts handle formatting in both, and saving writes back only the bytes you edited. The macOS app saves in place, and so do Chrome and Edge for a file opened with the file picker; Safari and Firefox download the file.
-        </p>
-        <p>
-          The website is still pure HTML, CSS and JavaScript with no build step, and works offline after the first load. The macOS app wraps the same code with Tauri and adds crash reporting with BugSplat.
-        </p>
-      </div>
+  <CaseSection title="Our Solution">
+    <div class="prose prose-rooftop">
+      <p>
+        Markydowny is a zero-installation markdown viewer that works entirely in the browser, and a native macOS app for when you want <code>.md</code> files to open with a double-click. Drag and drop a markdown file or an entire folder to instantly see beautifully rendered content with syntax highlighting.
+      </p>
+      <p>
+        What sets Markydowny apart is its intelligent handling of folders and images. When you drop a folder containing markdown files, the app automatically finds all markdown files and lets you select which one to view. In the macOS app, that list can also open them all as tabs or watch the folder. Relative image paths are automatically resolved from the folder structure, so embedded images display correctly.
+      </p>
+      <p>
+        <strong>Watch Claude edit your docs.</strong> An open document re-renders the moment the file changes on disk. Follow mode highlights the blocks that changed and scrolls them into view. In the macOS app, watch a folder and one window follows whichever markdown file changed most recently. A documented Claude Code hook opens every markdown file Claude edits, without pulling focus from your terminal. In Chrome and Edge, the website live-reloads a file you open with the file picker; Safari and Firefox read files once and don't watch them.
+      </p>
+      <p>
+        <strong>A live board of every Claude Code session.</strong> <a href="https://markydowny.com/docs/markychecky/" target="_blank" rel="noopener">markychecky</a> is a Claude Code plugin from the same repository. It keeps one markdown file with a section for each session: what it's working on now, and its checklist, ticked off as it goes. Open the board in Markydowny and watch your agents work, with a "Waiting on you" section at the top for the questions that need you. It installs with one command.
+      </p>
+      <p>
+        <strong>Tabs, the macOS way.</strong> Documents open as native window tabs in the macOS app. Open several files at once and you get one window with a tab per file, or open all of a dropped folder's files as tabs. Drag a tab out to its own window or into another one, and merge windows from the Window menu.
+      </p>
+      <p>
+        <strong>An editor that only changes what you change.</strong> A pencil button switches any document into an editor built on CodeMirror 6, with markdown as the only document model. Rich mode shows formatting in place and reveals the markdown syntax on the line you're editing. Markdown mode shows the raw source. There's a split view too, along with find and replace. A toolbar and keyboard shortcuts handle formatting in both, and saving writes back only the bytes you edited. The macOS app saves in place, and so do Chrome and Edge for a file opened with the file picker; Safari and Firefox download the file.
+      </p>
+      <p>
+        The website is still pure HTML, CSS and JavaScript with no build step, and works offline after the first load. The macOS app wraps the same code with Tauri and adds crash reporting with BugSplat.
+      </p>
     </div>
-  </section>
+  </CaseSection>
 
   <BuiltWith
     rows={[
@@ -121,24 +120,18 @@ import Lightbox from '@components/ui/Lightbox.astro';
   />
 
   <!-- CTA Section -->
-  <section class="section bg-dark text-white">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6">
-        Need a Developer Tool Built?
-      </h2>
-      <p class="text-lg text-gray-300 mb-8">
-        Web, desktop or agent-powered, let's talk about a tool that fits your workflow.
-      </p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <Button href="/contact" variant="primary" size="lg">
-          Start Your Project
-        </Button>
-        <Button href="/portfolio" variant="secondary" size="lg">
-          View More Projects
-        </Button>
-      </div>
+  <SceneBand scene={scenes.lastTodo}>
+    <h2 class="title-section">Need a Developer Tool Built?</h2>
+    <p class="subhead">Web, desktop or agent-powered, let's talk about a tool that fits your workflow.</p>
+    <div class="actions mt-3">
+      <Button href="/contact" variant="primary" size="lg">
+        Start Your Project
+      </Button>
+      <Button href="/portfolio" variant="secondary" size="lg">
+        View More Projects
+      </Button>
     </div>
-  </section>
+  </SceneBand>
 
   <Lightbox />
 </BaseLayout>

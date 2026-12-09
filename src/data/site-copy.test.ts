@@ -215,7 +215,8 @@ describe('software factory case study', () => {
   it('targets "software factory" in the title, description and heading', () => {
     expect(page).toContain('title="AI Software Factory - Supermog Case Study"');
     expect(page).toMatch(/description="Our AI software factory/);
-    expect(page).toMatch(/<h1[^>]*>\s*Software Factory\s*<\/h1>/);
+    // PageHero renders its title as the page's <h1>
+    expect(page).toMatch(/<PageHero\b[^>]*\btitle="Software Factory"/);
   });
 
   it('presents Supermog as our instance that we also set up for clients', () => {

@@ -1,8 +1,0 @@
-<svg class="m-sprig" viewBox="0 0 64 72" xmlns="http://www.w3.org/2000/svg">
-    <path d="M32 70 C32 50 30 30 34 6" fill="none" stroke="#9DB08A" stroke-width="2.5" stroke-linecap="round"/>
-    <ellipse cx="22" cy="52" rx="10" ry="5" transform="rotate(35 22 52)" fill="#9DB08A"/>
-    <ellipse cx="43" cy="44" rx="10" ry="5" transform="rotate(-35 43 44)" fill="#9DB08A"/>
-    <ellipse cx="22" cy="32" rx="9" ry="4.5" transform="rotate(35 22 32)" fill="#9DB08A"/>
-    <ellipse cx="43" cy="24" rx="9" ry="4.5" transform="rotate(-35 43 24)" fill="#9DB08A"/>
-    <ellipse cx="34" cy="9" rx="4.5" ry="8" fill="#9DB08A"/>
-  </svg>
