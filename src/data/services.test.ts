@@ -50,7 +50,9 @@ describe('service lineup', () => {
 
   it.each(['operations-ai', 'custom-automations'])('merges /services/%s into /services/automations with a redirect', (slug) => {
     expect(existsSync(repoFile(`src/pages/services/${slug}.astro`))).toBe(false);
-    expect(readFileSync(repoFile('public/_redirects'), 'utf8')).toContain(`/services/${slug} /services/automations 301`);
+    const redirects = readFileSync(repoFile('public/_redirects'), 'utf8');
+    expect(redirects).toContain(`/services/${slug} /services/automations/ 301`);
+    expect(redirects).toContain(`/services/${slug}/ /services/automations/ 301`);
   });
 
   it.each([

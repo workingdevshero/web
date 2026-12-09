@@ -32,9 +32,10 @@ This is the marketing website for **Working Dev's Hero (WDH)** — an AI-enabled
 
 ### What We Do
 
-- **Full-Stack Product Development** — Building customer-facing applications with AI as a force multiplier
-- **Operations & AI Integration** — Helping businesses overhaul internal processes to unlock AI's potential  
-- **Strategic Consulting** — Guiding organizations to leverage AI for maximum effectiveness
+- **AI Automations** — AI agents draft the posts, reports and documents, and nothing goes out until you approve it
+- **Full-Stack Development** — Web, mobile, and desktop apps, designed, built, released, and improved after launch
+- **Software Factory** — A fleet of AI agents that writes, reviews, and proves code from labeled GitHub issues
+- **Consulting** — Where AI fits in your business, what to build, and what to buy off the shelf
 
 ---
 
