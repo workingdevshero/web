@@ -1,0 +1,64 @@
+---
+import ServicePage from '@layouts/ServicePage.astro';
+import Arrow from '@components/ui/Arrow.astro';
+import ScreenPanel from '@components/ui/ScreenPanel.astro';
+import { supermogActivity } from '@/data/screens';
+import { formatCount, mergedTotal, outcomeShares, supermogStats } from '@/data/supermog-stats';
+
+const features = [
+  'Setup on your hardware and your GitHub repositories',
+  'Agents that write the code for a labeled GitHub issue',
+  'A second agent that reviews every pull request',
+  'Verification in a browser, on a phone, in an emulator, or on a desktop',
+  'Screenshots and a screen recording on every pull request',
+  "Your team's review and merge rules, set per repository",
+  'Writing and reviewing on Claude, Grok, Codex or OpenCode',
+  'A cost report for every step the agents run',
+];
+
+const benefits = [
+  {
+    title: 'Proof Before Review',
+    description: 'Each pull request arrives with the code, a review, the replies to that review, and a recording of the change working in the running app.',
+  },
+  {
+    title: 'Proven on Our Own Work',
+    description: `Supermog, our own factory, has merged ${formatCount(mergedTotal())} pull requests across ${formatCount(supermogStats.repositories)} projects. ${outcomeShares().mergedClean}% of the pull requests it opened merged with no human edits.`,
+  },
+  {
+    title: 'Your Choice of Model',
+    description: "Writing and reviewing can each run on a different provider, so a change in one provider's limits doesn't stop the factory.",
+  },
+];
+---
+
+<ServicePage
+  title="Software Factory"
+  description="Label a GitHub issue and a fleet of AI agents writes the code, reviews it, and proves it works before it merges. We set up a factory of your own, on your hardware and your repositories, under an Enterprise agreement."
+  features={features}
+  benefits={benefits}
+>
+  <!-- Case study -->
+  <section class="section">
+    <div class="wrap">
+      <ScreenPanel
+        src={supermogActivity.src}
+        width={supermogActivity.width}
+        height={supermogActivity.height}
+        alt={supermogActivity.alt}
+      >
+        <h2 class="title-feature">
+          See Every Number
+        </h2>
+        <p class="mt-4 max-w-[34rem] text-muted">
+          The Supermog case study covers how a pull request gets made, what happened to every one it opened, and what each step cost.
+        </p>
+        <div class="actions mt-8">
+          <a href="/portfolio/factory" class="text-link">
+            Read the Software Factory case study <Arrow />
+          </a>
+        </div>
+      </ScreenPanel>
+    </div>
+  </section>
+</ServicePage>

@@ -1,8 +1,13 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import PageHero from '@components/layout/PageHero.astro';
+import SceneBand from '@components/layout/SceneBand.astro';
 import Button from '@components/ui/Button.astro';
 import BuiltWith from '@components/portfolio/BuiltWith.astro';
+import CaseSection from '@components/portfolio/CaseSection.astro';
 import Lightbox from '@components/ui/Lightbox.astro';
+import LitWindow from '@components/ui/LitWindow.astro';
+import { scenes } from '@/data/scenes';
 
 const destinations = ['X', 'LinkedIn', 'Instagram', 'Facebook', 'Threads', 'Bluesky', 'YouTube', 'TikTok', 'Google Business Profile', 'Discord', 'Ghost', 'RSS & podcast feeds'];
 const formats = ['Posts', 'Threads', 'Stories', 'Carousels', 'Articles', 'Podcasts'];
@@ -17,160 +22,147 @@ const publishing = [
   description="Automate It puts your social calendar on autopilot with no slop allowed: AI agents draft, a person approves with a swipe, and it publishes to 10+ destinations. We also use it to run business automations for our clients. Built by Working Dev's Hero."
 >
   <!-- Hero Section -->
-  <section class="section bg-brand-gradient text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl">
-        <div class="flex flex-wrap gap-2 mb-6">
-          <span class="px-3 py-1 bg-white/20 rounded-full text-sm">Our Product</span>
-          <span class="px-3 py-1 bg-white/20 rounded-full text-sm">AI Agents</span>
-          <span class="px-3 py-1 bg-white/20 rounded-full text-sm">Social Media</span>
-          <span class="px-3 py-1 bg-white/20 rounded-full text-sm">Business Automation</span>
-        </div>
-        <h1 class="text-4xl md:text-5xl font-heading font-bold mb-6">
-          Automate It
-        </h1>
-        <p class="text-2xl font-semibold mb-4">
-          Your social calendar, on autopilot. No slop allowed.
-        </p>
-        <p class="text-xl text-white/80">
-          Describe what you want in plain English. AI agents draft posts,
-          threads, articles and podcasts, you approve each one with a swipe, and
-          it goes out on schedule. We built Automate It, we run our own content
-          on it, and we use the same engine to build automations for our
-          clients.
-        </p>
-      </div>
-    </div>
-  </section>
+  <PageHero
+    crumbs={[{ label: 'Portfolio', href: '/portfolio' }, { label: 'Automate It' }]}
+    title="Automate It"
+    lede="Your social calendar, on autopilot. No slop allowed."
+  >
+    <p slot="actions" class="-mt-3 w-full max-w-[36rem] text-soft">
+      Describe what you want in plain English. AI agents draft posts,
+      threads, articles and podcasts, you approve each one with a swipe, and
+      it goes out on schedule. We built Automate It, we run our own content
+      on it, and we use the same engine to build automations for our
+      clients.
+    </p>
+    <ul slot="actions" class="tags w-full">
+      <li>Our Product</li>
+      <li>AI Agents</li>
+      <li>Social Media</li>
+      <li>Business Automation</li>
+    </ul>
+    <LitWindow slot="media" tone="lit" ratio="16 / 10">
+      <img src="/images/portfolio/automate-it/review.png" alt="The Automate It review queue showing a LinkedIn post with a chart, waiting for Approve, Comment, Redo or Skip" width="1600" height="1000" fetchpriority="high" class="lightbox-img cursor-zoom-in" />
+    </LitWindow>
+  </PageHero>
 
   <!-- Screenshots Section -->
-  <section class="section bg-white">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl font-heading font-bold text-primary mb-8 text-center">Screenshots</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
-        <img src="/images/portfolio/automate-it/review.png" alt="The Automate It review queue showing a LinkedIn post with a chart, waiting for Approve, Comment, Redo or Skip" class="rounded-2xl shadow-lg cursor-pointer hover:opacity-90 transition-opacity lightbox-img" />
-        <img src="/images/portfolio/automate-it/board.png" alt="The Automate It task board in our WDH workspace, with upcoming podcast runs and drafts waiting in Needs Review" class="rounded-2xl shadow-lg cursor-pointer hover:opacity-90 transition-opacity lightbox-img" />
-        <img src="/images/portfolio/automate-it/schedule.png" alt="The Automate It schedule in month view: a full month of automation runs, scheduled posts and posts waiting for review" class="rounded-2xl shadow-lg cursor-pointer hover:opacity-90 transition-opacity lightbox-img" />
-      </div>
-      <div class="flex flex-wrap justify-center gap-4 mt-8">
-        <a href="https://automate.it.com" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 bg-brand-purple text-white rounded-lg hover:bg-brand-violet transition-colors font-semibold">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
-          Visit Automate It
-        </a>
-        <a href="https://automate.it.com/agents" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 bg-gray-100 text-gray-800 rounded-lg hover:bg-gray-200 transition-colors font-semibold">
-          For AI Agents
-        </a>
-      </div>
-
-      <div class="mt-12">
-        <h2 class="text-3xl font-heading font-bold text-primary mb-6">Overview</h2>
-        <div class="prose prose-lg max-w-none">
-          <p class="text-gray-600">
-            Automate It is the first product we built and the one we run every
-            day. You describe a task in plain English ("turn this blog post into
-            an X thread and a LinkedIn post"), AI agents draft the content, and
-            every draft lands in a review queue. Nothing publishes until someone
-            on your team approves it with a swipe. Work you repeat becomes a
-            recurring automation that goes through the same review.
-          </p>
-          <p class="text-gray-600">
-            It fits one person posting for one product, an agency running a
-            separate workspace for each client, and anyone in between.
-          </p>
-        </div>
-      </div>
+  <CaseSection title="Screenshots" wide>
+    <div class="grid gap-5 sm:grid-cols-2 lg:gap-8">
+      <LitWindow tone="lit" small ratio="16 / 10">
+        <img src="/images/portfolio/automate-it/board.png" alt="The Automate It task board in our WDH workspace, with upcoming podcast runs and drafts waiting in Needs Review" width="1600" height="1000" loading="lazy" decoding="async" class="lightbox-img cursor-zoom-in" />
+      </LitWindow>
+      <LitWindow tone="lit" small ratio="16 / 10">
+        <img src="/images/portfolio/automate-it/schedule.png" alt="The Automate It schedule in month view: a full month of automation runs, scheduled posts and posts waiting for review" width="1440" height="900" loading="lazy" decoding="async" class="lightbox-img cursor-zoom-in" />
+      </LitWindow>
     </div>
-  </section>
+    <div class="actions mt-8">
+      <Button href="https://automate.it.com" variant="secondary" external>
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+        Visit Automate It
+      </Button>
+      <Button href="https://automate.it.com/agents" variant="secondary" external>
+        For AI Agents
+      </Button>
+    </div>
+  </CaseSection>
+
+  <!-- Overview Section -->
+  <CaseSection title="Overview">
+    <div class="prose prose-rooftop">
+      <p>
+        Automate It is the first product we built and the one we run every
+        day. You describe a task in plain English ("turn this blog post into
+        an X thread and a LinkedIn post"), AI agents draft the content, and
+        every draft lands in a review queue. Nothing publishes until someone
+        on your team approves it with a swipe. Work you repeat becomes a
+        recurring automation that goes through the same review.
+      </p>
+      <p>
+        It fits one person posting for one product, an agency running a
+        separate workspace for each client, and anyone in between.
+      </p>
+    </div>
+  </CaseSection>
 
   <!-- Challenge Section -->
-  <section class="section bg-gray-50">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl font-heading font-bold text-primary mb-6">The Challenge</h2>
-      <div class="prose prose-lg max-w-none text-gray-600">
-        <p>
-          Every business should post consistently, and almost nobody running
-          one has the time. Agencies have it worse: dozens of client calendars,
-          each needing the client's sign-off. The usual options are hiring
-          help, writing threads late at night, or pointing a fully autonomous
-          AI at your accounts and letting it flood your feed with slop.
-        </p>
-        <p>
-          AI already writes drafts well. The hard part is <strong>keeping a
-          person's quality bar</strong> without making that person do all the
-          work.
-        </p>
-      </div>
+  <CaseSection title="The Challenge">
+    <div class="prose prose-rooftop">
+      <p>
+        Every business should post consistently, and almost nobody running
+        one has the time. Agencies have it worse: dozens of client calendars,
+        each needing the client's sign-off. The usual options are hiring
+        help, writing threads late at night, or pointing a fully autonomous
+        AI at your accounts and letting it flood your feed with slop.
+      </p>
+      <p>
+        AI already writes drafts well. The hard part is <strong>keeping a
+        person's quality bar</strong> without making that person do all the
+        work.
+      </p>
     </div>
-  </section>
+  </CaseSection>
 
   <!-- Solution Section -->
-  <section class="section bg-white">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl font-heading font-bold text-primary mb-6">Our Solution</h2>
-      <div class="prose prose-lg max-w-none text-gray-600">
-        <p>
-          Automate It puts a <strong>review gate</strong> between AI and your
-          audience. Agents write new content or repackage what you've already
-          made: blog posts become threads, articles become podcast episodes.
-          Each draft waits until someone approves it, then goes into the next
-          open slot on your calendar.
-        </p>
-        <p>
-          Your own AI agents can use the gate too. Claude Code, Codex, Grok
-          Build and Cursor connect over a remote MCP server with an OAuth
-          sign-in. Autonomous agents such as OpenClaw and Hermes use the
-          <code>ait</code> CLI from npm or the Automate It skill on ClawHub,
-          with a scoped API key. The agents can draft and queue content, but
-          the social account credentials stay inside Automate It, so an agent
-          can't publish anything a person hasn't approved.
-        </p>
-        <p>
-          Administrator, reviewer and viewer roles let clients sign off on
-          their own posts, on the web or on a phone. A viewer's API key can't
-          approve a draft or skip review, and every agent action is logged.
-          Text, image, speech, music and video generation are built in.
-        </p>
-      </div>
+  <CaseSection title="Our Solution">
+    <div class="prose prose-rooftop">
+      <p>
+        Automate It puts a <strong>review gate</strong> between AI and your
+        audience. Agents write new content or repackage what you've already
+        made: blog posts become threads, articles become podcast episodes.
+        Each draft waits until someone approves it, then goes into the next
+        open slot on your calendar.
+      </p>
+      <p>
+        Your own AI agents can use the gate too. Claude Code, Codex, Grok
+        Build and Cursor connect over a remote MCP server with an OAuth
+        sign-in. Autonomous agents such as OpenClaw and Hermes use the
+        <code>ait</code> CLI from npm or the Automate It skill on ClawHub,
+        with a scoped API key. The agents can draft and queue content, but
+        the social account credentials stay inside Automate It, so an agent
+        can't publish anything a person hasn't approved.
+      </p>
+      <p>
+        Administrator, reviewer and viewer roles let clients sign off on
+        their own posts, on the web or on a phone. A viewer's API key can't
+        approve a draft or skip review, and every agent action is logged.
+        Text, image, speech, music and video generation are built in.
+      </p>
     </div>
 
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
-      <h3 class="text-2xl font-heading font-bold text-primary mb-4">Where It Publishes</h3>
-      <dl class="space-y-4 text-lg">
-        {publishing.map(([label, items]) => (
-          <div>
-            <dt class="font-semibold text-primary">{label}</dt>
-            <dd class="text-gray-600">{items.join(' · ')}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  </section>
+    <h3 class="title-item mb-5 mt-12">Where It Publishes</h3>
+    <dl class="max-w-prose border-t border-line">
+      {publishing.map(([label, items]) => (
+        <div class="grid gap-x-8 gap-y-1.5 border-b border-line py-4 sm:grid-cols-[9rem_1fr] sm:items-baseline">
+          <dt class="meta">{label}</dt>
+          <dd class="text-cream">{items.join(' · ')}</dd>
+        </div>
+      ))}
+    </dl>
+  </CaseSection>
 
   <!-- Beyond Social Section -->
-  <section class="section bg-gray-50">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl font-heading font-bold text-primary mb-6">Beyond Social Media</h2>
-      <div class="prose prose-lg max-w-none text-gray-600">
-        <p>
-          Social posts are the easiest way to explain Automate It, but the
-          engine underneath works for any repeatable job: an agent does the
-          work, a person checks it, and the result goes where it needs to go.
-          The output can be a spreadsheet or a document as easily as a post,
-          delivered to Google Drive or Dropbox.
-        </p>
-        <p>
-          We build client automations this way. For
-          <a href="/portfolio/olympia-fitness" class="text-brand-purple font-semibold">Olympia Fitness</a>,
-          an Automate It workspace writes workout plans and delivers them to
-          Dropbox in Olympia's own format. If your team repeats the same
-          writing, reporting or file work every week, we can turn it into an
-          automation with the same review step.
-        </p>
-      </div>
+  <CaseSection title="Beyond Social Media">
+    <div class="prose prose-rooftop">
+      <p>
+        Social posts are the easiest way to explain Automate It, but the
+        engine underneath works for any repeatable job: an agent does the
+        work, a person checks it, and the result goes where it needs to go.
+        The output can be a spreadsheet or a document as easily as a post,
+        delivered to Google Drive or Dropbox.
+      </p>
+      <p>
+        We build client automations this way. For
+        <a href="/portfolio/olympia-fitness">Olympia Fitness</a>,
+        an Automate It workspace takes a client's workout needs, writes a
+        completed exercise program, and publishes it to Olympia's Dropbox
+        in Olympia's own format. If your team repeats the same
+        writing, reporting or file work every week, we can turn it into an
+        automation with the same review step.
+      </p>
     </div>
-  </section>
+  </CaseSection>
 
-  <BuiltWith background="white"
+  <BuiltWith
     rows={[
       ['Apps', ['Expo', 'React Native', 'iOS, Android and web']],
       ['Backend', ['Bun', 'Express']],
@@ -181,26 +173,22 @@ const publishing = [
   />
 
   <!-- CTA Section -->
-  <section class="section bg-dark text-white">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6">
-        Want This For Your Business?
-      </h2>
-      <p class="text-lg text-gray-300 mb-8">
-        We'll build a custom automation on Automate It around how your team
-        works. If you only need your social calendar handled, start a 7-day
-        free trial with no credit card. Plans start at $20 a month.
-      </p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <Button href="/services/custom-automations" variant="primary" size="lg">
-          Custom Automations
-        </Button>
-        <Button href="https://automate.it.com" variant="secondary" size="lg" external>
-          Start Free Trial
-        </Button>
-      </div>
+  <SceneBand scene={scenes.coffee}>
+    <h2 class="title-section">Want This For Your Business?</h2>
+    <p class="subhead">
+      We'll build a custom automation on Automate It around how your team
+      works. If you only need your social calendar handled, start a 7-day
+      free trial with no credit card. Plans start at $20 a month.
+    </p>
+    <div class="actions mt-3">
+      <Button href="/services/automations" variant="primary" size="lg">
+        AI Automations
+      </Button>
+      <Button href="https://automate.it.com" variant="secondary" size="lg" external>
+        Start Free Trial
+      </Button>
     </div>
-  </section>
+  </SceneBand>
 
   <Lightbox />
 </BaseLayout>

@@ -1,0 +1,85 @@
+---
+import ServicePage from '@layouts/ServicePage.astro';
+import Arrow from '@components/ui/Arrow.astro';
+import ScreenPanel from '@components/ui/ScreenPanel.astro';
+import SectionLabel from '@components/ui/SectionLabel.astro';
+import { screens } from '@/data/screens';
+
+// What qualifies as an automation, not a list of deliverables: every engagement is scoped to the client.
+const features = [
+  'Content on a schedule, such as a daily social media post',
+  'Custom data pipelines that turn information you collect into a finished document',
+  'Reports and spreadsheets someone compiles by hand',
+  'Paper forms and records someone retypes by hand',
+  'Documents written to your template and filed in Google Drive or Dropbox',
+  'Any repeat job that starts with information you already have and ends in a finished result',
+];
+
+const benefits = [
+  {
+    title: 'You Keep the Final Say',
+    description: 'Every automation has a review step. An agent does the work, and nothing is published or sent until you approve it.',
+  },
+  {
+    title: 'Your Format, Your Folders',
+    description: 'Results arrive in the format your team already uses, in the place you already keep them. Olympia Fitness gets its exercise programs in Dropbox, in its own format.',
+  },
+  {
+    title: 'Built on Our Own Product',
+    description: 'Your automations run on Automate It, the platform we build and run our own social accounts and podcasts on.',
+  },
+];
+
+const examples = [
+  {
+    title: "From a Client's Needs to a Finished Program",
+    description: "Olympia Fitness's pipeline starts with a client's workout needs and ends with a completed exercise program, published to Olympia's Dropbox in Olympia's own format.",
+    href: '/portfolio/automate-it',
+  },
+  {
+    title: 'Paper Test Sheets, Read From a Photo',
+    description: 'Olympia had years of athlete test results on paper. A trainer photographs a sheet, AI fills in the results, and the trainer checks each one before saving.',
+    href: '/portfolio/olympia-fitness',
+  },
+  {
+    title: 'Our Own Social Accounts and Podcasts',
+    description: 'Agents draft our posts, podcast episodes and their cover art in Automate It. We approve each one before it goes out.',
+    href: '/portfolio/automate-it',
+  },
+];
+---
+
+<ServicePage
+  title="AI Automations"
+  description="An automation is a job an AI agent runs from start to finish, with your approval before anything goes out. It can be as small as a daily social media post or as involved as a custom data pipeline."
+  features={features}
+  featuresTitle="What Can Be Automated"
+  benefits={benefits}
+  examples={examples}
+  examplesTitle="What We've Automated"
+>
+  <!-- Powered by Automate It -->
+  <section class="section">
+    <div class="wrap">
+      <ScreenPanel src={screens.automateItBoard.src} alt={screens.automateItBoard.alt}>
+        <SectionLabel>Powered by Automate It</SectionLabel>
+        <h2 class="title-feature mt-4">
+          Your Social Calendar, on Autopilot. No Slop Allowed.
+        </h2>
+        <p class="mt-4 max-w-[34rem] text-muted">
+          Automate It is our automation platform: describe what you want in plain English, AI agents do the work, and you approve with a swipe. Run it yourself, or tell us about the job and we'll build the automation with you.
+        </p>
+        <div class="actions mt-8">
+          <a
+            href="https://automate.it.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-link"
+          >
+            Explore Automate It <Arrow />
+          </a>
+        </div>
+      </ScreenPanel>
+    </div>
+  </section>
+</ServicePage>

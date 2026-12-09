@@ -31,9 +31,10 @@ describe('Hey Bible case study', () => {
 
   it('no longer uses the old blue, on the page or its portfolio card', () => {
     const index = readFileSync(repoPath('src/pages/portfolio/index.astro'), 'utf8');
-    const card = index.match(/title: 'Hey Bible',[\s\S]*?gradient: '([^']+)'/);
-    expect(card?.[1]).toBeTruthy();
-    expect(card![1]).not.toMatch(/blue/);
+    // The card is one entry of the page's `projects` list, which ends at the first `  },` after its title
+    const card = index.match(/title: 'Hey Bible',[\s\S]*?\n  \},/);
+    expect(card?.[0]).toContain("href: '/portfolio/hey-bible'");
+    expect(card![0]).not.toMatch(/blue|gradient/);
     expect(page).not.toMatch(/(from|to|text|bg)-blue-/);
   });
 });

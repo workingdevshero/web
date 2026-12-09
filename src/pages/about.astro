@@ -1,123 +1,145 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import PageHero from '@components/layout/PageHero.astro';
+import SceneBand from '@components/layout/SceneBand.astro';
+import Arrow from '@components/ui/Arrow.astro';
 import Button from '@components/ui/Button.astro';
-import heroImage from '@assets/images/hero-mascot.png';
-import { Image } from 'astro:assets';
+import LitWindow from '@components/ui/LitWindow.astro';
+import SectionHeading from '@components/ui/SectionHeading.astro';
+import { scenes } from '@/data/scenes';
+import { formatCount, mergedTotal, supermogStats } from '@/data/supermog-stats';
+
+// Which part of the scene the hero keeps. Beside the copy (900px and up) the frame is tall and narrow, and 36%
+// holds both figures in its clear right-hand part. Above the copy on a phone the picture slides fully left
+// (100%), so the moon shows between the logo and the Menu button instead of behind the button. A cropped
+// picture's percentages are negative lengths, which is why 100% is the clamp's lower bound.
+const heroPosition = 'clamp(100%, calc(36% + (100vw - 900px) * 9), 36%) 40%';
+const factorySince = new Date(`${supermogStats.since}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 
 <BaseLayout
   title="About"
-  description="Learn about Working Dev's Hero - an AI-enabled software development company helping businesses build intelligent software solutions."
+  description="Working Dev's Hero is a small software company that runs on AI agents. We build our own products, our clients' apps, and automations that take the busywork out of running a business."
 >
-  <!-- Hero Section -->
-  <section class="section bg-gradient-to-br from-primary-50 via-white to-secondary-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid lg:grid-cols-2 gap-12 items-center">
-        <div>
-          <h1 class="text-4xl md:text-5xl font-heading font-bold text-primary mb-6">
-            About Working Dev's Hero
-          </h1>
-          <p class="text-lg text-gray-600 mb-6">
-            We're an AI-enabled software development company on a mission to help businesses harness the power of artificial intelligence and modern technologies.
-          </p>
-          <p class="text-lg text-gray-600">
-            From startups to enterprises, we partner with teams to build intelligent software solutions that drive real results.
-          </p>
-        </div>
-        <div class="flex justify-center">
-          <Image
-            src={heroImage}
-            alt="Working Dev's Hero mascot"
-            width={300}
-            height={300}
-            class="w-64 md:w-80 rounded-2xl"
-          />
-        </div>
-      </div>
-    </div>
-  </section>
+  <PageHero
+    title="About Working Dev's Hero"
+    lede="We're a small software company that runs on AI agents. People set the direction and review the work. Agents do much of the drafting, coding and testing. We use that setup to build our own products, our clients' apps, and automations that take the busywork out of running a business."
+    scene={scenes.capeOnDusk}
+    scenePosition={heroPosition}
+  />
 
   <!-- Mission Section -->
-  <section class="section bg-white">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl font-heading font-bold text-primary mb-6 text-center">
-        Our Mission
-      </h2>
-      <p class="text-xl text-gray-600 text-center max-w-2xl mx-auto">
-        To democratize AI and modern software development, making cutting-edge technology accessible to businesses of all sizes.
+  <section class="section">
+    <div class="wrap about-split">
+      <h2 class="title-section">Our Mission</h2>
+      <p class="about-statement">
+        To put AI agents to work on the jobs that eat up a business's week, and keep a person in charge of what goes out.
       </p>
     </div>
   </section>
 
   <!-- Values Section -->
-  <section class="section bg-gray-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl font-heading font-bold text-primary mb-12 text-center">
-        What We Stand For
-      </h2>
-      <div class="grid md:grid-cols-3 gap-8">
-        <div class="bg-white p-8 rounded-2xl shadow-sm">
-          <span class="text-4xl mb-4 block">🎯</span>
-          <h3 class="text-xl font-heading font-bold text-primary mb-3">Quality First</h3>
-          <p class="text-gray-600">
-            We believe in doing things right the first time. Every line of code, every architecture decision is made with quality in mind.
-          </p>
-        </div>
-        <div class="bg-white p-8 rounded-2xl shadow-sm">
-          <span class="text-4xl mb-4 block">🤝</span>
-          <h3 class="text-xl font-heading font-bold text-primary mb-3">Partnership</h3>
-          <p class="text-gray-600">
-            We're not just vendors—we're partners invested in your success. Your wins are our wins.
-          </p>
-        </div>
-        <div class="bg-white p-8 rounded-2xl shadow-sm">
-          <span class="text-4xl mb-4 block">🚀</span>
-          <h3 class="text-xl font-heading font-bold text-primary mb-3">Innovation</h3>
-          <p class="text-gray-600">
-            We stay at the forefront of technology, constantly learning and adopting new tools and techniques to deliver the best solutions.
-          </p>
-        </div>
-      </div>
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title="What We Stand For" />
+      <ul class="bays bays-3 bays-plain">
+        <li>
+          <div class="bay">
+            <h3 class="title-item">No Slop Allowed</h3>
+            <p>
+              Agents draft, and people approve. Our content waits in a review queue until someone signs off, and our pull requests arrive with a review and a recording of the change working.
+            </p>
+          </div>
+        </li>
+        <li>
+          <div class="bay">
+            <h3 class="title-item">We Use What We Sell</h3>
+            <p>
+              Automate It runs our own social accounts and podcasts. Our Software Factory builds our products and our clients' apps.
+            </p>
+          </div>
+        </li>
+        <li>
+          <div class="bay">
+            <h3 class="title-item">We Show Our Work</h3>
+            <p>
+              We publish the numbers: what our agents merged, what got closed, and what each step cost. Our blog covers what worked and what didn't.
+            </p>
+          </div>
+        </li>
+      </ul>
     </div>
   </section>
 
   <!-- Story Section -->
-  <section class="section bg-white">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl font-heading font-bold text-primary mb-6">
-        Our Story
-      </h2>
-      <div class="prose prose-lg max-w-none text-gray-600">
-        <p>
-          Working Dev's Hero started with a simple observation: too many businesses were struggling to adopt AI and modern software practices, not because the technology wasn't ready, but because they lacked the right expertise.
-        </p>
-        <p>
-          We founded this company to bridge that gap—to be the technical partner that helps businesses navigate the rapidly evolving landscape of AI and software development.
-        </p>
-        <p>
-          Today, we work with clients across industries, from fitness apps to educational technology, helping them build intelligent software that makes a real difference.
-        </p>
+  <section class="section">
+    <div class="wrap about-split">
+      <div>
+        <h2 class="title-section">Our Story</h2>
+        <LitWindow
+          src={scenes.ledge.src}
+          alt={scenes.ledge.alt}
+          ratio="16 / 10"
+          sizes="(min-width: 900px) 24rem, 100vw"
+          class="mt-8"
+        />
       </div>
-      <div class="mt-8">
-        <Button href="/team" variant="secondary">
-          Meet the Squad →
-        </Button>
+      <div>
+        <div class="prose prose-rooftop">
+          <p>
+            Bobby started Working Dev's Hero in 2023, after ten years in software development, as a newsletter for developers and entrepreneurs who wanted to do more with limited resources.
+          </p>
+          <p>
+            The newsletter grew into a software company. We released <a href="/portfolio/hey-bible">Hey Bible</a>, our first app, and built <a href="/portfolio/automate-it">Automate It</a>, where AI agents draft our content and nothing publishes until a person approves it. Since {factorySince}, our <a href="/portfolio/factory">Software Factory</a> has merged {formatCount(mergedTotal())} pull requests across {formatCount(supermogStats.repositories)} projects.
+          </p>
+          <p>
+            Today we build apps and automations for clients too. <a href="/portfolio/olympia-fitness">Olympia Fitness</a> moved its athlete testing from paper to an app we built, and <a href="/portfolio/mcp-servers-for-revit">Sparx Fire</a> prototypes fire sprinkler layouts in Revit with an AI assistant.
+          </p>
+        </div>
+        <div class="actions mt-8">
+          <Button href="/team" variant="secondary">
+            Meet the Squad <Arrow />
+          </Button>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- CTA Section -->
-  <section class="section bg-dark text-white">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6">
-        Ready to Work Together?
-      </h2>
-      <p class="text-lg text-gray-300 mb-8">
-        Let's discuss how we can help bring your ideas to life.
-      </p>
+  <SceneBand scene={scenes.dawn}>
+    <h2 class="title-section">Ready to Work Together?</h2>
+    <p class="subhead">
+      Tell us what you need built or automated. We typically respond within 24-48 hours.
+    </p>
+    <div class="actions mt-2">
       <Button href="/contact" variant="primary" size="lg">
         Get in Touch
       </Button>
     </div>
-  </section>
+  </SceneBand>
 </BaseLayout>
+
+<style>
+  /* A section's title in a narrow column, with what it introduces beside it */
+  .about-split {
+    display: grid;
+    gap: 1.5rem 4rem;
+  }
+
+  .about-statement {
+    max-width: 44rem;
+    color: var(--cream);
+    font-size: clamp(1.4rem, 2.7vw, 2rem);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  @media (min-width: 900px) {
+    .about-split {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      align-items: start;
+    }
+  }
+</style>

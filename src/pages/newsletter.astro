@@ -1,83 +1,46 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import PageHero from '@components/layout/PageHero.astro';
+import SceneBand from '@components/layout/SceneBand.astro';
+import { scenes } from '@/data/scenes';
 ---
 
 <BaseLayout
   title="Newsletter"
-  description="Subscribe to the Working Dev's Hero newsletter for AI insights, development tips, and exclusive content."
+  description="Subscribe to the Working Dev's Hero newsletter: what we're building with AI agents, what worked, and what didn't."
 >
-  <!-- Hero Section -->
-  <section class="section bg-gradient-to-br from-primary via-primary-600 to-secondary text-white min-h-[80vh] flex items-center relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-      <div class="grid lg:grid-cols-2 gap-12 items-center">
-        <!-- Content -->
-        <div class="text-center lg:text-left">
-          <h1 class="text-4xl md:text-5xl font-heading font-bold mb-6">
-            Join the Hero Squad
-          </h1>
-          <p class="text-xl text-white/80 mb-8">
-            What we're building with AI agents, what worked, and what didn't. For builders who ship.
-          </p>
-
-          <!-- What You'll Get -->
-          <div class="space-y-4 mb-8 text-left">
-            <div class="flex items-start gap-3">
-              <svg class="w-6 h-6 text-accent flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-              </svg>
-              <span>Real projects we're shipping with AI agents</span>
-            </div>
-            <div class="flex items-start gap-3">
-              <svg class="w-6 h-6 text-accent flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-              </svg>
-              <span>The prompts, tools, and code behind them</span>
-            </div>
-            <div class="flex items-start gap-3">
-              <svg class="w-6 h-6 text-accent flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-              </svg>
-              <span>What worked, and what didn't</span>
-            </div>
-            <div class="flex items-start gap-3">
-              <svg class="w-6 h-6 text-accent flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-              </svg>
-              <span>Behind-the-scenes notes that don't make the blog</span>
-            </div>
-          </div>
-
-          <!-- Beehiiv Form -->
-          <div class="max-w-md mx-auto lg:mx-0">
-            <script async src="https://subscribe-forms.beehiiv.com/embed.js"></script>
-            <iframe
-              src="https://subscribe-forms.beehiiv.com/dbb5bf8a-5bf4-4e92-a1da-8db4384e52ff"
-              class="beehiiv-embed"
-              data-test-id="beehiiv-embed"
-              frameborder="0"
-              scrolling="no"
-              style="width: 100%; height: 74px; margin: 0; border-radius: 8px; background-color: transparent; max-width: 100%;"
-            ></iframe>
-          </div>
-
-          <p class="text-white/60 text-sm mt-4">
-            No spam. Unsubscribe anytime.
-          </p>
-        </div>
-
-        <!-- Newsletter Image -->
-        <div class="hidden lg:flex justify-center">
-          <img
-            src="/images/pages/newsletter.png"
-            alt="Newsletter illustration"
-            class="w-full max-w-md rounded-2xl shadow-2xl opacity-90"
-          />
-        </div>
+  <PageHero
+    title="Join the Hero Squad"
+    lede="What we're building with AI agents, what worked, and what didn't. For anyone putting AI to work in their business or their code."
+  >
+    <!-- Beehiiv Form: the page's one action, so it sits where a button would -->
+    <div slot="actions" class="w-full max-w-md">
+      <script async src="https://subscribe-forms.beehiiv.com/embed.js"></script>
+      <!-- Beehiiv draws the form white, so it gets the lit window's gold edge and glow -->
+      <div class="lit-window lit-window-lit lit-window-sm">
+      <iframe
+        src="https://subscribe-forms.beehiiv.com/dbb5bf8a-5bf4-4e92-a1da-8db4384e52ff"
+        title="Newsletter sign-up form"
+        class="beehiiv-embed"
+        data-test-id="beehiiv-embed"
+        frameborder="0"
+        scrolling="no"
+        style="width: 100%; height: 74px; margin: 0; border-radius: 8px; background-color: transparent; max-width: 100%;"
+      ></iframe>
       </div>
+      <p class="mt-4 text-sm text-muted">
+        No spam. Unsubscribe anytime.
+      </p>
     </div>
+  </PageHero>
 
-    <!-- Decorative elements -->
-    <div class="absolute top-0 right-0 w-96 h-96 bg-accent/10 rounded-full blur-3xl"></div>
-    <div class="absolute bottom-0 left-0 w-64 h-64 bg-secondary/20 rounded-full blur-3xl"></div>
-  </section>
+  <!-- What You'll Get -->
+  <SceneBand scene={scenes.coffee} class="scene-band-flush">
+    <!-- On a phone the list starts over the foot of the picture, so its top rule would cut across the laptop -->
+    <ul class="window-list w-full max-[899px]:border-t-0">
+      <li>Real projects we're shipping with AI agents</li>
+      <li>The prompts, tools, and code behind them</li>
+      <li>Behind-the-scenes notes that don't make the blog</li>
+    </ul>
+  </SceneBand>
 </BaseLayout>

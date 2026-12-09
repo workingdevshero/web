@@ -1,29 +1,27 @@
 ---
+/**
+ * The heading of a section: an optional small label, the title, and an
+ * optional line under it. Left-aligned, as the theme sets all its headings;
+ * `centered` is for the rare section that is one centered column.
+ */
+import SectionLabel from './SectionLabel.astro';
+
 interface Props {
   title: string;
   subtitle?: string;
+  /** The small label over the title, such as "Services". */
+  label?: string;
   centered?: boolean;
-  dark?: boolean;
+  /** Heading level. */
+  as?: 'h1' | 'h2' | 'h3';
   class?: string;
 }
 
-const { title, subtitle, centered = true, dark = false, class: className = '' } = Astro.props;
+const { title, subtitle, label, centered = false, as: Heading = 'h2', class: className = '' } = Astro.props;
 ---
 
-<div class:list={[centered && 'text-center', 'mb-12', className]}>
-  <h2 class:list={[
-    "text-3xl md:text-4xl font-heading font-bold mb-4",
-    dark ? "text-white" : "text-primary"
-  ]}>
-    {title}
-  </h2>
-  {subtitle && (
-    <p class:list={[
-      "text-lg max-w-2xl",
-      centered && "mx-auto",
-      dark ? "text-gray-300" : "text-gray-600"
-    ]}>
-      {subtitle}
-    </p>
-  )}
+<div class:list={['grid gap-4 max-w-[44rem] mb-[clamp(2rem,4vw,3.25rem)]', centered && 'mx-auto justify-items-center text-center', className]}>
+  {label && <SectionLabel>{label}</SectionLabel>}
+  <Heading class="title-section">{title}</Heading>
+  {subtitle && <p class="subhead">{subtitle}</p>}
 </div>

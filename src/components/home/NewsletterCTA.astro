@@ -1,52 +1,33 @@
 ---
-import heroImage from '@assets/images/hero-mascot.png';
-import { Image } from 'astro:assets';
+import SceneBand from '@components/layout/SceneBand.astro';
+import SectionLabel from '@components/ui/SectionLabel.astro';
+import { scenes } from '@/data/scenes';
 ---
 
-<section class="section bg-gradient-to-br from-primary via-primary-600 to-secondary overflow-hidden relative">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid lg:grid-cols-2 gap-12 items-center">
-      <!-- Content -->
-      <div class="text-center lg:text-left text-white">
-        <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">
-          Join the Hero Squad
-        </h2>
-        <p class="text-lg text-white/80 mb-8 max-w-md mx-auto lg:mx-0">
-          What we're building with AI agents, what worked, and what didn't. For builders who ship.
-        </p>
+<SceneBand scene={scenes.coffee}>
+  <SectionLabel>Newsletter</SectionLabel>
+  <h2 class="title-section">
+    Join the Hero Squad
+  </h2>
+  <p class="subhead">
+    What we're building with AI agents, what worked, and what didn't. For anyone putting AI to work in their business or their code.
+  </p>
 
-        <!-- Beehiiv Form -->
-        <div class="max-w-md mx-auto lg:mx-0">
-          <script async src="https://subscribe-forms.beehiiv.com/embed.js"></script>
-          <iframe
-            src="https://subscribe-forms.beehiiv.com/dbb5bf8a-5bf4-4e92-a1da-8db4384e52ff"
-            class="beehiiv-embed"
-            data-test-id="beehiiv-embed"
-            frameborder="0"
-            scrolling="no"
-            style="width: 100%; height: 74px; margin: 0; border-radius: 8px; background-color: transparent; max-width: 100%;"
-          ></iframe>
-        </div>
-
-        <p class="text-white/60 text-sm mt-4">
-          No spam. Unsubscribe anytime.
-        </p>
-      </div>
-
-      <!-- Mascot Image -->
-      <div class="hidden lg:flex justify-end">
-        <Image
-          src={heroImage}
-          alt="Working Dev's Hero mascot"
-          width={300}
-          height={300}
-          class="w-64 opacity-90 rounded-2xl"
-        />
-      </div>
-    </div>
+  <!-- Beehiiv Form -->
+  <div class="w-full max-w-[31rem] mt-3 overflow-hidden rounded-control">
+    <script async src="https://subscribe-forms.beehiiv.com/embed.js"></script>
+    <iframe
+      src="https://subscribe-forms.beehiiv.com/dbb5bf8a-5bf4-4e92-a1da-8db4384e52ff"
+      class="beehiiv-embed"
+      data-test-id="beehiiv-embed"
+      title="Subscribe to the newsletter"
+      frameborder="0"
+      scrolling="no"
+      style="width: 100%; height: 74px; margin: 0; border-radius: 8px; background-color: transparent; max-width: 100%;"
+    ></iframe>
   </div>
 
-  <!-- Decorative elements -->
-  <div class="absolute top-0 right-0 w-96 h-96 bg-accent/10 rounded-full blur-3xl"></div>
-  <div class="absolute bottom-0 left-0 w-64 h-64 bg-secondary/20 rounded-full blur-3xl"></div>
-</section>
+  <p class="text-muted text-sm">
+    No spam. Unsubscribe anytime.
+  </p>
+</SceneBand>

@@ -1,43 +1,43 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import PageHero from '@components/layout/PageHero.astro';
+import SceneBand from '@components/layout/SceneBand.astro';
+import Card from '@components/ui/Card.astro';
 import SocialIcons from '@components/ui/SocialIcons.astro';
+import { scenes } from '@/data/scenes';
+import { services } from '@/data/services';
 ---
 
 <BaseLayout
   title="Contact"
-  description="Get in touch with Working Dev's Hero. Let's discuss your project and how we can help build your AI-powered software solution."
+  description="Contact Working Dev's Hero about a custom app, AI automations, a software factory, or consulting. We typically respond within 24-48 hours."
 >
-  <!-- Hero Section -->
-  <section class="section bg-gradient-to-br from-primary-50 via-white to-secondary-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-2xl mx-auto text-center">
-        <h1 class="text-4xl md:text-5xl font-heading font-bold text-primary mb-6">
-          Let's Talk
-        </h1>
-        <p class="text-lg text-gray-600">
-          Have a project in mind? Want to discuss how AI can help your business? We'd love to hear from you.
-        </p>
-      </div>
-    </div>
-  </section>
+  <PageHero
+    title="Let's Talk"
+    lede="Tell us what you need: busywork you want off your desk, an app you want built, or a software factory for your dev team. A few lines is enough to start."
+  />
 
   <!-- Contact Form Section -->
-  <section class="section bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid lg:grid-cols-2 gap-12">
-        <!-- Form -->
-        <div class="bg-white">
-          <h2 class="text-2xl font-heading font-bold text-primary mb-6">
-            Send Us a Message
-          </h2>
+  <section class="section">
+    <div class="wrap grid gap-x-16 gap-y-14 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+      <!-- Form -->
+      <div>
+        <h2 class="title-card mb-7">Send Us a Message</h2>
+        <Card hover={false} padding="none" class="p-6 sm:p-8">
+          <!--
+            Posts to Formspree as-is without JavaScript. The script below sends it from the page, and
+            shows the error and the confirmation by removing their hidden attribute. Those two and the
+            form are shown and hidden with `hidden`, so none of them may carry a display class (flex, grid).
+          -->
           <form
             action="https://formspree.io/f/mbdjoppd"
             method="POST"
             class="space-y-6"
+            data-contact-form
           >
-            <div class="grid md:grid-cols-2 gap-6">
+            <div class="grid gap-6 md:grid-cols-2">
               <div>
-                <label for="name" class="block text-sm font-medium text-gray-700 mb-2">
+                <label for="name" class="field-label">
                   Name *
                 </label>
                 <input
@@ -45,12 +45,12 @@ import SocialIcons from '@components/ui/SocialIcons.astro';
                   id="name"
                   name="name"
                   required
-                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary focus:border-transparent transition-colors"
+                  class="field"
                   placeholder="Your name"
                 />
               </div>
               <div>
-                <label for="email" class="block text-sm font-medium text-gray-700 mb-2">
+                <label for="email" class="field-label">
                   Email *
                 </label>
                 <input
@@ -58,46 +58,42 @@ import SocialIcons from '@components/ui/SocialIcons.astro';
                   id="email"
                   name="email"
                   required
-                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary focus:border-transparent transition-colors"
+                  class="field"
                   placeholder="you@example.com"
                 />
               </div>
             </div>
 
             <div>
-              <label for="company" class="block text-sm font-medium text-gray-700 mb-2">
+              <label for="company" class="field-label">
                 Company
               </label>
               <input
                 type="text"
                 id="company"
                 name="company"
-                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary focus:border-transparent transition-colors"
+                class="field"
                 placeholder="Your company"
               />
             </div>
 
             <div>
-              <label for="service" class="block text-sm font-medium text-gray-700 mb-2">
+              <label for="service" class="field-label">
                 Service Interested In
               </label>
               <select
                 id="service"
                 name="service"
-                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary focus:border-transparent transition-colors"
+                class="field"
               >
                 <option value="">Select a service...</option>
-                <option value="software-factory">Software Factory</option>
-                <option value="full-stack">Full-Stack Development</option>
-                <option value="operations-ai">Operations & AI Integration</option>
-                <option value="custom-automations">Custom Automations</option>
-                <option value="consulting">Consulting</option>
+                {services.map((service) => <option value={service.slug}>{service.name}</option>)}
                 <option value="other">Other</option>
               </select>
             </div>
 
             <div>
-              <label for="message" class="block text-sm font-medium text-gray-700 mb-2">
+              <label for="message" class="field-label">
                 Message *
               </label>
               <textarea
@@ -105,57 +101,131 @@ import SocialIcons from '@components/ui/SocialIcons.astro';
                 name="message"
                 required
                 rows="5"
-                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary focus:border-transparent transition-colors resize-none"
-                placeholder="Tell us about your project..."
+                class="field resize-none"
+                placeholder="Tell us about your business and what you need..."
               ></textarea>
             </div>
 
+            <p class="contact-error" role="alert" data-contact-error hidden>
+              Your message didn't send. Check your connection and try again, or email us at
+              <a href="mailto:hello@workingdevshero.com" class="underline">hello@workingdevshero.com</a>.
+            </p>
+
             <button
               type="submit"
-              class="w-full btn-primary"
+              class="btn btn-gold w-full disabled:cursor-wait disabled:opacity-60"
             >
               Send Message
             </button>
           </form>
+
+          <div class="contact-confirmation" role="status" tabindex="-1" data-contact-confirmation hidden>
+            <h3 class="title-item">
+              Thanks, We Got Your Message
+            </h3>
+            <p class="mt-3 text-soft">
+              We typically respond within 24-48 hours, and we'll reply to the email address you gave us.
+            </p>
+          </div>
+        </Card>
+      </div>
+
+      <!-- Contact Info -->
+      <div>
+        <h2 class="title-card mb-7">Other Ways to Connect</h2>
+
+        <div class="border-t border-line py-7">
+          <h3 class="meta mb-3">
+            Email
+          </h3>
+          <a href="mailto:hello@workingdevshero.com" class="text-link break-words text-lg">
+            hello@workingdevshero.com
+          </a>
         </div>
 
-        <!-- Contact Info -->
-        <div class="lg:pl-12">
-          <h2 class="text-2xl font-heading font-bold text-primary mb-6">
-            Other Ways to Connect
-          </h2>
-
-          <div class="space-y-8">
-            <div>
-              <h3 class="font-heading font-semibold text-lg text-gray-900 mb-2">
-                Email
-              </h3>
-              <a href="mailto:hello@workingdevshero.com" class="text-secondary hover:text-primary transition-colors">
-                hello@workingdevshero.com
-              </a>
-            </div>
-
-            <div>
-              <h3 class="font-heading font-semibold text-lg text-gray-900 mb-2">
-                Social Media
-              </h3>
-              <SocialIcons
-                linkClass="text-gray-600 hover:text-primary transition-colors"
-                iconClass="w-6 h-6"
-              />
-            </div>
-
-            <div class="p-6 bg-primary-50 rounded-xl">
-              <h3 class="font-heading font-semibold text-lg text-primary mb-2">
-                Response Time
-              </h3>
-              <p class="text-gray-600">
-                We typically respond within 24-48 hours. For urgent inquiries, please mention it in your message.
-              </p>
-            </div>
-          </div>
+        <div class="border-y border-line py-7">
+          <h3 class="meta mb-4">
+            Social Media
+          </h3>
+          <SocialIcons iconClass="w-6 h-6" />
         </div>
       </div>
     </div>
   </section>
+
+  <!-- Response Time -->
+  <SceneBand scene={scenes.goldenHour}>
+    <h2 class="title-section">Response Time</h2>
+    <p class="subhead">
+      We typically respond within 24-48 hours. For urgent inquiries, please mention it in your message.
+    </p>
+  </SceneBand>
 </BaseLayout>
+
+<script>
+  import posthog from 'posthog-js';
+  import { submitContactForm } from '@/lib/contact-form';
+
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  const confirmation = document.querySelector<HTMLElement>('[data-contact-confirmation]');
+  const error = document.querySelector<HTMLElement>('[data-contact-error]');
+  const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+  if (form && confirmation && error && button) {
+    const label = button.textContent;
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      void submitContactForm(
+        {
+          action: form.action,
+          data: () => new FormData(form),
+          setSending(sending) {
+            button.disabled = sending;
+            button.textContent = sending ? 'Sending...' : label;
+            if (sending) error.hidden = true;
+          },
+          showConfirmation() {
+            form.hidden = true;
+            confirmation.hidden = false;
+            confirmation.focus({ preventScroll: true });
+            // Hiding the form shortens the page, which can leave the message under the fixed header.
+            confirmation.scrollIntoView({ block: 'center' });
+          },
+          showError() {
+            error.hidden = false;
+          },
+          // form.submit() skips this listener, so the browser posts to Formspree as it would without the script.
+          submitNatively: () => form.submit(),
+        },
+        posthog,
+      );
+    });
+  }
+</script>
+
+<style>
+  /* Neither rule sets `display`: the script shows and hides both with the hidden attribute. */
+
+  /* The one place the alert color is used: a message that did not send */
+  .contact-error {
+    padding: 0.85rem 1rem;
+    background: rgb(255 157 143 / 0.08);
+    border: 1px solid rgb(255 157 143 / 0.45);
+    border-radius: theme('borderRadius.control');
+    color: theme('colors.alert');
+    font-size: 0.95rem;
+  }
+
+  /* Takes the form's place in the card once the message is sent */
+  .contact-confirmation {
+    padding-left: 1.25rem;
+    border-left: 2px solid var(--gold);
+  }
+
+  /* The script moves focus here; the ring stands clear of the words and of the gold rule */
+  .contact-confirmation:focus-visible {
+    outline-offset: 0.75rem;
+    border-radius: 2px;
+  }
+</style>

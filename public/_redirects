@@ -45,6 +45,13 @@
 /working-devs-hero-origin/* /blog/working-devs-hero-origin 301
 /chatgpt-practice-makes-perfect/* /blog/chatgpt-practice-makes-perfect 301
 
+# Operations & AI Integration and Custom Automations merged into AI Automations
+# Astro serves directory-style URLs, so the indexed forms end in a slash; _redirects matches each form separately
+/services/operations-ai /services/automations/ 301
+/services/operations-ai/ /services/automations/ 301
+/services/custom-automations /services/automations/ 301
+/services/custom-automations/ /services/automations/ 301
+
 # The Supermog case study moved to /portfolio/factory
 /portfolio/supermog /portfolio/factory 301
 
