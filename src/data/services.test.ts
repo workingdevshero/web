@@ -35,6 +35,34 @@ describe('Full-Stack Development copy', () => {
   });
 });
 
+describe("Olympia Fitness's story on the Full-Stack Development page", () => {
+  const page = readFileSync(repoFile('src/pages/services/full-stack.astro'), 'utf8');
+  const cardStart = page.indexOf("title: 'Olympia Fitness'");
+  const card = page.slice(cardStart, page.indexOf('href:', cardStart));
+
+  it('starts from pen and paper in both the short and the long version', () => {
+    expect(page.match(/assessed athletes with pen and paper on clipboards/g)).toHaveLength(2);
+  });
+
+  it('tells the whole story on the case study card', () => {
+    for (const part of [
+      'choose which tests to run',
+      'handles the scoring',
+      'captures photos and videos',
+      'reminds the trainer how to administer each test',
+      'Results are sent to the athlete',
+      'progress is tracked over time',
+      'a leaderboard shows athletes how they stack up against their peers',
+    ]) {
+      expect(card).toContain(part);
+    }
+  });
+
+  it('no longer describes the app as a list of trainer chores', () => {
+    expect(page).not.toContain("We build around your team's routine");
+  });
+});
+
 describe('service lineup', () => {
   const lists = [
     'src/pages/services/index.astro',
