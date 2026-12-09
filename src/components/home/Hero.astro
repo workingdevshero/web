@@ -1,5 +1,6 @@
 ---
 import Button from '@components/ui/Button.astro';
+import Skyline from '@components/ui/Skyline.astro';
 import tallPoster from '@assets/images/hero-midnight-tall-poster.jpg';
 import widePoster from '@assets/images/hero-midnight-wide-poster.jpg';
 import { getImage } from 'astro:assets';
@@ -10,81 +11,63 @@ const wide = await getImage({ src: widePoster, width: 1280, format: 'webp' });
 const tall = await getImage({ src: tallPoster, width: 720, format: 'webp' });
 ---
 
-<section class="relative overflow-hidden bg-[#2d1941]">
-  <!-- Composition wrapper: caps the scene+text at 1920px and centers both on ultrawide displays;
-       #2d1941 is the scene's night-sky color, so pillars and fades stay seamless beyond it -->
-  <div class="relative max-w-[120rem] mx-auto">
-    <!-- Full-bleed rooftop loop (desktop); the opaque sky canvas replaces the mobile gradient at lg+
-         and both video edges fade into it -->
-    <div class="absolute inset-0 hidden lg:block bg-[#2d1941]" aria-hidden="true">
-      <!-- right-44 keeps the hero where the old, wider still had him and the sidekick clear of the edge fade -->
-      <div class="absolute inset-y-0 right-44 h-full aspect-video">
-        <video
-          data-hero-video
-          src="/videos/hero-midnight-wide.mp4"
-          poster={wide.src}
-          muted
-          loop
-          playsinline
-          preload="none"
-          class="h-full w-full object-cover"
-        ></video>
-        <!-- The loop's left edge carries a pink glow; on ultrawide it lands past the text fade below -->
-        <div class="absolute inset-y-0 left-0 w-40 bg-gradient-to-r from-[#2d1941] to-transparent"></div>
-        <div class="absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#2d1941] to-transparent"></div>
-      </div>
-      <div class="absolute inset-y-0 left-0 w-3/5 bg-gradient-to-r from-[#2d1941] from-45% to-transparent"></div>
-      <div class="absolute inset-y-0 right-0 w-48 bg-gradient-to-l from-[#2d1941] from-[25%] via-[#2d1941]/80 to-transparent"></div>
+<!-- The night-sky ground is the loop's own sky color, so the scrims and the pillars beyond 1920px stay seamless.
+     The section runs under the header, so the loop plays behind the site's links. -->
+<section class="hero under-header">
+  <!-- Composition wrapper: caps the scene and text at 1920px and centers both on ultrawide displays -->
+  <div class="hero-stage">
+    <!-- Full-bleed rooftop loop (desktop); both of its edges fade into the sky -->
+    <div class="hero-wide" aria-hidden="true">
+      <video
+        data-hero-video
+        src="/videos/hero-midnight-wide.mp4"
+        poster={wide.src}
+        muted
+        loop
+        playsinline
+        preload="none"
+      ></video>
     </div>
 
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 md:pt-24 lg:pt-32 pb-16 md:pb-40 lg:pb-48">
-    <div class="grid lg:grid-cols-2 gap-4 md:gap-8 lg:gap-12 items-center">
-      <!-- Text Content (on phones it overlaps the banner's faded bottom) -->
-      <div class="relative z-10 text-center lg:text-left -mt-24 md:mt-0">
-        <h1 class="text-[clamp(1.625rem,7vw,1.875rem)] md:text-5xl lg:text-6xl font-heading font-bold text-white leading-tight mb-6">
+    <!-- Hero loop (phones and tablets): a full-bleed banner whose bottom fades into the sky under the text -->
+    <div class="hero-tall">
+      <video
+        data-hero-video
+        src="/videos/hero-midnight-tall.mp4"
+        poster={tall.src}
+        muted
+        loop
+        playsinline
+        preload="none"
+        role="img"
+        aria-label="The Working Dev's Hero coding on a city rooftop at night"
+      ></video>
+    </div>
+
+    <div class="wrap hero-copy">
+      <div class="hero-text">
+        <h1 class="title-hero">
           We Build
-          <span class="bg-gradient-to-r from-secondary-400 to-brand-pink bg-clip-text text-transparent"> AI&#8209;Powered</span>
+          <span class="hero-accent"> AI&#8209;Powered</span>
           <br />Software That Ships
         </h1>
-        <p class="text-base md:text-xl text-white/80 mb-8 max-w-xl mx-auto lg:mx-0">
+        <p>
           We build custom apps and put AI agents to work on your busywork: the social posts, the reports, the paperwork. Nothing goes out until you approve it.
         </p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-          <Button href="/contact" variant="primary" size="lg">
+        <div class="actions">
+          <Button href="/contact" variant="primary">
             Talk to Us
           </Button>
-          <Button href="/portfolio" variant="secondary" size="lg">
+          <Button href="/portfolio" variant="secondary">
             See Our Work
           </Button>
         </div>
       </div>
-
-      <!-- Hero loop (mobile/tablet full-bleed banner whose bottom fades into the section canvas;
-           the desktop loop is the section background) -->
-      <div class="relative -mx-4 sm:-mx-6 -mt-16 md:-mt-24 order-first lg:hidden">
-        <video
-          data-hero-video
-          src="/videos/hero-midnight-tall.mp4"
-          poster={tall.src}
-          muted
-          loop
-          playsinline
-          preload="none"
-          role="img"
-          aria-label="The Working Dev's Hero coding on a city rooftop at night"
-          class="w-full aspect-[9/10] md:aspect-[16/10] object-cover object-[center_55%] md:object-[center_30%]"
-        ></video>
-      </div>
-    </div>
     </div>
   </div>
 
-  <!-- Bottom wave decoration (fixed height so it never rides up over the CTAs on wide screens) -->
-  <div class="absolute -bottom-px left-0 right-0">
-    <svg viewBox="0 0 1440 120" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" class="block w-full h-8 sm:h-12 md:h-16 lg:h-24 xl:h-[120px]">
-      <path d="M0 120L60 105C120 90 240 60 360 45C480 30 600 30 720 37.5C840 45 960 60 1080 67.5C1200 75 1320 75 1380 75L1440 75V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="white"/>
-    </svg>
-  </div>
+  <!-- The city the rest of the page is built on -->
+  <Skyline seed={7} />
 </section>
 
 <script>
@@ -96,6 +79,183 @@ const tall = await getImage({ src: tallPoster, width: 720, format: 'webp' });
 
   sync();
   reduceMotion.addEventListener('change', sync);
-  // Crossing lg swaps which loop is visible.
-  matchMedia('(min-width: 1024px)').addEventListener('change', sync);
+  // Crossing this width swaps which loop is visible.
+  matchMedia('(min-width: 1080px)').addEventListener('change', sync);
 </script>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--night-sky);
+  }
+
+  .hero-stage {
+    position: relative;
+    max-width: 120rem;
+    margin-inline: auto;
+  }
+
+  .hero-wide {
+    display: none;
+  }
+
+  .hero-tall {
+    position: relative;
+  }
+
+  .hero-tall video {
+    width: 100%;
+    aspect-ratio: 9 / 10;
+    object-fit: cover;
+    object-position: center 55%;
+  }
+
+  .hero-tall::before,
+  .hero-tall::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    pointer-events: none;
+  }
+
+  /* Darkens the sky behind the header's links */
+  .hero-tall::before {
+    top: 0;
+    height: 7rem;
+    background: linear-gradient(rgb(24 11 38 / 0.8), transparent);
+  }
+
+  .hero-tall::after {
+    bottom: 0;
+    height: 45%;
+    background: linear-gradient(transparent, var(--night-sky));
+  }
+
+  /* On phones the text overlaps the banner's faded bottom; the padding leaves room for the skyline */
+  .hero-copy {
+    position: relative;
+    z-index: 2;
+    margin-top: -5.5rem;
+    padding-bottom: 9.5rem;
+    text-align: center;
+  }
+
+  /* Window light on the one phrase, in place of the old gradient text */
+  .hero-accent {
+    color: var(--gold);
+  }
+
+  .hero-text p {
+    max-width: 34rem;
+    margin: 1.25rem auto 0;
+    color: var(--soft);
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+  }
+
+  .hero-text .actions {
+    justify-content: center;
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 768px) {
+    .hero-tall video {
+      aspect-ratio: 16 / 10;
+      object-position: center 30%;
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .hero-tall {
+      display: none;
+    }
+
+    .hero-stage {
+      height: clamp(640px, 48vw, 740px);
+    }
+
+    /* Offset from the right edge keeps the hero and the sidekick clear of the edge fade */
+    .hero-wide {
+      display: block;
+      position: absolute;
+      inset-block: 0;
+      right: clamp(0px, (100vw - 1100px) * 0.42, 176px);
+      height: 100%;
+      aspect-ratio: 16 / 9;
+    }
+
+    .hero-wide video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-wide::before,
+    .hero-wide::after,
+    .hero-stage::before,
+    .hero-stage::after {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      pointer-events: none;
+    }
+
+    /* The loop's own edges, then the wider scrims that keep the type on clean sky */
+    .hero-wide::before {
+      left: 0;
+      width: 10rem;
+      background: linear-gradient(90deg, var(--night-sky), transparent);
+    }
+
+    .hero-wide::after {
+      right: 0;
+      width: 2.5rem;
+      background: linear-gradient(270deg, var(--night-sky), transparent);
+    }
+
+    .hero-stage::before {
+      left: 0;
+      z-index: 1;
+      width: 60%;
+      background: linear-gradient(90deg, var(--night-sky) 45%, transparent);
+    }
+
+    .hero-stage::after {
+      right: 0;
+      z-index: 1;
+      width: 12rem;
+      background: linear-gradient(270deg, var(--night-sky) 25%, rgb(45 25 65 / 0.8) 50%, transparent);
+    }
+
+    .hero-copy {
+      display: flex;
+      align-items: center;
+      height: 100%;
+      margin-top: 0;
+      padding-block: 4.5rem 6.5rem;
+      text-align: left;
+    }
+
+    /* The gold phrase takes a line of its own, so the break after it is not needed */
+    .hero-accent {
+      display: block;
+    }
+
+    .hero-text h1 br {
+      display: none;
+    }
+
+    .hero-text {
+      max-width: 41rem;
+    }
+
+    .hero-text p {
+      margin-inline: 0;
+    }
+
+    .hero-text .actions {
+      justify-content: flex-start;
+    }
+  }
+</style>

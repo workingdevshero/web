@@ -1,0 +1,52 @@
+---
+/**
+ * The skyline divider: a row of building silhouettes with lit windows.
+ *
+ * It marks a change of ground. By default it is pinned to the bottom of the
+ * section above the change, which must be `relative` and leave about 9rem of
+ * bottom padding for it; `fill` is the ground of whatever comes next. It is an
+ * `<svg>` inside a section, never a section of its own: click tracking reads
+ * `main > section` (src/lib/analytics.ts).
+ */
+import { rectsPath, skyline } from '@/lib/skyline';
+
+interface Props {
+  /** The ground below the skyline, which the buildings are cut from. */
+  fill?: 'night' | 'night-1' | 'night-2' | 'street';
+  /** Each seed draws a different skyline. Use a different one for each divider on a page. */
+  seed?: number;
+  /** Height in pixels. */
+  height?: number;
+  /** false leaves it in the flow, as the footer does, instead of pinning it to its section's bottom edge. */
+  anchored?: boolean;
+  class?: string;
+}
+
+const { fill = 'night', seed = 7, height = 120, anchored = true, class: className } = Astro.props;
+
+const fills = {
+  night: 'fill-night',
+  'night-1': 'fill-night-1',
+  'night-2': 'fill-night-2',
+  street: 'fill-night-street',
+};
+
+const drawing = skyline(seed, { height });
+const glows = [...new Set(drawing.windows.map((window) => window.opacity))].sort();
+---
+
+<svg
+  class:list={['skyline', anchored && 'skyline-anchored', className]}
+  viewBox={`0 0 ${drawing.width} ${height}`}
+  height={height}
+  preserveAspectRatio="xMidYMax slice"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path class={fills[fill]} d={rectsPath(drawing.silhouette)} />
+  <g class="fill-gold">
+    {glows.map((opacity) => (
+      <path opacity={opacity} d={rectsPath(drawing.windows.filter((window) => window.opacity === opacity))} />
+    ))}
+  </g>
+</svg>

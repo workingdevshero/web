@@ -1,0 +1,65 @@
+---
+/**
+ * One part of a case study, hung from a hairline: its heading on the left and
+ * its content on the right on a wide screen, stacked on a narrow one.
+ * Long-form text goes in the slot as `<div class="prose prose-rooftop">`,
+ * which keeps it to one column. Whatever belongs under the heading, such as
+ * a headline figure, goes in the `aside` slot.
+ *
+ * `wide` stacks the two on every screen, for a gallery or a row of figures
+ * that needs the full width. Leave out `title` for a part with no heading.
+ * It renders a `<section>`, so use it directly under `<main>`.
+ */
+import SectionHeading from '@components/ui/SectionHeading.astro';
+
+interface Props {
+  title?: string;
+  /** A line under the title. */
+  subtitle?: string;
+  wide?: boolean;
+}
+
+const { title, subtitle, wide = false } = Astro.props;
+const hasAside = Astro.slots.has('aside');
+---
+
+<section class="section case-section">
+  <div class:list={['wrap case-wrap', !wide && 'grid gap-x-16 lg:grid-cols-[5fr_7fr]']}>
+    {title && !hasAside && <SectionHeading title={title} subtitle={subtitle} />}
+    {title && hasAside && (
+      <div class="mb-10 lg:mb-0">
+        <SectionHeading title={title} subtitle={subtitle} />
+        <slot name="aside" />
+      </div>
+    )}
+    <div class="min-w-0">
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  /* The rule takes the place of the section's top padding */
+  .case-section {
+    padding-top: 0;
+  }
+
+  .case-wrap {
+    padding-top: clamp(2.5rem, 5vw, 4rem);
+    border-top: 1px solid var(--line);
+  }
+
+  /*
+   * The first part follows the hero's skyline, which is rule enough. The hero
+   * is the page's first section and its script sits between the two, so this
+   * counts sections instead of using `+`.
+   */
+  .case-section:nth-of-type(2) {
+    padding-top: var(--section-y);
+  }
+
+  .case-section:nth-of-type(2) > .case-wrap {
+    padding-top: 0;
+    border-top: 0;
+  }
+</style>

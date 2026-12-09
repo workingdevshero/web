@@ -1,0 +1,105 @@
+---
+/**
+ * A post in a list: its cover, then up to two categories, the title, the
+ * description, the date and the author. The whole card is one link.
+ *
+ * Covers come in every shape and brightness, from white pixel art to night
+ * scenes. Each is cut to 16:9 in the same dim lit-window frame, under the plum
+ * veil of `post-cover` (global.css) until its card is hovered, so a grid of
+ * them still reads as one page.
+ */
+import type { CollectionEntry } from 'astro:content';
+import LitWindow from '@components/ui/LitWindow.astro';
+import PostMedia from './PostMedia.astro';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { title, description, pubDate, author, heroImage, heroVideo, categories } = post.data;
+
+function formatDate(date: Date): string {
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+}
+---
+
+<a href={`/blog/${post.slug}`} class="post-card group">
+  <LitWindow ratio="16 / 9" class:list={['post-cover', !heroImage && 'post-card-blank']}>
+    {heroImage && <PostMedia image={heroImage} video={heroVideo} alt={title} loading="lazy" />}
+  </LitWindow>
+  <p class="meta post-card-cats">
+    {categories.slice(0, 2).map((category) => (
+      <span>{category}</span>
+    ))}
+  </p>
+  <h2 class="post-card-title">{title}</h2>
+  <p class="post-card-desc">{description}</p>
+  <p class="post-card-foot">
+    <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+    <span>By {author}</span>
+  </p>
+</a>
+
+<style>
+  .post-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    height: 100%;
+    text-decoration: none;
+  }
+
+  .post-card-cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.9rem;
+    margin-top: 0.3rem;
+  }
+
+  .post-card-title {
+    font-size: 1.4rem;
+    line-height: 1.14;
+    transition: color 0.2s;
+  }
+
+  .post-card:hover .post-card-title {
+    color: var(--gold);
+  }
+
+  .post-card-desc {
+    display: -webkit-box;
+    flex-grow: 1;
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 0.96rem;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+
+  .post-card-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    color: var(--muted);
+    font: 400 0.8rem/1.4 theme('fontFamily.mono');
+  }
+
+  /* A post with no cover keeps the frame, with one lit window in it */
+  .post-card :global(.post-card-blank)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 7px;
+    height: 9px;
+    margin: auto;
+    background: var(--gold);
+    box-shadow: 0 0 12px rgb(246 189 75 / 0.9);
+  }
+</style>

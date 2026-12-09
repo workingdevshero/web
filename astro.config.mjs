@@ -3,6 +3,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwind from '@astrojs/tailwind';
 import rehypeExternalLinks from './src/plugins/rehype-external-links.mjs';
+import codeTheme, { keepColumns } from './src/plugins/code-theme.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -61,8 +62,11 @@ export default defineConfig({
   markdown: {
     rehypePlugins: [rehypeExternalLinks],
     shikiConfig: {
-      theme: 'dracula',
+      // Midnight Rooftop's syntax colors; see docs/theme.md
+      theme: codeTheme,
       wrap: true,
+      // A block set in columns scrolls sideways instead of wrapping
+      transformers: [keepColumns],
     },
   },
 });

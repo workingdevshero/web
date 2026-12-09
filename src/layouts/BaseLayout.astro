@@ -14,7 +14,6 @@ interface Props {
   video?: string;
   type?: 'website' | 'article';
   chrome?: 'full' | 'none';
-  bodyClass?: string;
   /** Article-only: when the post was first published. */
   publishedDate?: Date;
   /** Article-only: when the post was last updated. */
@@ -34,7 +33,6 @@ const {
   video,
   type = 'website',
   chrome = 'full',
-  bodyClass = 'bg-white',
   publishedDate,
   updatedDate,
   author,
@@ -183,7 +181,8 @@ const jsonLdHtml = JSON.stringify(jsonLd)
 
     <slot name="head" />
   </head>
-  <body class:list={['min-h-screen flex flex-col', bodyClass]}>
+  <!-- global.css sets the night ground. -->
+  <body class="min-h-screen flex flex-col">
     {chrome === 'full' && <Header />}
     <main class="flex-grow">
       <slot />

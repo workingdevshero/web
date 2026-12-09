@@ -1,5 +1,8 @@
 ---
 import ServicePage from '@layouts/ServicePage.astro';
+import Arrow from '@components/ui/Arrow.astro';
+import ScreenPanel from '@components/ui/ScreenPanel.astro';
+import { supermogActivity } from '@/data/screens';
 import { formatCount, mergedTotal, outcomeShares, supermogStats } from '@/data/supermog-stats';
 
 const features = [
@@ -32,23 +35,30 @@ const benefits = [
 <ServicePage
   title="Software Factory"
   description="Label a GitHub issue and a fleet of AI agents writes the code, reviews it, and proves it works before it merges. We set up a factory of your own, on your hardware and your repositories, under an Enterprise agreement."
-  icon="🏭"
-  heroImage="/images/blog/pironman-fleet.jpg"
   features={features}
   benefits={benefits}
 >
   <!-- Case study -->
-  <section class="section bg-white">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="text-3xl font-heading font-bold text-primary mb-6">
-        See Every Number
-      </h2>
-      <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
-        The Supermog case study covers how a pull request gets made, what happened to every one it opened, and what each step cost.
-      </p>
-      <a href="/portfolio/factory" class="text-secondary font-semibold hover:underline underline-offset-4">
-        Read the Software Factory case study →
-      </a>
+  <section class="section">
+    <div class="wrap">
+      <ScreenPanel
+        src={supermogActivity.src}
+        width={supermogActivity.width}
+        height={supermogActivity.height}
+        alt={supermogActivity.alt}
+      >
+        <h2 class="title-feature">
+          See Every Number
+        </h2>
+        <p class="mt-4 max-w-[34rem] text-muted">
+          The Supermog case study covers how a pull request gets made, what happened to every one it opened, and what each step cost.
+        </p>
+        <div class="actions mt-8">
+          <a href="/portfolio/factory" class="text-link">
+            Read the Software Factory case study <Arrow />
+          </a>
+        </div>
+      </ScreenPanel>
     </div>
   </section>
 </ServicePage>

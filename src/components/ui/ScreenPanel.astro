@@ -1,0 +1,63 @@
+---
+/**
+ * A raised panel for one product or feature: its copy on the left and a light
+ * screenshot in a lit window on the right, running off the panel's edge on
+ * wide screens. Put the label, heading, text and actions in the slot.
+ *
+ * Pass a screenshot imported from src/ (see src/data/screens.ts), or a path
+ * under public/ with its width and height.
+ */
+import type { ImageMetadata } from 'astro';
+import LitWindow from './LitWindow.astro';
+
+interface Props {
+  src: ImageMetadata | string;
+  alt: string;
+  /** Intrinsic size of an image under public/. */
+  width?: number;
+  height?: number;
+  class?: string;
+}
+
+const { src, alt, width, height, class: className } = Astro.props;
+---
+
+<div class:list={['panel screen-panel', className]}>
+  <div class="screen-panel-copy">
+    <slot />
+  </div>
+  <LitWindow
+    tone="lit"
+    class="screen-panel-shot"
+    src={src}
+    alt={alt}
+    width={width}
+    height={height}
+    sizes="(min-width: 960px) 700px, 100vw"
+  />
+</div>
+
+<style>
+  .screen-panel {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .screen-panel :global(.screen-panel-shot > img) {
+    height: auto;
+  }
+
+  @media (min-width: 960px) {
+    .screen-panel {
+      grid-template-columns: 5fr 6fr;
+      gap: 3.5rem;
+    }
+
+    .screen-panel :global(.screen-panel-shot) {
+      width: 118%;
+      max-width: none;
+      border-radius: 12px 0 0 12px;
+    }
+  }
+</style>

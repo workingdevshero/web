@@ -1,9 +1,14 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import PageHero from '@components/layout/PageHero.astro';
+import SceneBand from '@components/layout/SceneBand.astro';
 import Button from '@components/ui/Button.astro';
 import BuiltWith from '@components/portfolio/BuiltWith.astro';
+import CaseSection from '@components/portfolio/CaseSection.astro';
 import Lightbox from '@components/ui/Lightbox.astro';
+import LitWindow from '@components/ui/LitWindow.astro';
 import { growthMultiple, olympiaStats as stats } from '@/data/olympia-stats';
+import { scenes } from '@/data/scenes';
 import { formatCount } from '@/data/supermog-stats';
 
 const headline = [
@@ -30,185 +35,177 @@ const unsureTest = '10-yard sprint';
   description="Olympia Fitness moved its athlete testing from paper to an app we built for iOS and Android. Trainers photograph old test sheets, and AI fills in the results for them to check."
 >
   <!-- Hero Section -->
-  <section class="section bg-gradient-to-br from-blue-700 to-blue-900 text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl">
-        <div class="flex flex-wrap gap-2 mb-6">
-          <span class="px-3 py-1 bg-white/20 rounded-full text-sm">Mobile App</span>
-          <span class="px-3 py-1 bg-white/20 rounded-full text-sm">iOS</span>
-          <span class="px-3 py-1 bg-white/20 rounded-full text-sm">Android</span>
-          <span class="px-3 py-1 bg-white/20 rounded-full text-sm">Capacitor</span>
-        </div>
-        <h1 class="text-4xl md:text-5xl font-heading font-bold mb-6">
-          Olympia Fitness
-        </h1>
-        <p class="text-xl text-white/80">
-          A performance tracking application for CSCS trainers to administer tests, track athlete progress, and share results with parents.
-        </p>
-      </div>
-      <dl class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
-        {headline.map((item) => (
-          <div class="flex flex-col rounded-2xl bg-white/10 p-6 backdrop-blur-sm">
-            <dt class="mt-1 text-sm text-white/80">{item.label}</dt>
-            <dd class="order-first text-3xl md:text-4xl font-heading font-bold">{item.value}</dd>
-          </div>
-        ))}
-      </dl>
-      <p class="mt-4 text-sm text-white/70">
-        As of December 6, 2026. Growth compares July 1 to December 6 in 2025 and 2026, without the older paper results.
-      </p>
-    </div>
-  </section>
+  <PageHero
+    crumbs={[{ label: 'Portfolio', href: '/portfolio' }, { label: 'Olympia Fitness' }]}
+    title="Olympia Fitness"
+    lede="A performance tracking application for CSCS trainers to administer tests, track athlete progress, and share results with parents."
+  >
+    <ul slot="actions" class="tags w-full">
+      <li>Mobile App</li>
+      <li>iOS</li>
+      <li>Android</li>
+      <li>Capacitor</li>
+    </ul>
+    <LitWindow slot="media" tone="lit" ratio="600 / 1300" class="mx-auto w-[min(60%,16rem)] rounded-panel">
+      <img src="/images/portfolio/olympia-fitness/screenshot-1.png" alt="Olympia Fitness sign-in screen with a training video playing behind the logo" width="600" height="1300" fetchpriority="high" class="lightbox-img cursor-zoom-in" />
+    </LitWindow>
+  </PageHero>
+
+  <!-- Numbers -->
+  <CaseSection wide>
+    <ul class="bays bays-plain grid-cols-2 gap-x-6 min-[900px]:grid-cols-4 min-[900px]:gap-x-12">
+      {headline.map((item) => (
+        <li>
+          <dl class="bay">
+            <dt class="text-[0.98rem] text-muted">{item.label}</dt>
+            <dd class="order-first font-heading text-[clamp(2.25rem,4vw,3rem)] font-extrabold leading-none tracking-[-0.022em] text-cream">{item.value}</dd>
+          </dl>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-5 text-sm text-muted">
+      As of December 6, 2026. Growth compares July 1 to December 6 in 2025 and 2026, without the older paper results.
+    </p>
+  </CaseSection>
 
   <!-- Screenshots Section -->
-  <section class="section bg-white">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl font-heading font-bold text-primary mb-8 text-center">App Screenshots</h2>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-        <img src="/images/portfolio/olympia-fitness/screenshot-1.png" alt="Olympia Fitness sign-in screen with a training video playing behind the logo" class="rounded-2xl shadow-lg cursor-pointer hover:opacity-90 transition-opacity lightbox-img" />
-        <img src="/images/portfolio/olympia-fitness/screenshot-2.png" alt="Results tab listing each test with its latest score, trend line and change since the last result" class="rounded-2xl shadow-lg cursor-pointer hover:opacity-90 transition-opacity lightbox-img" />
-        <img src="/images/portfolio/olympia-fitness/screenshot-3.png" alt="Leaderboard for one test, filtered by age group and sex" class="rounded-2xl shadow-lg cursor-pointer hover:opacity-90 transition-opacity lightbox-img" />
-        <img src="/images/portfolio/olympia-fitness/screenshot-4.png" alt="Broad jump results charted over time, above the list of every past result" class="rounded-2xl shadow-lg cursor-pointer hover:opacity-90 transition-opacity lightbox-img" />
-      </div>
-      <div class="text-center mt-8">
-        <a href="https://apps.apple.com/us/app/olympia-fitness/id6473857575" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 transition-colors font-semibold">
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-          View on App Store
-        </a>
-      </div>
-
-      <div class="mt-12">
-        <h2 class="text-3xl font-heading font-bold text-primary mb-6">Overview</h2>
-        <div class="prose prose-lg max-w-none">
-          <p class="text-gray-600">
-            The Olympia Fitness app is used to track and monitor the progress of athlete's training in Cranston, RI. The app assists Olympia's CSCS trainers administer performance testing, allows them to choose what tests to administer, quickly look up how the test is administered, attach photos and videos to tests, and review/share results with parents.
-          </p>
-        </div>
-      </div>
+  <CaseSection title="App Screenshots">
+    <div class="grid grid-cols-3 gap-3 sm:gap-5">
+      <LitWindow tone="lit" small ratio="600 / 1300" class="rounded-panel">
+        <img src="/images/portfolio/olympia-fitness/screenshot-2.png" alt="Results tab listing each test with its latest score, trend line and change since the last result" width="600" height="1300" loading="lazy" decoding="async" class="lightbox-img cursor-zoom-in" />
+      </LitWindow>
+      <LitWindow tone="lit" small ratio="600 / 1300" class="rounded-panel">
+        <img src="/images/portfolio/olympia-fitness/screenshot-3.png" alt="Leaderboard for one test, filtered by age group and sex" width="600" height="1300" loading="lazy" decoding="async" class="lightbox-img cursor-zoom-in" />
+      </LitWindow>
+      <LitWindow tone="lit" small ratio="600 / 1300" class="rounded-panel">
+        <img src="/images/portfolio/olympia-fitness/screenshot-4.png" alt="Broad jump results charted over time, above the list of every past result" width="600" height="1300" loading="lazy" decoding="async" class="lightbox-img cursor-zoom-in" />
+      </LitWindow>
     </div>
-  </section>
+    <div class="actions mt-8">
+      <Button href="https://apps.apple.com/us/app/olympia-fitness/id6473857575" variant="secondary" external>
+        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        View on App Store
+      </Button>
+    </div>
+  </CaseSection>
+
+  <!-- Overview Section -->
+  <CaseSection title="Overview">
+    <div class="prose prose-rooftop">
+      <p>
+        The Olympia Fitness app is used to track and monitor the progress of athlete's training in Cranston, RI. The app assists Olympia's CSCS trainers administer performance testing, allows them to choose what tests to administer, quickly look up how the test is administered, attach photos and videos to tests, and review/share results with parents.
+      </p>
+    </div>
+  </CaseSection>
 
   <!-- Challenge Section -->
-  <section class="section bg-gray-50">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl font-heading font-bold text-primary mb-6">The Challenge</h2>
-      <div class="prose prose-lg max-w-none text-gray-600">
-        <p>
-          Delivering a comprehensive suite of tools to an operating business with minimal disruption. Trainers used to track results with pen and paper, and scanned the results to the computer, making it hard to show progress over time. Additionally, there weren't any good ways to show how their child compared to other children of similar age with similar goals.
-        </p>
-      </div>
+  <CaseSection title="The Challenge">
+    <div class="prose prose-rooftop">
+      <p>
+        Delivering a comprehensive suite of tools to an operating business with minimal disruption. Trainers used to track results with pen and paper, and scanned the results to the computer, making it hard to show progress over time. Additionally, there weren't any good ways to show how their child compared to other children of similar age with similar goals.
+      </p>
     </div>
-  </section>
+  </CaseSection>
 
   <!-- Solution Section -->
-  <section class="section bg-white">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl font-heading font-bold text-primary mb-6">Our Solution</h2>
-      <div class="prose prose-lg max-w-none text-gray-600">
-        <p>
-          The Olympia Fitness app is tailor-made to the workflow of Olympia Fitness and Performance RI. The app allows trainers to pull up the results of any athlete in the system and review their results at a glance. Parents can be added to athlete accounts allowing them to track their child's performance over time.
-        </p>
-        <p>
-          Additionally, the app has a leaderboard broken down by Age and Sex which helps athletes see how they compare against their peers. Finally, the trainers can use the results and the attached videos to help them create targeted programming to ensure the athletes are maximally likely to meet their goals.
-        </p>
-        <p>
-          The app was created using the Cursor IDE and leveraged a variety of AI models including Claude Sonnet, Grok Code Fast, Gemini Pro, and Claude Opus.
-        </p>
-      </div>
+  <CaseSection title="Our Solution">
+    <div class="prose prose-rooftop">
+      <p>
+        The Olympia Fitness app is tailor-made to the workflow of Olympia Fitness and Performance RI. The app allows trainers to pull up the results of any athlete in the system and review their results at a glance. Parents can be added to athlete accounts allowing them to track their child's performance over time.
+      </p>
+      <p>
+        Additionally, the app has a leaderboard broken down by Age and Sex which helps athletes see how they compare against their peers. Finally, the trainers can use the results and the attached videos to help them create targeted programming to ensure the athletes are maximally likely to meet their goals.
+      </p>
+      <p>
+        The app was created using the Cursor IDE and leveraged a variety of AI models including Claude Sonnet, Grok Code Fast, Gemini Pro, and Claude Opus.
+      </p>
     </div>
-  </section>
+  </CaseSection>
 
   <!-- Paper to app -->
-  <section class="section bg-gray-50">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl font-heading font-bold text-primary mb-6">From Paper to App, One Photo at a Time</h2>
-      <p class="text-lg text-gray-600">
-        Olympia had years of results on paper, and typing in every sheet would have taken trainers away from training. So we taught the app to read them.
-      </p>
-
-      <ol class="grid gap-8 md:grid-cols-3 md:gap-6 mt-10">
-        <li class="flex flex-col">
-          <div class="flex h-56 items-center justify-center" aria-hidden="true">
-            <div class="w-48 -rotate-3 rounded bg-white p-4 shadow-lg ring-1 ring-gray-200">
-              <p class="border-b-2 border-gray-300 pb-1 text-xs font-bold text-gray-700">Performance Testing</p>
-              {sampleSheet.map(([test, value]) => (
-                <p class="flex items-baseline justify-between border-b border-dotted border-gray-300 py-2">
-                  <span class="text-xs text-gray-500">{test}</span>
-                  <span class="handwriting text-blue-800">{value}</span>
-                </p>
-              ))}
-            </div>
+  <CaseSection
+    title="From Paper to App, One Photo at a Time"
+    subtitle="Olympia had years of results on paper, and typing in every sheet would have taken trainers away from training. So we taught the app to read them."
+    wide
+  >
+    <!-- The three pictures are drawn in the theme's own colors: cream for paper and a light screen, the street's dark for a terminal, gold for what needs a look. They use no <p>, which .room would turn muted. -->
+    {/* A room keeps its last child on the floor; these captions stay under their headings instead (!mt-0) */}
+    <ol class="rooms rooms-3">
+      <li class="room">
+        <div class="room-art flex h-60 items-center justify-center pb-7" aria-hidden="true">
+          <div class="w-48 -rotate-3 rounded-[3px] bg-cream p-4 text-gold-ink">
+            <div class="border-b-2 border-gold-ink/30 pb-1 text-xs font-bold">Performance Testing</div>
+            {sampleSheet.map(([test, value]) => (
+              <div class="flex items-baseline justify-between border-b border-dotted border-gold-ink/40 py-2">
+                <span class="text-xs text-gold-ink/70">{test}</span>
+                <span class="handwriting text-night-sky">{value}</span>
+              </div>
+            ))}
           </div>
-          <h3 class="mt-4 font-heading text-xl font-bold text-primary">1. Snap a photo</h3>
-          <p class="mt-1 text-gray-600">A trainer photographs the front and back of a paper test sheet.</p>
-        </li>
+        </div>
+        <h3 class="title-item">1. Snap a photo</h3>
+        <p class="!mt-0">A trainer photographs the front and back of a paper test sheet.</p>
+      </li>
 
-        <li class="flex flex-col">
-          <div class="flex h-56 items-center justify-center" aria-hidden="true">
-            <div class="w-48 rounded-xl bg-dark p-4 font-mono text-xs leading-6 text-gray-300 shadow-lg">
-              {sampleSheet.map(([test, value]) => (
-                <p class="flex justify-between gap-2"><span>{test}</span><span class={test === unsureTest ? 'text-amber-300' : 'text-green-400'}>{value}</span></p>
-              ))}
-              <p class="mt-2 border-t border-white/20 pt-2 text-amber-300">1 value to check</p>
-            </div>
+      <li class="room">
+        <div class="room-art flex h-60 items-center justify-center pb-7" aria-hidden="true">
+          <div class="w-48 rounded-control border border-line-strong bg-night-street p-4 font-mono text-xs leading-6 text-soft">
+            {sampleSheet.map(([test, value]) => (
+              <div class="flex justify-between gap-2"><span>{test}</span><span class={test === unsureTest ? 'text-gold' : 'text-cream'}>{value}</span></div>
+            ))}
+            <div class="mt-2 border-t border-line pt-2 text-gold">1 value to check</div>
           </div>
-          <h3 class="mt-4 font-heading text-xl font-bold text-primary">2. AI reads the sheet</h3>
-          <p class="mt-1 text-gray-600">Grok's vision model picks out handwritten scores, checked boxes and circled numbers, and flags anything it isn't sure of.</p>
-        </li>
+        </div>
+        <h3 class="title-item">2. AI reads the sheet</h3>
+        <p class="!mt-0">Grok's vision model picks out handwritten scores, checked boxes and circled numbers, and flags anything it isn't sure of.</p>
+      </li>
 
-        <li class="flex flex-col">
-          <div class="flex h-56 items-center justify-center" aria-hidden="true">
-            <div class="w-48 rounded-2xl bg-white p-4 shadow-lg ring-1 ring-gray-200">
-              {sampleSheet.map(([test, value]) => (
-                <p class:list={['mb-2 flex items-baseline justify-between rounded-lg px-2 py-1.5 text-xs', test === unsureTest ? 'bg-amber-50 ring-1 ring-amber-400' : 'bg-gray-50']}>
-                  <span class="text-gray-500">{test}</span><span class="font-semibold text-gray-800">{value}</span>
-                </p>
-              ))}
-              <p class="rounded-lg bg-blue-700 py-2 text-center text-xs font-semibold text-white">Submit</p>
-            </div>
+      <li class="room">
+        <div class="room-art flex h-60 items-center justify-center pb-7" aria-hidden="true">
+          <div class="w-48 rounded-xl bg-cream p-4 text-gold-ink">
+            {sampleSheet.map(([test, value]) => (
+              <div class:list={['mb-2 flex items-baseline justify-between rounded-md border px-2 py-1.5 text-xs', test === unsureTest ? 'border-gold-ink/60 bg-gold/50' : 'border-transparent bg-gold-ink/5']}>
+                <span class="text-gold-ink/70">{test}</span><span class="font-semibold">{value}</span>
+              </div>
+            ))}
+            <div class="rounded-md bg-night py-2 text-center text-xs font-semibold text-cream">Submit</div>
           </div>
-          <h3 class="mt-4 font-heading text-xl font-bold text-primary">3. The trainer approves</h3>
-          <p class="mt-1 text-gray-600">The form arrives filled in. The trainer checks it, fixes what needs fixing, and saves.</p>
-        </li>
-      </ol>
+        </div>
+        <h3 class="title-item">3. The trainer approves</h3>
+        <p class="!mt-0">The form arrives filled in. The trainer checks it, fixes what needs fixing, and saves.</p>
+      </li>
+    </ol>
 
-      <p class="mt-10 border-l-4 border-blue-700 pl-6 text-xl text-gray-700">
-        Trainers have now brought <strong class="text-primary">{formatCount(stats.olderResults.total)} older results</strong> into the app, some from as far back as {stats.olderResults.oldestYear}. They've added {formatCount(stats.olderResults.sincePhotoUpload)} of those since photo upload launched in spring 2026.
-      </p>
-    </div>
-  </section>
+    <p class="mt-10 max-w-prose border-l-2 border-gold pl-6 text-xl text-soft">
+      Trainers have now brought <strong class="text-cream">{formatCount(stats.olderResults.total)} older results</strong> into the app, some from as far back as {stats.olderResults.oldestYear}. They've added {formatCount(stats.olderResults.sincePhotoUpload)} of those since photo upload launched in spring 2026.
+    </p>
+  </CaseSection>
 
   <!-- Athlete progress -->
-  <section class="section bg-white">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-10 md:grid-cols-5 md:items-center">
-      <div class="md:col-span-2">
-        <h2 class="text-3xl font-heading font-bold text-primary mb-6">Progress Athletes Can See</h2>
-        <p class="text-6xl font-heading font-bold text-blue-700">{improvedShare}%</p>
-        <p class="mt-2 text-lg text-gray-600">
-          of retested athletes improved on most of their tests: {stats.retested.improvedOnMost} of {stats.retested.athletes}.
-        </p>
-      </div>
-      <div class="md:col-span-3">
-        <h3 class="font-heading font-bold text-primary mb-4">Typical Change, First Test to Latest</h3>
-        <dl class="space-y-5">
-          {stats.changes.map((change) => (
-            <div>
-              <div class="flex items-baseline justify-between gap-4">
-                <dt class="text-gray-700">{change.test} <span class="text-sm text-gray-500">({change.athletes} athletes)</span></dt>
-                <dd class="whitespace-nowrap font-semibold text-primary">{change.percent}% {change.label}</dd>
-              </div>
-              <div class="mt-1 h-3 overflow-hidden rounded-full bg-gray-100" aria-hidden="true">
-                <div class="h-full rounded-full bg-blue-700" style={`width:${(change.percent / largestChange) * 100}%`}></div>
-              </div>
-            </div>
-          ))}
-        </dl>
-      </div>
-      <p class="text-sm text-gray-500 md:col-span-5">
-        Compares each athlete's first and latest scores, taken at least 60 days apart. Typical change is the median. Most Olympia athletes are under 18 and still growing, which likely explains some of the gains.
+  <CaseSection title="Progress Athletes Can See">
+    <Fragment slot="aside">
+      <p class="font-heading text-[clamp(3.75rem,8vw,5.5rem)] font-extrabold leading-none tracking-[-0.022em] text-cream">{improvedShare}%</p>
+      <p class="mt-3 max-w-[22rem] text-lg text-soft">
+        of retested athletes improved on most of their tests: {stats.retested.improvedOnMost} of {stats.retested.athletes}.
       </p>
-    </div>
-  </section>
+    </Fragment>
+
+    <h3 class="title-item mb-6">Typical Change, First Test to Latest</h3>
+    <dl class="grid gap-5">
+      {stats.changes.map((change) => (
+        <div class="grid grid-cols-[1fr_auto] items-baseline gap-x-4 gap-y-2">
+          <dt class="text-soft">{change.test} <span class="text-sm text-muted">({change.athletes} athletes)</span></dt>
+          <dd class="whitespace-nowrap font-semibold text-cream">{change.percent}% {change.label}</dd>
+          <dd class="col-span-2 h-2.5 overflow-hidden rounded-full border border-line bg-night-2" aria-hidden="true">
+            <div class="h-full rounded-full bg-lilac" style={`width:${(change.percent / largestChange) * 100}%`}></div>
+          </dd>
+        </div>
+      ))}
+    </dl>
+    <p class="mt-8 text-sm text-muted">
+      Compares each athlete's first and latest scores, taken at least 60 days apart. Typical change is the median. Most Olympia athletes are under 18 and still growing, which likely explains some of the gains.
+    </p>
+  </CaseSection>
 
   <BuiltWith
     rows={[
@@ -219,24 +216,18 @@ const unsureTest = '10-yard sprint';
   />
 
   <!-- CTA Section -->
-  <section class="section bg-dark text-white">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6">
-        Want Similar Results?
-      </h2>
-      <p class="text-lg text-gray-300 mb-8">
-        Let's discuss how we can help build your fitness or health application.
-      </p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <Button href="/contact" variant="primary" size="lg">
-          Start Your Project
-        </Button>
-        <Button href="/portfolio" variant="secondary" size="lg">
-          View More Projects
-        </Button>
-      </div>
+  <SceneBand scene={scenes.cityLights}>
+    <h2 class="title-section">Want Similar Results?</h2>
+    <p class="subhead">Let's discuss how we can help build your fitness or health application.</p>
+    <div class="actions mt-3">
+      <Button href="/contact" variant="primary" size="lg">
+        Start Your Project
+      </Button>
+      <Button href="/portfolio" variant="secondary" size="lg">
+        View More Projects
+      </Button>
     </div>
-  </section>
+  </SceneBand>
 
   <Lightbox />
 </BaseLayout>
