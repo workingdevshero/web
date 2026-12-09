@@ -1,5 +1,9 @@
 ---
 import ServicePage from '@layouts/ServicePage.astro';
+import Arrow from '@components/ui/Arrow.astro';
+import ScreenPanel from '@components/ui/ScreenPanel.astro';
+import SectionLabel from '@components/ui/SectionLabel.astro';
+import { screens } from '@/data/screens';
 
 // What qualifies as an automation, not a list of deliverables: every engagement is scoped to the client.
 const features = [
@@ -48,7 +52,6 @@ const examples = [
 <ServicePage
   title="AI Automations"
   description="An automation is a job an AI agent runs from start to finish, with your approval before anything goes out. It can be as small as a daily social media post or as involved as a custom data pipeline."
-  icon="🤖"
   features={features}
   featuresTitle="What Can Be Automated"
   benefits={benefits}
@@ -56,23 +59,27 @@ const examples = [
   examplesTitle="What We've Automated"
 >
   <!-- Powered by Automate It -->
-  <section class="section bg-gray-50">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <span class="chip-brand mb-6">⚡ Powered by Automate It</span>
-      <h2 class="text-3xl font-heading font-bold text-primary mb-6">
-        Your Social Calendar, on Autopilot. No Slop Allowed.
-      </h2>
-      <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
-        Automate It is our automation platform: describe what you want in plain English, AI agents do the work, and you approve with a swipe. Run it yourself, or tell us about the job and we'll build the automation with you.
-      </p>
-      <a
-        href="https://automate.it.com"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-secondary font-semibold hover:underline underline-offset-4"
-      >
-        Explore Automate It →
-      </a>
+  <section class="section">
+    <div class="wrap">
+      <ScreenPanel src={screens.automateItBoard.src} alt={screens.automateItBoard.alt}>
+        <SectionLabel>Powered by Automate It</SectionLabel>
+        <h2 class="title-feature mt-4">
+          Your Social Calendar, on Autopilot. No Slop Allowed.
+        </h2>
+        <p class="mt-4 max-w-[34rem] text-muted">
+          Automate It is our automation platform: describe what you want in plain English, AI agents do the work, and you approve with a swipe. Run it yourself, or tell us about the job and we'll build the automation with you.
+        </p>
+        <div class="actions mt-8">
+          <a
+            href="https://automate.it.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-link"
+          >
+            Explore Automate It <Arrow />
+          </a>
+        </div>
+      </ScreenPanel>
     </div>
   </section>
 </ServicePage>

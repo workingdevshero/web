@@ -17,6 +17,7 @@ import cityLights from '../assets/images/scenes/04-city-lights.jpg';
 import lair from '../assets/images/scenes/06-lair.jpg';
 import keyboard from '../assets/images/scenes/09-keyboard.jpg';
 import street from '../assets/images/scenes/13-street.jpg';
+import onCall from '../assets/images/scenes/14-on-call.jpg';
 import lastTodo from '../assets/images/scenes/18-last-todo.jpg';
 import dawn from '../assets/images/scenes/20-dawn.jpg';
 
@@ -45,6 +46,10 @@ export const scenes = {
   street: {
     src: street,
     alt: 'Neo in a long black coat under a street lamp on a rainy street at night, with the Hero beside him holding a gold laptop',
+  },
+  onCall: {
+    src: onCall,
+    alt: 'Neo in a long black coat and dark glasses, seated in a dim server room among monitors of code and a chart that climbs',
   },
   lastTodo: {
     src: lastTodo,

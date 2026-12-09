@@ -108,7 +108,7 @@ describe('navigation', () => {
 describe('contact form', () => {
   it('offers every service listed on the site, then Other', () => {
     const contact = repoFile('src/pages/contact.astro');
-    expect(services.map((service) => service.slug)).toEqual(['automations', 'full-stack', 'factory', 'consulting']);
+    expect(services.map((service) => service.slug)).toEqual(['full-stack', 'automations', 'factory', 'consulting']);
     expect(contact).toMatch(
       /\{services\.map\(\(service\) => <option value=\{service\.slug\}>\{service\.name\}<\/option>\)\}\s*<option value="other">Other<\/option>/,
     );

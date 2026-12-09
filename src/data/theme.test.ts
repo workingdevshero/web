@@ -16,11 +16,14 @@ function astroFiles(folder: string): string[] {
   });
 }
 
+/** The components every page is built from. Each one is described in docs/theme.md. */
+const SHARED_COMPONENTS = ['src/components/ui', 'src/components/layout'];
+
 /**
  * Component folders that are on the Midnight Rooftop theme. Add a folder here
  * when you restyle the components in it.
  */
-const THEMED_COMPONENTS = ['src/components/ui', 'src/components/layout'];
+const THEMED_COMPONENTS = [...SHARED_COMPONENTS, 'src/components/home', 'src/components/services'];
 
 /**
  * Pages and layouts that are neither restyled nor marked legacy-light yet.
@@ -29,12 +32,6 @@ const THEMED_COMPONENTS = ['src/components/ui', 'src/components/layout'];
 const PENDING = [
   // Has a dark page of its own (chrome="none"), in the old palette.
   'src/pages/links.astro',
-  'src/layouts/ServicePage.astro',
-  'src/pages/services/index.astro',
-  'src/pages/services/automations.astro',
-  'src/pages/services/consulting.astro',
-  'src/pages/services/factory.astro',
-  'src/pages/services/full-stack.astro',
 ];
 
 const pages = [...astroFiles('src/pages'), ...astroFiles('src/layouts')].filter((path) => path !== 'src/layouts/BaseLayout.astro');
@@ -85,9 +82,18 @@ describe('themed files', () => {
   const emoji = /(?![©®™])\p{Extended_Pictographic}/u;
 
   it('finds the restyled files', () => {
-    expect(themed).toContain('src/pages/index.astro');
-    expect(themed).toContain('src/components/ui/Button.astro');
-    expect(themed).toContain('src/components/layout/Footer.astro');
+    for (const path of [
+      'src/pages/index.astro',
+      'src/pages/services/index.astro',
+      'src/pages/services/automations.astro',
+      'src/layouts/ServicePage.astro',
+      'src/components/ui/Button.astro',
+      'src/components/layout/Footer.astro',
+      'src/components/home/Hero.astro',
+      'src/components/services/ServiceArt.astro',
+    ]) {
+      expect(themed).toContain(path);
+    }
   });
 
   it.each(themed)('%s uses the theme tokens, not the old palette', (path) => {
@@ -116,7 +122,7 @@ describe('themed files', () => {
 describe('shared components', () => {
   const guide = read('docs/theme.md');
 
-  it.each(THEMED_COMPONENTS.flatMap(astroFiles))('%s is described in docs/theme.md', (path) => {
+  it.each(SHARED_COMPONENTS.flatMap(astroFiles))('%s is described in docs/theme.md', (path) => {
     const name = path.split('/').pop()!.replace('.astro', '');
     expect(guide).toContain(`\`${name}\``);
   });
@@ -158,7 +164,7 @@ describe('scenes', () => {
   const files = [...source.matchAll(/from '\.\.\/assets\/images\/scenes\/([^']+)'/g)].map((m) => m[1]);
 
   it('imports each scene once', () => {
-    expect(files.length).toBeGreaterThanOrEqual(5);
+    expect(files.length).toBeGreaterThanOrEqual(6);
     expect(new Set(files).size).toBe(files.length);
   });
 
@@ -179,9 +185,84 @@ describe('scenes', () => {
   });
 
   it('is the only place a scene is imported, so a master can be swapped without touching markup', () => {
-    const importers = [...astroFiles('src'), 'src/data/service-art.ts'].filter(
-      (path) => existsSync(join(root, path)) && /images\/scenes\//.test(read(path)),
+    const importers = [...astroFiles('src'), 'src/data/service-art.ts', 'src/data/screens.ts'].filter(
+      (path) => /images\/scenes\//.test(read(path)),
     );
     expect(importers).toEqual([]);
+  });
+});
+
+describe('app screenshots', () => {
+  const source = read('src/data/screens.ts');
+  const files = [...source.matchAll(/from '\.\.\/assets\/images\/screens\/([^']+)'/g)].map((m) => m[1]);
+
+  it('imports each screenshot once, with alt text that says what the screen shows', () => {
+    expect(files.length).toBeGreaterThanOrEqual(4);
+    expect(new Set(files).size).toBe(files.length);
+    const folder = readdirSync(join(root, 'src/assets/images/screens')).filter((name) => !name.startsWith('.'));
+    expect(folder.sort()).toEqual([...files].sort());
+    // One for each import, and one for the dashboard under public/.
+    expect(source.match(/alt: "[^"]{20,}"/g)).toHaveLength(files.length + 1);
+  });
+
+  it('is the only place a screenshot is imported', () => {
+    const importers = astroFiles('src').filter((path) => /images\/screens\//.test(read(path)));
+    expect(importers).toEqual([]);
+  });
+
+  it('describes the Supermog dashboard at its real size', async () => {
+    const [, path, width, height] = source.match(/src: '(\/images\/[^']+)',\n  width: (\d+),\n  height: (\d+),/)!;
+    const meta = await sharp(join(root, 'public', path)).metadata();
+    expect({ width: meta.width, height: meta.height }).toEqual({ width: Number(width), height: Number(height) });
+  });
+
+  it('frames a light screenshot as a lit window wherever one is shown', () => {
+    expect(read('src/components/ui/ScreenPanel.astro')).toMatch(/<LitWindow\s+tone="lit"/);
+    expect(read('src/components/home/PortfolioPreview.astro')).toMatch(/<div class:list=\{\['room-art'[^>]+>\s+<LitWindow\s+tone="lit"/);
+  });
+});
+
+describe('home page', () => {
+  const home = (name: string) => read(`src/components/home/${name}.astro`);
+
+  it('keeps every section a direct child of main, for click tracking', () => {
+    const page = read('src/pages/index.astro');
+    expect(page).toMatch(/<BaseLayout[^>]*>\s+<Hero \/>\s+<ServicesPreview \/>\s+<ProductSpotlight \/>\s+<PortfolioPreview \/>\s+<BlogPreview \/>\s+<NewsletterCTA \/>\s+<\/BaseLayout>/);
+    for (const name of ['Hero', 'ServicesPreview', 'ProductSpotlight', 'PortfolioPreview', 'BlogPreview']) {
+      expect(home(name)).toMatch(/^<section/m);
+    }
+    // The newsletter is the page's last section: SceneBand renders it.
+    expect(home('NewsletterCTA')).toMatch(/^<SceneBand/m);
+  });
+
+  it('runs the hero under the header and closes it with the skyline', () => {
+    const hero = home('Hero');
+    expect(hero).toContain('<section class="hero under-header">');
+    expect(hero).toMatch(/<Skyline seed=\{\d+\} \/>\s+<\/section>/);
+  });
+
+  it('swaps the hero loops at the width its layout changes, and re-checks when motion preference changes', () => {
+    const hero = home('Hero');
+    expect(hero).toContain("matchMedia('(min-width: 1080px)').addEventListener('change', sync)");
+    expect(hero).toContain('@media (min-width: 1080px)');
+    expect(hero).toContain("reduceMotion.addEventListener('change', sync)");
+    expect(hero).toContain('syncHeroVideos(videos, reduceMotion.matches)');
+  });
+
+  it('shows the newsletter with the coffee scene, not the old mascot', () => {
+    const newsletter = home('NewsletterCTA');
+    expect(newsletter).toContain('<SceneBand scene={scenes.coffee}>');
+    expect(newsletter).not.toContain('hero-mascot');
+    expect(newsletter).toContain('https://subscribe-forms.beehiiv.com/dbb5bf8a-5bf4-4e92-a1da-8db4384e52ff');
+  });
+
+  it('gives every featured project a screenshot', () => {
+    const preview = home('PortfolioPreview');
+    const projects = preview.match(/^    title: '/gm)!;
+    expect(preview.match(/^    art: (?:screens\.\w+|supermogActivity),$/gm)).toHaveLength(projects.length);
+  });
+
+  it('frames blog pictures and their loops in a window', () => {
+    expect(home('BlogPreview')).toMatch(/<LitWindow ratio="16 \/ 9">[\s\S]+<PostMedia/);
   });
 });

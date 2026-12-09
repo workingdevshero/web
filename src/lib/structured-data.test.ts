@@ -57,11 +57,12 @@ describe('Organization', () => {
 
 describe('Service', () => {
   it('names the service, its page and us as the provider', () => {
-    expect(serviceNode(SITE, services[0])).toEqual({
+    const automations = services.find((service) => service.slug === 'automations')!;
+    expect(serviceNode(SITE, automations)).toEqual({
       '@type': 'Service',
       '@id': 'https://workingdevshero.com/services/automations/#service',
       name: 'AI Automations',
-      description: services[0].summary,
+      description: automations.summary,
       url: 'https://workingdevshero.com/services/automations/',
       provider: organizationRef(SITE),
     });
@@ -76,8 +77,8 @@ describe('Service', () => {
 
     expect(list['@type']).toBe('ItemList');
     expect(list.itemListElement.map((entry) => [entry.position, entry.item.name])).toEqual([
-      [1, 'AI Automations'],
-      [2, 'Full-Stack Development'],
+      [1, 'Full-Stack Development'],
+      [2, 'AI Automations'],
       [3, 'Software Factory'],
       [4, 'Consulting'],
     ]);
