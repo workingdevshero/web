@@ -1,5 +1,5 @@
 /* Google Fonts - must come before @tailwind directives */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 /* Self-hosted display font (shared with automate.it.com) */
 @font-face {
@@ -14,54 +14,690 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Midnight Rooftop. The tokens live in tailwind.config.mjs; docs/theme.md says
+ * when to use each class and component below.
+ */
+:root {
+  --night-sky: theme('colors.night.sky');
+  --night-2: theme('colors.night.2');
+  --night-1: theme('colors.night.1');
+  --night-0: theme('colors.night.0');
+  --night-street: theme('colors.night.street');
+  --cream: theme('colors.cream');
+  --soft: theme('colors.soft');
+  --muted: theme('colors.muted');
+  --lilac: theme('colors.lilac');
+  --gold: theme('colors.gold.DEFAULT');
+  --gold-bright: theme('colors.gold.bright');
+  --gold-ink: theme('colors.gold.ink');
+  --line: theme('colors.line.DEFAULT');
+  --line-strong: theme('colors.line.strong');
+
+  /* The header's height, so a hero can run under it: see .under-header */
+  --header-h: 5rem;
+  /* The footer's skyline, so a closing band can run under it: see .tuck-skyline */
+  --skyline-h: 110px;
+  /* Vertical rhythm of a section */
+  --section-y: clamp(3.5rem, 7vw, 5.75rem);
+
+  color-scheme: dark;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    @apply font-sans text-gray-800 antialiased;
+    @apply bg-night font-sans text-cream antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-heading font-bold;
+    @apply font-heading;
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.022em;
+    text-wrap: balance;
   }
 
   code {
     @apply font-mono;
   }
+
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--gold);
+    color: var(--gold-ink);
+  }
+
+  /* Hover nudges and glows are the only motion the theme adds; drop them, and smooth scrolling, on request. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
 }
 
 @layer components {
-  /* Button styles */
+  /* ---- Layout ---- */
+
+  /* Page container */
+  .wrap {
+    width: min(100% - 2.5rem, theme('maxWidth.wrap'));
+    margin-inline: auto;
+  }
+
+  /* Long-form measure: articles, legal pages */
+  .wrap-prose {
+    width: min(100% - 2.5rem, theme('maxWidth.prose'));
+    margin-inline: auto;
+  }
+
+  .section {
+    padding-block: var(--section-y);
+  }
+
+  /* A page's first section runs under the transparent header */
+  .under-header {
+    margin-top: calc(-1 * var(--header-h));
+  }
+
+  /* A page's last section runs under the footer's skyline; the section keeps its own bottom padding */
+  .tuck-skyline {
+    margin-bottom: calc(-1 * var(--skyline-h));
+  }
+
+  /* ---- Type ---- */
+
+  .title-hero { font-size: clamp(2.05rem, 8.6vw, 4.25rem); }
+  .title-page { font-size: clamp(2.8rem, 9vw, 5.75rem); }
+  .title-section { font-size: clamp(2.1rem, 5vw, 3.4rem); }
+  .title-feature { font-size: clamp(1.9rem, 4vw, 2.75rem); }
+  .title-card { font-size: clamp(1.6rem, 3vw, 2.15rem); }
+  .title-item { font-size: 1.55rem; }
+
+  /* The paragraph under a page title */
+  .lede {
+    max-width: 40rem;
+    color: var(--soft);
+    font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+    line-height: 1.5;
+  }
+
+  /* The paragraph under a section title */
+  .subhead {
+    max-width: 36rem;
+    color: var(--muted);
+    font-size: 1.125rem;
+  }
+
+  /* Small section label: one lit window, then mono caps (SectionLabel.astro) */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--gold);
+    font: 500 0.78rem/1 theme('fontFamily.mono');
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .section-label::before {
+    content: '';
+    flex: none;
+    width: 7px;
+    height: 9px;
+    background: var(--gold);
+    box-shadow: 0 0 12px rgb(246 189 75 / 0.9);
+  }
+
+  /* Dates, categories, breadcrumbs */
+  .meta {
+    color: var(--lilac);
+    font: 500 0.7rem/1.4 theme('fontFamily.mono');
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--lilac);
+    font: 500 0.7rem/1 theme('fontFamily.mono');
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .tags > * {
+    padding: 0.4rem 0.55rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+
+  /* ---- Controls ---- */
+
   .btn {
-    @apply inline-flex items-center justify-center px-6 py-3 rounded-lg font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.9rem 1.45rem;
+    border: 1px solid transparent;
+    border-radius: theme('borderRadius.control');
+    font: 600 1rem/1 theme('fontFamily.sans');
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s, color 0.2s;
   }
 
-  .btn-primary {
-    @apply btn bg-brand-gradient text-white hover:opacity-90 focus:ring-secondary shadow-lg hover:shadow-xl;
-  }
-
-  .btn-secondary {
-    @apply btn bg-white text-primary border-2 border-primary hover:bg-primary hover:text-white focus:ring-primary;
-  }
-
+  /* Old names for the gold button, still used standalone by pages not yet restyled */
+  .btn-primary,
   .btn-accent {
-    @apply btn bg-accent text-white hover:bg-accent-600 focus:ring-accent shadow-lg hover:shadow-xl;
+    @apply btn;
   }
 
-  /* Card styles */
+  /* The one gold action in a view */
+  .btn-gold,
+  .btn-primary,
+  .btn-accent {
+    background: var(--gold);
+    color: var(--gold-ink);
+  }
+
+  .btn-gold:hover,
+  .btn-primary:hover,
+  .btn-accent:hover {
+    background: var(--gold-bright);
+    box-shadow: theme('boxShadow.glow');
+  }
+
+  /* Every other action */
+  .btn-outline {
+    border-color: var(--line-strong);
+    color: var(--cream);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--cream);
+    background: rgb(237 230 255 / 0.07);
+  }
+
+  /* An action that should not compete: no edge until hovered */
+  .btn-quiet {
+    color: var(--soft);
+  }
+
+  .btn-quiet:hover {
+    color: var(--gold);
+    background: rgb(237 230 255 / 0.07);
+  }
+
+  .btn-sm { padding: 0.65rem 1.05rem; font-size: 0.9rem; }
+  .btn-lg { padding: 1.05rem 1.7rem; font-size: 1.0625rem; }
+
+  /* A link that stands alone: cream, hairline underline, gold on hover */
+  .text-link {
+    color: var(--cream);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 0.3em;
+    transition: color 0.2s, text-decoration-color 0.2s;
+  }
+
+  .text-link:hover {
+    color: var(--gold);
+    text-decoration-color: var(--gold);
+  }
+
+  /* "Read more" at the foot of a card whose whole surface is the link */
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--gold);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  /* Arrow.astro: nudges when its link or its .group is hovered */
+  .arrow {
+    display: inline-block;
+    flex: none;
+    vertical-align: -0.2em;
+    transition: transform 0.2s;
+  }
+
+  a:hover > .arrow,
+  a:hover > * > .arrow,
+  .group:hover .arrow {
+    transform: translateX(4px);
+  }
+
+  /* A row of buttons and links */
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem 1.5rem;
+  }
+
+  /* Text inputs, selects and textareas */
+  .field {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    background: rgb(24 11 38 / 0.65);
+    border: 1px solid var(--line-strong);
+    border-radius: theme('borderRadius.control');
+    color: var(--cream);
+    font: 400 1rem/1.4 theme('fontFamily.sans');
+  }
+
+  .field::placeholder { color: #9485ad; }
+  .field:focus-visible { outline-offset: 0; border-color: var(--gold); }
+
+  .field-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--soft);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  /* ---- Surfaces ---- */
+
+  /* A raised panel: plum on plum, the only gradient a card may carry */
+  .panel {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(1.5rem, 4vw, 3.5rem);
+    background: linear-gradient(155deg, var(--night-2), var(--night-1) 55%);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+  }
+
+  /* Card.astro */
+  .rt-card {
+    display: block;
+    overflow: hidden;
+    background: var(--night-1);
+    border: 1px solid var(--line);
+    border-radius: theme('borderRadius.panel');
+  }
+
+  .rt-card-hover {
+    transition: background-color 0.25s, border-color 0.25s;
+  }
+
+  .rt-card-hover:hover {
+    background: var(--night-2);
+    border-color: var(--line-strong);
+  }
+
+  /* Lit window (LitWindow.astro): the frame every screenshot and scene sits in */
+  .lit-window {
+    position: relative;
+    overflow: hidden;
+    margin: 0;
+    background: var(--night-2);
+    border: 1px solid var(--line);
+    border-radius: theme('borderRadius.control');
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+
+  .lit-window > img,
+  .lit-window > video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* dim: scenes and dark art. The light comes on when its link or .group is hovered. */
+  a:hover > .lit-window-dim,
+  .group:hover .lit-window-dim {
+    border-color: rgb(246 189 75 / 0.6);
+    box-shadow: 0 0 40px rgb(246 189 75 / 0.22);
+  }
+
+  /* lit: light app screenshots. A gold edge and glow, so the white reads as lamplight. */
+  .lit-window-lit {
+    border-color: rgb(246 189 75 / 0.4);
+    border-radius: 12px;
+    box-shadow: theme('boxShadow.window');
+  }
+
+  /* lit, at thumbnail size: the same edge with a glow to scale */
+  .lit-window-lit.lit-window-sm {
+    border-radius: theme('borderRadius.control');
+    box-shadow: 0 0 34px rgb(246 189 75 / 0.18);
+  }
+
+  /* crop: show part of a wide screenshot enlarged, so it stays legible in a small frame */
+  .lit-window-crop > img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(var(--zoom, 2) * 100%);
+    max-width: none;
+    height: auto;
+    object-fit: fill;
+    transform: translate(calc(var(--crop-x, 0) * -1%), calc(var(--crop-y, 0) * -1%));
+  }
+
+  /* Bays: parallel items divided by hairlines instead of boxed in cards */
+  .bays {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+    list-style: none;
+  }
+
+  .bays > li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .bay {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 0.9rem;
+    height: 100%;
+    padding: 2rem 0;
+    text-decoration: none;
+  }
+
+  .bay p {
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+
+  .bay-go {
+    margin-top: 0.5rem;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+
+  a.bay:hover .bay-go {
+    color: var(--gold);
+  }
+
+  /* Text-only bays */
+  .bays-plain .bay {
+    grid-template-rows: auto 1fr;
+  }
+
+  @media (min-width: 900px) {
+    /* Equal columns with the hairlines drawn in the gaps, so the outer bays line up with the page */
+    .bays {
+      grid-template-columns: repeat(4, 1fr);
+      column-gap: 3rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .bays-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .bays > li {
+      position: relative;
+      border-bottom: 0;
+    }
+
+    .bays > li + li::before {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      left: -1.5rem;
+      width: 1px;
+      background: var(--line);
+    }
+  }
+
+  /* Rooms: cards behind one frame, divided by hairlines */
+  .rooms {
+    display: grid;
+    gap: 1px;
+    overflow: hidden;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: theme('borderRadius.panel');
+  }
+
+  .room {
+    --room-pad: clamp(1.5rem, 3.5vw, 2.75rem);
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    align-content: start;
+    gap: 1rem;
+    padding: var(--room-pad);
+    background: var(--night-0);
+    text-decoration: none;
+    transition: background-color 0.25s;
+  }
+
+  a.room:hover {
+    background: var(--night-1);
+  }
+
+  .room p {
+    color: var(--muted);
+  }
+
+  /* A room with art on top has one more row */
+  .room-with-art {
+    grid-template-rows: auto auto auto 1fr auto;
+  }
+
+  /* The window at the top of a room. Put a LitWindow in it: tone="lit" for a screenshot. */
+  .room-art {
+    overflow: hidden;
+    height: clamp(190px, 20vw, 250px);
+    margin: calc(-1 * var(--room-pad)) calc(-1 * var(--room-pad)) 0.75rem;
+    padding: 1.75rem var(--room-pad) 0;
+    background: radial-gradient(34rem 16rem at 50% 115%, rgb(246 189 75 / 0.22), transparent 70%), var(--night-2);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .room-art > .lit-window {
+    height: 100%;
+    border-bottom: 0;
+    border-radius: 10px 10px 0 0;
+    box-shadow: 0 0 60px rgb(246 189 75 / 0.16);
+  }
+
+  .room-art > .lit-window > img {
+    object-position: left top;
+  }
+
+  /* A phone screenshot stands in the middle of the window */
+  .room-art-phone > .lit-window {
+    width: clamp(140px, 15vw, 180px);
+    margin-inline: auto;
+    border-radius: 20px 20px 0 0;
+  }
+
+  /* A scene fills the window edge to edge */
+  .room-art-scene {
+    padding: 0;
+    background: var(--night-2);
+  }
+
+  .room-art-scene > .lit-window {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .room-art-scene > .lit-window > img {
+    object-position: center;
+  }
+
+  @media (min-width: 800px) {
+    .rooms {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    /* An odd room out takes the whole last row, so no empty cell shows the frame's ground */
+    .rooms > :last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .rooms-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .rooms-3 > :last-child:nth-child(odd) {
+      grid-column: auto;
+    }
+  }
+
+  /* A list of short lines divided by hairlines, each marked with one lit window */
+  .window-list {
+    display: grid;
+    column-gap: 3rem;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+    list-style: none;
+  }
+
+  .window-list > li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    padding: 1.15rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .window-list > li::before {
+    content: '';
+    flex: none;
+    width: 7px;
+    height: 9px;
+    background: var(--gold);
+    box-shadow: 0 0 10px rgb(246 189 75 / 0.75);
+  }
+
+  @media (min-width: 720px) {
+    .window-list-2,
+    .window-list-3 {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 1040px) {
+    .window-list-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* The same marks without the rules, for a short list inside a card */
+  .window-list-plain {
+    border-top: 0;
+  }
+
+  .window-list-plain > li {
+    padding: 0.35rem 0;
+    border-bottom: 0;
+  }
+
+  /* Skyline.astro */
+  .skyline {
+    display: block;
+    width: 100%;
+    pointer-events: none;
+  }
+
+  /* Pinned to the bottom of the section above a change of ground */
+  .skyline-anchored {
+    position: absolute;
+    inset: auto 0 -1px 0;
+    z-index: 3;
+  }
+
+  /*
+   * ---- Legacy ----
+   * A page that is not on Midnight Rooftop yet passes bodyClass="legacy-light"
+   * to BaseLayout and keeps its light ground. When you restyle a page, drop
+   * that prop from it. When no page has it, delete everything from here to the
+   * end of this file, and the old tokens in tailwind.config.mjs.
+   */
+  body.legacy-light {
+    @apply bg-white text-gray-800;
+    color-scheme: light;
+  }
+
+  /* The old header was fixed over a light page, 4rem tall on phones */
+  body.legacy-light .site-head {
+    position: sticky;
+    top: 0;
+    background: var(--night-1);
+  }
+
+  @media (max-width: 767px) {
+    body.legacy-light {
+      --header-h: 4rem;
+    }
+  }
+
+  body.legacy-light .site-foot > .skyline {
+    display: none;
+  }
+
+  /* Gold is too faint a focus ring on white */
+  body.legacy-light main :focus-visible {
+    outline-color: theme('colors.secondary.DEFAULT');
+  }
+
+  /* The outline button was a white one with a plum edge, which also read on the old dark bands */
+  body.legacy-light main .btn-outline {
+    @apply border-2 border-primary bg-white text-primary;
+  }
+
+  body.legacy-light main .btn-outline:hover {
+    @apply bg-primary text-white;
+  }
+
+  body.legacy-light main .btn-quiet {
+    @apply text-gray-700;
+  }
+
+  body.legacy-light main .rt-card {
+    @apply rounded-2xl border-0 bg-white shadow-lg;
+  }
+
+  body.legacy-light main .rt-card-hover:hover {
+    @apply bg-white shadow-xl;
+  }
+
   .card {
     @apply bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden;
   }
 
   .card-gradient {
     @apply bg-gradient-to-br from-primary-50 to-secondary-50 rounded-2xl p-8;
-  }
-
-  /* Section styles */
-  .section {
-    @apply py-16 md:py-24;
   }
 
   .section-dark {
@@ -72,7 +708,6 @@
     @apply max-w-4xl mx-auto px-4 sm:px-6 lg:px-8;
   }
 
-  /* Gradient text */
   .gradient-text {
     @apply bg-brand-gradient-text bg-clip-text text-transparent;
   }
@@ -82,19 +717,16 @@
     @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold text-white bg-brand-gradient;
   }
 
-  /* Hero pattern background */
   .hero-pattern {
     background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%237C3AED' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
   }
 
-  /* Code block styles */
   .code-block {
     @apply bg-dark rounded-lg p-4 overflow-x-auto font-mono text-sm;
   }
 }
 
 @layer utilities {
-  /* Animation utilities */
   .animate-float {
     animation: float 6s ease-in-out infinite;
   }
@@ -112,7 +744,6 @@
     animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   }
 
-  /* Backdrop blur support */
   .backdrop-blur-nav {
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);

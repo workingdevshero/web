@@ -1,21 +1,31 @@
 ---
+/**
+ * Links to our social profiles, as icons or, with `text`, as their names.
+ * The footer uses the names; a tight row beside other content uses the icons.
+ */
 import { socialLinks } from '@/data/social';
 
 interface Props {
   class?: string;
   linkClass?: string;
   iconClass?: string;
+  /** Show each profile's name instead of its icon. */
+  text?: boolean;
 }
 
 const {
   class: className = 'flex flex-wrap gap-4',
-  linkClass = 'text-gray-400 hover:text-white transition-colors',
+  linkClass = 'text-muted hover:text-gold transition-colors',
   iconClass = 'w-5 h-5',
+  text = false,
 } = Astro.props;
 ---
 
 <div class={className}>
-  {socialLinks.map((link) => (
+  {text && socialLinks.map((link) => (
+    <a href={link.href} target="_blank" rel="noopener noreferrer" class={linkClass}>{link.label}</a>
+  ))}
+  {!text && socialLinks.map((link) => (
     <a
       href={link.href}
       target="_blank"

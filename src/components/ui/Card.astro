@@ -1,4 +1,10 @@
 ---
+/**
+ * A boxed card on the night ground: a plum fill one step up from the page, a
+ * hairline edge, no shadow. Use it for a single item that has to stand alone,
+ * such as a person or a form. For a row of parallel items use `.bays`, and for
+ * a grid of linked cards use `.rooms` (docs/theme.md); neither needs a box each.
+ */
 interface Props {
   href?: string;
   class?: string;
@@ -22,22 +28,20 @@ const paddingClasses = {
   lg: 'p-8',
 };
 
-const baseClasses = `bg-white rounded-2xl shadow-lg overflow-hidden ${paddingClasses[padding]} ${className}`;
-const hoverClasses = hover ? 'hover:shadow-xl transition-shadow duration-300' : '';
-const classes = `${baseClasses} ${hoverClasses}`;
+const classes = ['rt-card', hover && 'rt-card-hover', paddingClasses[padding], className];
 ---
 
 {href ? (
   <a
     href={href}
-    class={`block ${classes}`}
+    class:list={classes}
     target={external ? '_blank' : undefined}
     rel={external ? 'noopener noreferrer' : undefined}
   >
     <slot />
   </a>
 ) : (
-  <div class={classes}>
+  <div class:list={classes}>
     <slot />
   </div>
 )}

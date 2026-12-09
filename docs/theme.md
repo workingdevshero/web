@@ -1,0 +1,131 @@
+# Midnight Rooftop
+
+The site's theme. The page stays in the home hero's night from top to bottom: plum grounds that get darker toward the footer, cream and lilac type, gold as the only accent, hairline rules, a skyline where the ground changes, and pictures framed as lit windows.
+
+Tokens are in `tailwind.config.mjs`. Shared classes are in `src/styles/global.css`. `src/data/theme.test.ts` fails if a restyled file uses the old palette, an emoji, gradient text or a blurred blob.
+
+## Restyling a Page
+
+1. Remove `bodyClass="legacy-light"` from its `<BaseLayout>`. That prop keeps a page on its old light ground, with the old header height and button colors, until it is restyled.
+2. Start the page with `<PageHero>` and end it with `<SceneBand>`. Between them, every part of the page is a `<section class="section">` directly under `<main>`, with a `<div class="wrap">` inside. Click tracking reads `main > section`, so do not wrap sections in a `div` and do not use `<section>` for anything else.
+3. Replace every old color class (`primary`, `secondary`, `accent`, `dark`, `hero`, `brand`, `gray`, `white`, `slate` and the rest of Tailwind's palette) with the tokens below.
+4. If the file is a component outside `src/components/ui`, `layout`, `home`, add its folder to `THEMED_COMPONENTS` in `src/data/theme.test.ts`. If it is `src/pages/links.astro`, take it off `PENDING`.
+
+## Tokens
+
+| Use | Class | Value |
+| --- | --- | --- |
+| Page ground | `bg-night` | `#180b26` |
+| Raised ground: closing band, cards, the open menu | `bg-night-1` | `#22102f` |
+| Inside a frame, behind a picture | `bg-night-2` | `#28153c` |
+| The hero video's sky. Page tops only | `bg-night-sky` | `#2d1941` |
+| Footer | `bg-night-street` | `#100617` |
+| Headings, body text on the ground, button labels | `text-cream` | `#f6ecd4` |
+| Ledes and long-form body text | `text-soft` | `#ddd0ee` |
+| Supporting text: card descriptions, footer | `text-muted` | `#b5a6cd` |
+| Mono labels: dates, tags, breadcrumbs | `text-lilac` | `#c4b5fd` |
+| The accent: the main button, section labels, one highlighted phrase, hover, focus | `text-gold` `bg-gold` | `#f6bd4b` |
+| Gold on hover | `bg-gold-bright` | `#ffd27a` |
+| Text on a gold fill | `text-gold-ink` | `#1c0c28` |
+| Rules and frame edges | `border-line` | cream-lilac at 13% |
+| Edges of controls: outline buttons, inputs | `border-line-strong` | cream-lilac at 30% |
+| Form errors, nothing else | `text-alert` | `#ff9d8f` |
+
+Each color is also a CSS variable for hand-written styles: `var(--night-1)`, `var(--gold)`, `var(--line)` and so on.
+
+- Fonts: `font-heading` is Bricolage Grotesque ExtraBold, for headings only. `font-sans` is Instrument Sans, for everything else. `font-mono` is JetBrains Mono, for labels and code.
+- Radius: `rounded-control` (10px) for buttons, inputs and small pictures; `rounded-xl` (12px) for a lit screenshot; `rounded-panel` (20px) for grouped frames and cards; 24px for `.panel`.
+- Shadow: `shadow-window` is the glow around a lit screenshot, and `shadow-glow` the hover glow of the gold button. Nothing else casts a shadow.
+- Focus: every focusable element gets a 2px gold outline from `global.css`. Do not remove it or add `focus:ring-*`.
+- Motion: hover color changes and a 4px arrow nudge. `global.css` switches them off for `prefers-reduced-motion`. A video must play through `syncHeroVideos` (`src/lib/hero-video.ts`), which keeps the poster for reduced motion.
+
+## Type
+
+| Class | For |
+| --- | --- |
+| `title-hero` | The home page headline |
+| `title-page` | A page's `h1` (`PageHero` sets it) |
+| `title-section` | A section's `h2` (`SectionHeading` sets it) |
+| `title-feature` | A long `h2` inside a `.panel` |
+| `title-card` | A card's title in `.rooms` |
+| `title-item` | A column's title in `.bays` |
+| `lede` | The paragraph under a page title |
+| `subhead` | The paragraph under a section title |
+| `section-label` | The small gold label over a title (`SectionLabel`) |
+| `meta` | Dates, categories, breadcrumbs |
+| `tags` | A `ul` of small bordered tags |
+
+Headings are left-aligned, in Title Case, and never gold except one phrase in the home headline.
+
+## Components
+
+`src/components/ui`:
+
+- **`Button`**: `variant="primary"` is the gold button, one per view, for the action the page exists for. `secondary` is the outline button, for every other action. `ghost` has no edge until hovered. `accent` is an old name for `primary`. The same styles as classes: `btn btn-gold`, `btn btn-outline`, `btn btn-quiet`, with `btn-sm` or `btn-lg`.
+- **`SectionHeading`**: `title`, with optional `label` and `subtitle`. Use it at the top of every section.
+- **`SectionLabel`**: the small label alone, for a heading you write by hand. It names the section in a word or two.
+- **`LitWindow`**: the frame for every picture; see Images.
+- **`Skyline`**: the row of buildings that marks a change of ground. It is pinned to the bottom of the section above the change, which must be `relative` and keep about 9rem of bottom padding; `fill` is the ground below. `PageHero` and the footer already have one, so a page rarely needs another. Give each one on a page a different `seed`.
+- **`Arrow`**: the arrow after a link's text. It nudges when its link, or an ancestor with class `group`, is hovered. Use it where the old pages typed `→`.
+- **`Card`**: a boxed card, for one item that stands alone, such as a person or a form. For several parallel items use `.bays` or `.rooms`.
+- **`SocialIcons`**: social links as icons, or as names with `text`.
+- **`Lightbox`**: add class `lightbox-img` to an image to make it open full-screen.
+- **`DiscordMark`**: the Discord logo, in the text color.
+
+`src/components/layout`:
+
+- **`PageHero`**: the top of an interior page: `crumbs`, `title`, `lede`, and buttons in the `actions` slot. Pass `scene` and the picture dissolves into the sky on the right. Or fill the `media` slot with a `<LitWindow tone="lit">` for a screenshot.
+- **`SceneBand`**: the last section of a page: a scene dissolving into the night, with a heading and buttons in the slot. It runs under the footer's skyline.
+- **`Header`**, **`Navigation`**, **`Footer`**: `BaseLayout` adds them. The header is transparent and 5rem tall (`--header-h`); it scrolls away with the page. A first section that is not a `PageHero` needs `class="under-header"` and its own top padding if its ground should show behind the header.
+
+Patterns, as classes:
+
+- **`.bays`** (`ul` > `li` > `.bay`): three or four parallel items in columns divided by hairlines. Add `bays-3` for three and `bays-plain` for text only. Use it where an old page had a row of cards.
+- **`.rooms`** (`.rooms` > `.room`): cards behind one frame, divided by hairlines. Two columns; add `rooms-3` for three. For a picture, add `room-with-art` to the room and put a `<div class="room-art">` first in it, holding a `LitWindow`. `room-art-phone` suits a phone screenshot, `room-art-scene` a scene.
+- **`.panel`**: one raised panel with a plum gradient, for a feature that needs a box of its own.
+- **`.window-list`**: a list of short lines divided by hairlines, each marked with a gold window. Add `window-list-2` or `window-list-3` for columns, `window-list-plain` inside a card.
+- **`.text-link`**: a link that stands alone. **`.more`**: the gold "read more" line at the foot of a linked card.
+- **`.field`**, **`.field-label`**: inputs, selects and textareas.
+- **`.actions`**: a row of buttons and links.
+
+## Images
+
+Scenes come from `src/data/scenes.ts`, which imports each one once from `src/assets/images/scenes/` with its alt text. To add one, copy the 2560x1440 master from `~/Desktop/heroic-lofi/scenes/dressed-2x/` into that folder and list it there. Never import a scene anywhere else. `01-midnight` is the home hero and `17-docs-rain` was rejected; use neither.
+
+- A scene at the top or bottom of a page dissolves into the ground: `PageHero scene={scenes.x}` or `SceneBand scene={scenes.x}`.
+- Any other picture goes in a `LitWindow`. A scene or other dark art: `<LitWindow src={scenes.x.src} alt={scenes.x.alt} ratio="16 / 10" sizes="…" />`. Its edge lights up when its link is hovered.
+- Give every `LitWindow` a `sizes` that says how wide it is drawn, so phones download a small file.
+
+### A Light Screenshot on the Dark Ground
+
+A white app screenshot is the brightest thing on the page, so it is framed as a lit window: `<LitWindow tone="lit">` gives it a gold hairline edge, a 12px radius and a soft gold glow.
+
+- Import the file from `src/assets/images/` so it ships as responsive WebP, or pass a path under `public/` with `width` and `height`.
+- Never place a screenshot without the frame, edge to edge, or on a white or gradient card.
+- At most one large lit screenshot in a view. In a grid, put each in a `.room-art`, which shows the top of the screenshot rising from the bottom of a glowing window.
+- In a small frame, a full desktop screenshot is unreadable. Crop it: `crop={{ zoom: 3, x: 16, y: 2 }}` shows it three times its fitted size, skipping 16% from the left and 2% from the top. Add `small` for a thumbnail-sized glow, and `ratio`.
+- Write alt text that says what the screen shows.
+
+## Long-Form Text
+
+Blog posts, legal pages and case-study prose:
+
+```astro
+<section class="section">
+  <div class="wrap-prose prose prose-rooftop">
+    …
+  </div>
+</section>
+```
+
+`prose-rooftop` sets the body in `soft` at 17px with a 1.75 line height and a 44rem measure, headings in cream Bricolage, links cream with a hairline underline that turns gold, code in pale gold, code blocks on `night-street`, and a gold edge on images. Keep long-form text in that one column. Do not center it, and do not put it in a card.
+
+## Do and Don't
+
+- Do keep every ground plum. Never navy, cyan, slate, gray or white.
+- Do spend gold only where a window would be lit: one main button, section labels, list marks, hover and focus.
+- Do divide with hairlines (`border-line`) and space. Don't box every item in a card.
+- Do use `Arrow` and the gold window marks. Don't use emoji as icons.
+- Don't use purple-to-pink gradients, gradient text, or blurred blobs. The only gradients are plum on plum: `.panel`, the page top, and the masks that dissolve a scene.
+- Don't change words or link targets while restyling.
+- Don't put a display class (`flex`, `grid`) on an element that is shown and hidden with the `hidden` attribute, such as the contact form's `data-contact-*` elements.

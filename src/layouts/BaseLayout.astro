@@ -183,7 +183,8 @@ const jsonLdHtml = JSON.stringify(jsonLd)
 
     <slot name="head" />
   </head>
-  <body class:list={['min-h-screen flex flex-col', bodyClass]}>
+  <!-- global.css sets the night ground; the prop's old default (bg-white) is dropped. See docs/theme.md for legacy-light. -->
+  <body class:list={['min-h-screen flex flex-col', bodyClass !== 'bg-white' && bodyClass]}>
     {chrome === 'full' && <Header />}
     <main class="flex-grow">
       <slot />

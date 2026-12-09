@@ -1,0 +1,235 @@
+---
+/**
+ * The top of an interior page: breadcrumbs, the page title, a lede and its
+ * actions on the evening sky, closed by a skyline. It runs under the header.
+ *
+ * Give it `scene` and the picture dissolves into the sky on the right (above
+ * the title on a phone). Or fill the `media` slot, for example with a
+ * `<LitWindow tone="lit">` holding a screenshot. With neither it is a plain
+ * title block. Put buttons in the `actions` slot.
+ */
+import { Image } from 'astro:assets';
+import Skyline from '@components/ui/Skyline.astro';
+import { SCENE_WIDTHS, type Scene } from '@/data/scenes';
+
+interface Props {
+  title: string;
+  lede?: string;
+  /** The trail above the title. The last crumb is the page itself and takes no href. */
+  crumbs?: { label: string; href?: string }[];
+  scene?: Scene;
+  /** Which part of the scene to keep, as a CSS object-position. */
+  scenePosition?: string;
+  /**
+   * A loop of the same scene, under public/. It plays over the still on wide
+   * screens only, never for reduced motion, and costs nothing until played
+   * (src/lib/hero-video.ts).
+   */
+  sceneVideo?: string;
+  /** Each seed draws a different skyline. */
+  skylineSeed?: number;
+}
+
+const { title, lede, crumbs = [], scene, scenePosition = '58% 40%', sceneVideo, skylineSeed = 19 } = Astro.props;
+const hasMedia = Astro.slots.has('media');
+---
+
+<section class:list={['page-top under-header', scene && 'page-top-scene', hasMedia && 'page-top-media']}>
+  {scene && (
+    <div class="page-art">
+      <Image
+        src={scene.src}
+        alt={scene.alt}
+        widths={SCENE_WIDTHS}
+        sizes="(min-width: 900px) 64vw, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        style={`object-position:${scenePosition}`}
+      />
+      {sceneVideo && (
+        <video
+          data-page-video
+          src={sceneVideo}
+          muted
+          loop
+          playsinline
+          preload="none"
+          aria-hidden="true"
+          tabindex="-1"
+          style={`object-position:${scenePosition}`}
+        ></video>
+      )}
+    </div>
+  )}
+
+  <div class="wrap page-head">
+    <div class="page-copy">
+      {crumbs.length > 0 && (
+        <nav aria-label="Breadcrumb">
+          <ol class="meta page-crumbs">
+            {crumbs.map((crumb, index) => (
+              <li aria-current={index === crumbs.length - 1 ? 'page' : undefined}>
+                {index > 0 && <span aria-hidden="true">/</span>}
+                {crumb.href ? <a href={crumb.href}>{crumb.label}</a> : crumb.label}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
+      <h1 class="title-page">{title}</h1>
+      {lede && <p class="lede">{lede}</p>}
+      {Astro.slots.has('actions') && (
+        <div class="actions mt-3">
+          <slot name="actions" />
+        </div>
+      )}
+    </div>
+    {hasMedia && (
+      <div class="page-media">
+        <slot name="media" />
+      </div>
+    )}
+  </div>
+
+  <Skyline seed={skylineSeed} />
+</section>
+
+<script>
+  import { syncHeroVideos } from '@/lib/hero-video';
+
+  // Only a page whose hero has a loop (sceneVideo) has anything to play here.
+  const videos = document.querySelectorAll<HTMLVideoElement>('video[data-page-video]');
+  if (videos.length > 0) {
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => syncHeroVideos(videos, reduceMotion.matches);
+
+    // The loop fades in over the still once it has a frame to show, so nothing flashes.
+    for (const video of videos) video.addEventListener('playing', () => video.classList.add('is-playing'), { once: true });
+
+    sync();
+    reduceMotion.addEventListener('change', sync);
+    // The loop is hidden below the width where the scene moves to the side.
+    matchMedia('(min-width: 900px)').addEventListener('change', sync);
+  }
+</script>
+
+<style>
+  .page-top {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: linear-gradient(var(--night-sky), var(--night-2) 55%, var(--night-1));
+  }
+
+  /* Darkens the sky behind the header's links */
+  .page-top::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    z-index: 2;
+    height: 8rem;
+    background: linear-gradient(rgb(24 11 38 / 0.78), transparent);
+    pointer-events: none;
+  }
+
+  .page-art {
+    position: relative;
+    aspect-ratio: 16 / 11;
+    -webkit-mask-image: linear-gradient(#000 50%, transparent);
+    mask-image: linear-gradient(#000 50%, transparent);
+  }
+
+  .page-art :global(img),
+  .page-art video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Phones keep the still: the loop is never shown, so never downloaded */
+  .page-art video {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.6s;
+  }
+
+  .page-art video:global(.is-playing) {
+    opacity: 1;
+  }
+
+  .page-head {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    gap: 2.5rem;
+    padding-block: calc(var(--header-h) + 2.5rem) 11rem;
+  }
+
+  .page-top-scene .page-head {
+    margin-top: -3.5rem;
+    padding-top: 0;
+  }
+
+  .page-copy {
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
+  }
+
+  .page-crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+  }
+
+  .page-crumbs li {
+    display: flex;
+    gap: 0.7rem;
+  }
+
+  .page-crumbs a {
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .page-crumbs a:hover {
+    color: var(--gold);
+  }
+
+  @media (min-width: 900px) {
+    .page-art {
+      position: absolute;
+      inset: 0 0 0 auto;
+      z-index: 1;
+      width: 64%;
+      aspect-ratio: auto;
+      -webkit-mask-image: linear-gradient(90deg, transparent 24%, #000 60%);
+      mask-image: linear-gradient(90deg, transparent 24%, #000 60%);
+    }
+
+    .page-art video {
+      display: block;
+    }
+
+    .page-head,
+    .page-top-scene .page-head {
+      margin-top: 0;
+      padding-block: calc(var(--header-h) + 4.5rem) 11.5rem;
+    }
+
+    .page-top-scene .page-copy :global(.title-page),
+    .page-top-scene .page-copy :global(.lede) {
+      max-width: 36rem;
+    }
+
+    .page-top-media .page-head {
+      grid-template-columns: 5fr 6fr;
+      align-items: center;
+      gap: 3.5rem;
+    }
+  }
+</style>
