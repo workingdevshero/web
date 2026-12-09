@@ -104,8 +104,9 @@ describe("the Software Factory page's loop", () => {
     expect(mp4.length).toBeLessThanOrEqual(1024 * 1024);
   });
 
-  it('starts from a poster that is in public/', () => {
-    expect(existsSync(repoFile(`public${video.poster}`))).toBe(true);
+  it('starts from a poster in public/ that is the size of the loop', async () => {
+    const meta = await sharp(repoFile(`public${video.poster}`)).metadata();
+    expect({ width: meta.width, height: meta.height }).toEqual({ width: 1280, height: 720 });
   });
 
   it('costs nothing until it is played', () => {
@@ -114,16 +115,17 @@ describe("the Software Factory page's loop", () => {
     expect(tag).toMatch(/\bloop\b/);
     expect(tag).toMatch(/\bplaysinline\b/);
     expect(tag).toContain('preload="none"');
-    expect(tag).toContain('poster={sceneVideo.poster}');
+    // A poster attribute is fetched even while the video is hidden, so the first frame comes from the <picture>.
+    expect(tag).not.toContain('poster');
     expect(HERO).toContain('syncHeroVideos(videos, reduceMotion.matches)');
   });
 
   it('is shown only on wide screens and never for reduced motion, where the still stays', () => {
     const media = '(min-width: 900px) and (prefers-reduced-motion: no-preference)';
-    // Hidden by default, shown under one media query, and the still's <picture> goes blank under the same one.
+    // Hidden by default, shown under one media query, and the <picture> swaps the still for the loop's first frame under the same one.
     expect(HERO).toMatch(/\.page-art video \{\s+display: none;\s+\}/);
     expect(HERO).toMatch(new RegExp(`@media ${media.replace(/[()]/g, '\\$&')} \\{\\s+\\.page-art video \\{\\s+display: block;`));
     expect(HERO).toContain(`const LOOP_MEDIA = '${media}';`);
-    expect(HERO).toContain('<source media={LOOP_MEDIA} srcset={BLANK} />');
+    expect(HERO).toContain('<source media={LOOP_MEDIA} srcset={sceneVideo.poster} />');
   });
 });
