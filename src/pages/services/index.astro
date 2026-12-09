@@ -5,6 +5,18 @@ import Button from '@components/ui/Button.astro';
 
 const services = [
   {
+    title: 'AI Automations',
+    description: 'Hand your weekly busywork to AI agents and keep the final say. They draft the posts, reports and documents, and nothing goes out until you approve it.',
+    icon: '🤖',
+    href: '/services/automations',
+    features: [
+      'Social posts drafted in your brand voice',
+      'Reports, documents and spreadsheets written for you',
+      'Results delivered to Google Drive or Dropbox',
+      'Powered by Automate It',
+    ],
+  },
+  {
     title: 'Full-Stack Development',
     description: 'End-to-end web, mobile, and desktop application development for customer-facing products with modern technologies.',
     icon: '⚡',
@@ -17,27 +29,15 @@ const services = [
     ],
   },
   {
-    title: 'Operations & AI Integration',
-    description: 'Internal tools and AI-powered automation to streamline workflows and boost business productivity.',
-    icon: '🔧',
-    href: '/services/operations-ai',
+    title: 'Software Factory',
+    description: 'Label a GitHub issue and a fleet of AI agents writes the code, reviews it, and proves it works before it merges. We set one up on your hardware and your repositories.',
+    icon: '🏭',
+    href: '/services/software-factory',
     features: [
-      'AI-powered workflow automation',
-      'Custom internal tools and dashboards',
-      'Business process optimization',
-      'Data integration and synchronization',
-    ],
-  },
-  {
-    title: 'Custom Automations',
-    description: 'Done-for-you AI automations built on our Automate It platform — agents do the work, you approve with a swipe.',
-    icon: '🤖',
-    href: '/services/custom-automations',
-    features: [
-      'Automation discovery and scoping',
-      'Content pipelines with brand guardrails',
-      'Human-in-the-loop review flows',
-      'Powered by Automate It',
+      'Code written from your GitHub issues',
+      'A second agent reviews every pull request',
+      'Verified in the running app, with a recording',
+      "Your team's review and merge rules",
     ],
   },
   {
@@ -57,7 +57,7 @@ const services = [
 
 <BaseLayout
   title="Services"
-  description="Full-stack development, AI integration, custom automations, and consulting from a team that ships real projects with AI agents."
+  description="AI automations, full-stack development, software factories, and consulting from a team that ships real projects with AI agents."
 >
   <!-- Hero Section -->
   <section class="section bg-gradient-to-br from-primary-50 via-white to-secondary-50">

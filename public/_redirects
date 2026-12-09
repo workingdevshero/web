@@ -45,6 +45,10 @@
 /working-devs-hero-origin/* /blog/working-devs-hero-origin 301
 /chatgpt-practice-makes-perfect/* /blog/chatgpt-practice-makes-perfect 301
 
+# Operations & AI Integration and Custom Automations merged into AI Automations
+/services/operations-ai /services/automations 301
+/services/custom-automations /services/automations 301
+
 # The Supermog case study moved to /portfolio/factory
 /portfolio/supermog /portfolio/factory 301
 

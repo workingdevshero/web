@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
@@ -32,5 +32,40 @@ describe('Full-Stack Development copy', () => {
   ])('%s offers API, MCP, and CLI design, not just APIs', (path) => {
     const page = readFileSync(repoFile(path), 'utf8');
     expect(page).toContain("'API, MCP, and CLI design and implementation'");
+  });
+});
+
+describe('service lineup', () => {
+  const lists = [
+    'src/pages/services/index.astro',
+    'src/components/home/ServicesPreview.astro',
+    'src/components/layout/Footer.astro',
+  ];
+
+  it.each(lists)('%s lists AI Automations, Full-Stack Development, Software Factory and Consulting in that order', (path) => {
+    const source = readFileSync(repoFile(path), 'utf8');
+    const hrefs = [...source.matchAll(/href: '(\/services\/[^']+)'/g)].map((m) => m[1]);
+    expect(hrefs).toEqual(['/services/automations', '/services/full-stack', '/services/software-factory', '/services/consulting']);
+  });
+
+  it.each(['operations-ai', 'custom-automations'])('merges /services/%s into /services/automations with a redirect', (slug) => {
+    expect(existsSync(repoFile(`src/pages/services/${slug}.astro`))).toBe(false);
+    expect(readFileSync(repoFile('public/_redirects'), 'utf8')).toContain(`/services/${slug} /services/automations 301`);
+  });
+
+  it.each([
+    'src/components/home/ProductSpotlight.astro',
+    'src/pages/portfolio/automate-it.astro',
+    'src/pages/contact.astro',
+  ])('%s no longer links the merged pages', (path) => {
+    const source = readFileSync(repoFile(path), 'utf8');
+    expect(source).not.toMatch(/operations-ai|custom-automations/);
+  });
+
+  it('gives the Software Factory a services page that links its case study', () => {
+    const page = readFileSync(repoFile('src/pages/services/software-factory.astro'), 'utf8');
+    expect(page).toContain('title="Software Factory"');
+    expect(page).toContain('href="/portfolio/factory"');
+    expect(existsSync(repoFile('public/images/blog/pironman-fleet.jpg'))).toBe(true);
   });
 });

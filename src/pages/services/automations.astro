@@ -1,0 +1,82 @@
+---
+import ServicePage from '@layouts/ServicePage.astro';
+
+const features = [
+  'A discovery session to find the repeat work worth automating',
+  'Social posts drafted in your brand voice',
+  'Reports, documents and spreadsheets written for you',
+  'Results delivered to Google Drive or Dropbox',
+  'Paper forms and photos read into your systems',
+  'Chatbot and virtual assistant development',
+  'Custom internal tools and dashboards',
+  'An approval step before anything is published or sent',
+  'Training and handoff for your team',
+];
+
+const benefits = [
+  {
+    title: 'You Keep the Final Say',
+    description: 'Every automation has a review step. An agent does the work, and nothing is published or sent until you approve it.',
+  },
+  {
+    title: 'Your Format, Your Folders',
+    description: 'Results arrive in the format your team already uses, in the place you already keep them. Olympia Fitness gets its workout plans in Dropbox, in its own format.',
+  },
+  {
+    title: 'Built on Our Own Product',
+    description: 'Your automations run on Automate It, the platform we build and run our own social accounts and podcasts on.',
+  },
+];
+---
+
+<ServicePage
+  title="AI Automations"
+  description="Hand your weekly busywork to AI agents and keep the final say. An agent drafts the post, the report or the document, you approve it, and it lands where it belongs."
+  icon="🤖"
+  features={features}
+  benefits={benefits}
+>
+  <!-- Examples -->
+  <section class="section bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-heading font-bold text-primary mb-8">
+        What We've Automated
+      </h2>
+      <div class="grid md:grid-cols-2 gap-8">
+        <a href="/portfolio/olympia-fitness" class="block p-6 rounded-xl border border-gray-100 hover:shadow-lg transition-shadow">
+          <h3 class="text-xl font-heading font-bold text-primary mb-3">Workout Plans, Written and Filed</h3>
+          <p class="text-gray-600">
+            An Automate It workspace writes Olympia Fitness's workout plans and delivers them to Dropbox. Olympia's app also reads years of paper test sheets from a photo, so trainers check the results instead of typing them in.
+          </p>
+        </a>
+        <a href="/portfolio/automate-it" class="block p-6 rounded-xl border border-gray-100 hover:shadow-lg transition-shadow">
+          <h3 class="text-xl font-heading font-bold text-primary mb-3">Our Own Social Accounts and Podcasts</h3>
+          <p class="text-gray-600">
+            Agents draft our posts, podcast episodes and their cover art in Automate It. We approve each one before it goes out.
+          </p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Powered by Automate It -->
+  <section class="section bg-gray-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="chip-brand mb-6">⚡ Powered by Automate It</span>
+      <h2 class="text-3xl font-heading font-bold text-primary mb-6">
+        Your Social Calendar, on Autopilot. No Slop Allowed.
+      </h2>
+      <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+        Automate It is our automation platform: describe what you want in plain English, AI agents draft it, and you approve with a swipe. We'll set it up, wire in your channels, and build the custom skills your business needs.
+      </p>
+      <a
+        href="https://automate.it.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-secondary font-semibold hover:underline underline-offset-4"
+      >
+        Explore Automate It →
+      </a>
+    </div>
+  </section>
+</ServicePage>

@@ -31,7 +31,7 @@ describe('navigation', () => {
 describe('contact form', () => {
   it('offers every service listed on the site', () => {
     const contact = repoFile('src/pages/contact.astro');
-    for (const value of ['full-stack', 'operations-ai', 'custom-automations', 'consulting', 'software-factory']) {
+    for (const value of ['automations', 'full-stack', 'software-factory', 'consulting']) {
       expect(contact).toContain(`<option value="${value}">`);
     }
   });
@@ -81,7 +81,7 @@ describe('Automate It case study', () => {
       repoFile('src/components/home/PortfolioPreview.astro'),
       repoFile('src/components/home/ProductSpotlight.astro'),
       repoFile('src/data/links.ts'),
-      repoFile('src/pages/services/custom-automations.astro'),
+      repoFile('src/pages/services/automations.astro'),
     ];
     for (const text of surfaces) {
       expect(text).toMatch(/your social calendar, on autopilot/i);
