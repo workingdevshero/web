@@ -81,7 +81,7 @@ Headings are left-aligned, in Title Case, and never gold except one phrase in th
 Patterns, as classes:
 
 - **`.bays`** (`ul` > `li` > `.bay`): three or four parallel items in columns divided by hairlines. Add `bays-3` for three and `bays-plain` for text only. Use it where an old page had a row of cards.
-- **`.rooms`** (`.rooms` > `.room`): cards behind one frame, divided by hairlines. Two columns; add `rooms-3` for three. A room stacks whatever you put in it and keeps its last child, the `.more` line or a button, at the bottom. For a picture, put a `<div class="room-art">` first in the room, holding a `LitWindow`. `room-art-phone` suits a phone screenshot; `room-art-scene` lets a scene fill the window.
+- **`.rooms`** (`.rooms` > `.room`): cards behind one frame, divided by hairlines. Two columns; add `rooms-3` for three. A room stacks whatever you put in it and keeps its last child, the `.more` line or a button, at the bottom. For a picture, put a `<div class="room-art">` first in the room, holding a `LitWindow`. `room-art-phone` suits a phone screenshot; `room-art-scene` lets a scene fill the window. For an app that also runs in a browser, add `room-art-duo` and put the desktop screenshot after the `LitWindow` as `<Image class="room-art-behind">`: it shows dimmed behind the phone, which stands to the right.
 - **`.panel`**: one raised panel with a plum gradient, for a feature that needs a box of its own. With a screenshot, use `ScreenPanel`.
 - **`.window-list`**: a list of short lines divided by hairlines, each marked with a gold window. Add `window-list-2` or `window-list-3` for columns, `window-list-plain` inside a card.
 - **`.text-link`**: a link that stands alone. **`.more`**: the gold "read more" line at the foot of a linked card.

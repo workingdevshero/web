@@ -99,6 +99,27 @@ describe('portfolio index', () => {
     expect(index).toMatch(/<div class:list=\{\['room-art'[^>]+>\s+<LitWindow\b/);
   });
 
+  it('shows the Olympia and Hey Bible phones over the same apps in a desktop browser, here and on the home page', () => {
+    const home = repoFile('src/components/home/PortfolioPreview.astro');
+    for (const source of [index, home]) {
+      expect(source).toMatch(/art: screens\.olympiaSignIn,\n    (?:frame: 'phone'|phone: true),\n    behind: screens\.olympiaWeb,/);
+      expect(source).toMatch(/art: screens\.heyBibleAudiobook,\n    (?:frame: 'phone'|phone: true),\n    behind: screens\.heyBibleWeb,/);
+      expect(source).toMatch(/'room-art-duo'\]\}>/);
+      expect(source).toMatch(/<Image class="room-art-behind" src=\{(?:project\.)?behind\.src\} alt=\{(?:project\.)?behind\.alt\}/);
+    }
+    const css = repoFile('src/styles/global.css');
+    const behind = css.match(/\.room-art-duo > \.room-art-behind \{[^}]+\}/)![0];
+    expect(Number(behind.match(/opacity: ([\d.]+);/)![1])).toBeLessThanOrEqual(0.5);
+    // The phone stays above the desktop screen: the picture behind comes later in the markup.
+    expect(css).toMatch(/\.room-art-duo > \.lit-window \{\s+position: relative;\s+z-index: 1;/);
+  });
+
+  it('shows the finished Revit model on the MCP Servers for Revit card, not a scene', () => {
+    const card = cards.find((match) => match[1] === '/portfolio/mcp-servers-for-revit');
+    expect(card?.[2]).toBe('screens.revitDataCenter');
+    expect(card?.[3]).toBeUndefined();
+  });
+
   it('shows the pictures the home page shows for the same projects', () => {
     const home = repoFile('src/components/home/PortfolioPreview.astro');
     const featured = [...home.matchAll(/^    href: '([^']+)',\n    art: ([\w.]+),\n    phone: (true|false),/gm)];

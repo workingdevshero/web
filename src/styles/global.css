@@ -521,6 +521,37 @@
     border-radius: 20px 20px 0 0;
   }
 
+  /* An app that also runs in a browser: its desktop screen, dimmed, behind the phone */
+  .room-art-duo {
+    position: relative;
+  }
+
+  /* Wider than the window and hung from its right edge, so the middle of the desktop screen sits left of the phone */
+  .room-art-duo > .room-art-behind {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 120%;
+    max-width: none;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    opacity: 0.4;
+  }
+
+  /* A narrow window leaves less room beside the phone */
+  @media (max-width: 799px) {
+    .room-art-duo > .room-art-behind {
+      width: 138%;
+    }
+  }
+
+  /* The phone stands to the right, above the desktop screen, so the middle of that screen shows beside it */
+  .room-art-duo > .lit-window {
+    position: relative;
+    z-index: 1;
+    margin-inline: auto 10%;
+  }
+
   /* A scene fills the window edge to edge */
   .room-art-scene {
     padding: 0;

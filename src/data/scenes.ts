@@ -50,7 +50,7 @@ export const scenes = {
   },
   keyboard: {
     src: keyboard,
-    alt: 'The Hero typing on a gold laptop at an arched window under a full moon, with Claudius the lobster on the sill beside him',
+    alt: 'The Hero, seen from behind, typing at a glowing laptop by an arched window under a full moon, with Claudius the lobster on the sill beside him',
   },
   waiting: {
     src: waiting,

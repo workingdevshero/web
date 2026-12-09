@@ -4,6 +4,8 @@ import PageHero from '@components/layout/PageHero.astro';
 import SceneBand from '@components/layout/SceneBand.astro';
 import Arrow from '@components/ui/Arrow.astro';
 import Button from '@components/ui/Button.astro';
+import LitWindow from '@components/ui/LitWindow.astro';
+import PostMedia from '@components/blog/PostMedia.astro';
 import BuiltWith from '@components/portfolio/BuiltWith.astro';
 import CaseSection from '@components/portfolio/CaseSection.astro';
 import { scenes } from '@/data/scenes';
@@ -18,7 +20,6 @@ import { scenes } from '@/data/scenes';
     crumbs={[{ label: 'Portfolio', href: '/portfolio' }, { label: 'MCP Servers for Revit' }]}
     title="MCP Servers for Revit"
     lede="Enabling AI assistants to build and modify Revit models through natural language—helping Sparx Fire prototype smart fire suppression systems in minutes instead of hours."
-    scene={scenes.cityLights}
   >
     <ul slot="actions" class="tags w-full">
       <li>Open Source</li>
@@ -26,6 +27,19 @@ import { scenes } from '@/data/scenes';
       <li>Revit</li>
       <li>BIM</li>
     </ul>
+    <!-- The recording is cut to Revit's drawing area and sped up; scripts/build-revit-timelapse.mjs rebuilds it. -->
+    <div slot="media">
+      <LitWindow tone="lit" ratio="16 / 9">
+        <PostMedia
+          video="/videos/revit-data-center.mp4"
+          image="/images/portfolio/mcp-servers-for-revit/data-center.webp"
+          alt="Revit's 3D view as a data center appears piece by piece: walls, rooms, doors and rows of server racks"
+        />
+      </LitWindow>
+      <p class="mt-3 text-sm text-muted">
+        An AI assistant builds a data center in Revit. About four minutes of work, shown in 25 seconds.
+      </p>
+    </div>
   </PageHero>
 
   <!-- Overview Section -->

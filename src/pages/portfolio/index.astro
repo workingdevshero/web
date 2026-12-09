@@ -4,6 +4,7 @@ import PageHero from '@components/layout/PageHero.astro';
 import SceneBand from '@components/layout/SceneBand.astro';
 import Arrow from '@components/ui/Arrow.astro';
 import Button from '@components/ui/Button.astro';
+import { Image } from 'astro:assets';
 import LitWindow from '@components/ui/LitWindow.astro';
 import { scenes, type Scene } from '@/data/scenes';
 import { screens, supermogActivity, type PublicScreen, type Screen } from '@/data/screens';
@@ -25,6 +26,10 @@ interface Project {
    * screenshot that is dark already, and `scene` fills the window edge to edge.
    */
   frame?: 'phone' | 'dark' | 'scene';
+  /** The same app in a desktop browser, shown dimmed behind its phone screenshot. */
+  behind?: Screen;
+  /** Which part of the picture to keep when the window crops it. */
+  position?: string;
 }
 
 const projects: Project[] = [
@@ -49,14 +54,16 @@ const projects: Project[] = [
     href: '/portfolio/olympia-fitness',
     art: screens.olympiaSignIn,
     frame: 'phone',
+    behind: screens.olympiaWeb,
   },
   {
     title: 'Hey Bible',
     description: 'An AI-powered Bible companion. Find a verse, ask about it, and turn it into art to share.',
     tags: ['Mobile App', 'iOS', 'Android', 'Capacitor'],
     href: '/portfolio/hey-bible',
-    art: screens.heyBibleFeed,
+    art: screens.heyBibleAudiobook,
     frame: 'phone',
+    behind: screens.heyBibleWeb,
   },
   {
     title: 'WDH.sh',
@@ -100,8 +107,8 @@ const projects: Project[] = [
     description: 'Enhanced an open-source project connecting AI assistants to Revit, enabling natural language building design for smart fire suppression prototyping.',
     tags: ['Open Source', 'MCP', 'Revit', 'BIM'],
     href: '/portfolio/mcp-servers-for-revit',
-    art: scenes.cityLights,
-    frame: 'scene',
+    art: screens.revitDataCenter,
+    position: 'center 42%',
   },
 ];
 
@@ -129,9 +136,9 @@ const artSizes = {
   <section class="section">
     <div class="wrap">
       <div class="rooms">
-        {projects.map(({ title, description, tags, href, art, frame }) => (
+        {projects.map(({ title, description, tags, href, art, frame, behind, position }) => (
           <a href={href} class="room group">
-            <div class:list={['room-art', frame === 'phone' && 'room-art-phone', frame === 'scene' && 'room-art-scene']}>
+            <div class:list={['room-art', frame === 'phone' && 'room-art-phone', frame === 'scene' && 'room-art-scene', behind && 'room-art-duo']}>
               <LitWindow
                 tone={frame === 'dark' || frame === 'scene' ? 'dim' : 'lit'}
                 src={art.src}
@@ -139,7 +146,11 @@ const artSizes = {
                 width={'width' in art ? art.width : undefined}
                 height={'height' in art ? art.height : undefined}
                 sizes={artSizes[frame === 'phone' || frame === 'scene' ? frame : 'screen']}
+                position={position}
               />
+              {behind && (
+                <Image class="room-art-behind" src={behind.src} alt={behind.alt} widths={[480, 800, 1200]} sizes={artSizes.scene} loading="lazy" />
+              )}
             </div>
             <ul class="tags">
               {tags.map((tag) => <li>{tag}</li>)}

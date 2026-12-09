@@ -3,9 +3,11 @@ import Arrow from '@components/ui/Arrow.astro';
 import Button from '@components/ui/Button.astro';
 import LitWindow from '@components/ui/LitWindow.astro';
 import SectionHeading from '@components/ui/SectionHeading.astro';
+import { Image } from 'astro:assets';
 import { screens, supermogActivity } from '@/data/screens';
 
-// `art` is the screenshot in the window at the top of each card; `phone` stands a phone screen in the middle of it.
+// `art` is the screenshot in the window at the top of each card; `phone` stands a phone screen in the middle of it,
+// and `behind` is the same app in a desktop browser, dimmed behind the phone.
 const projects = [
   {
     title: 'Automate It',
@@ -30,14 +32,16 @@ const projects = [
     href: '/portfolio/olympia-fitness',
     art: screens.olympiaSignIn,
     phone: true,
+    behind: screens.olympiaWeb,
   },
   {
     title: 'Hey Bible',
     description: 'An AI-powered Bible companion. Find a verse, ask about it, and turn it into art to share.',
     tags: ['Mobile App', 'iOS', 'Android', 'Capacitor'],
     href: '/portfolio/hey-bible',
-    art: screens.heyBibleFeed,
+    art: screens.heyBibleAudiobook,
     phone: true,
+    behind: screens.heyBibleWeb,
   },
 ];
 ---
@@ -53,7 +57,7 @@ const projects = [
     <div class="rooms">
       {projects.map((project) => (
         <a href={project.href} class="room">
-          <div class:list={['room-art', project.phone && 'room-art-phone']}>
+          <div class:list={['room-art', project.phone && 'room-art-phone', 'behind' in project && 'room-art-duo']}>
             <LitWindow
               tone="lit"
               src={project.art.src}
@@ -62,6 +66,9 @@ const projects = [
               height={'height' in project.art ? project.art.height : undefined}
               sizes={project.phone ? '180px' : '(min-width: 800px) 560px, 100vw'}
             />
+            {'behind' in project && (
+              <Image class="room-art-behind" src={project.behind.src} alt={project.behind.alt} widths={[480, 800, 1200]} sizes="(min-width: 800px) 50vw, 100vw" loading="lazy" />
+            )}
           </div>
           <ul class="tags">
             {project.tags.map((tag) => (
