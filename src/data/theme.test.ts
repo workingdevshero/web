@@ -159,6 +159,24 @@ describe('shared components', () => {
     expect(navigation.match(/href="\/contact"/g)).toHaveLength(2);
   });
 
+  it('can keep the foot of a SceneBand picture clear of the footer skyline', () => {
+    const band = read('src/components/layout/SceneBand.astro');
+    expect(band).toContain('clearSkyline?: boolean');
+    expect(band).toContain("{ 'scene-band-clear': clearSkyline }");
+    // The picture ends where the skyline starts, and the band is tall enough for all of it.
+    expect(band).toContain('height: calc(100% - var(--skyline-h))');
+    expect(band).toContain('min-height: calc(62vw * 9 / 16 + var(--skyline-h))');
+    expect(read('src/styles/global.css')).toContain('section.scene-band.scene-band-flush.scene-band-clear .scene-band-art');
+  });
+
+  // The coffee mug sits at the foot of the scene, where the skyline would hide it (#68).
+  it.each(['src/components/home/NewsletterCTA.astro', 'src/pages/newsletter.astro'])(
+    '%s keeps the coffee mug clear of the skyline',
+    (path) => {
+      expect(read(path)).toMatch(/<SceneBand scene=\{scenes\.coffee\}[^>]*\bclearSkyline\b/);
+    },
+  );
+
   it('has one name for each button, with the old aliases and light-page classes removed', () => {
     const button = read('src/components/ui/Button.astro');
     expect(button).toContain("variant?: 'primary' | 'secondary' | 'ghost'");
@@ -266,7 +284,7 @@ describe('home page', () => {
 
   it('shows the newsletter with the coffee scene, not the old mascot', () => {
     const newsletter = home('NewsletterCTA');
-    expect(newsletter).toContain('<SceneBand scene={scenes.coffee}>');
+    expect(newsletter).toMatch(/<SceneBand scene=\{scenes\.coffee\}[^>]*>/);
     expect(newsletter).not.toContain('hero-mascot');
     expect(newsletter).toContain('https://subscribe-forms.beehiiv.com/dbb5bf8a-5bf4-4e92-a1da-8db4384e52ff');
   });

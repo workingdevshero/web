@@ -15,13 +15,20 @@ interface Props {
   scene: Scene;
   /** Which part of the scene to keep, as a CSS object-position. */
   scenePosition?: string;
+  /**
+   * Keep the foot of the picture clear of the footer's skyline on a wide
+   * screen, for a scene whose subject sits near the bottom of the frame (the
+   * coffee mug). The band grows tall enough to show the whole picture above
+   * the buildings, and the picture fades out where they start.
+   */
+  clearSkyline?: boolean;
   class?: string;
 }
 
-const { scene, scenePosition = 'center', class: className } = Astro.props;
+const { scene, scenePosition = 'center', clearSkyline = false, class: className } = Astro.props;
 ---
 
-<section class:list={['scene-band tuck-skyline', className]}>
+<section class:list={['scene-band tuck-skyline', { 'scene-band-clear': clearSkyline }, className]}>
   <Image
     class="scene-band-art"
     src={scene.src}
@@ -81,6 +88,23 @@ const { scene, scenePosition = 'center', class: className } = Astro.props;
       aspect-ratio: auto;
       -webkit-mask-image: linear-gradient(90deg, transparent 10%, #000 62%);
       mask-image: linear-gradient(90deg, transparent 10%, #000 62%);
+    }
+
+    /*
+     * The picture stops where the skyline starts, and the band is at least as
+     * tall as the picture drawn at its full width (16:9) plus the skyline, so
+     * a wide screen crops only its sides and never its foot.
+     */
+    .scene-band-clear {
+      min-height: calc(62vw * 9 / 16 + var(--skyline-h));
+    }
+
+    .scene-band-clear :global(.scene-band-art) {
+      height: calc(100% - var(--skyline-h));
+      -webkit-mask-image: linear-gradient(90deg, transparent 10%, #000 62%), linear-gradient(#000 90%, transparent);
+      mask-image: linear-gradient(90deg, transparent 10%, #000 62%), linear-gradient(#000 90%, transparent);
+      -webkit-mask-composite: source-in;
+      mask-composite: intersect;
     }
 
     .scene-band-inner {
