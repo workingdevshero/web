@@ -1,0 +1,73 @@
+---
+title: "Why We Rebuilt Our Site for Business Owners and AI Search"
+description: "Our site spoke to developers, looked like two different sites, and told AI search almost nothing about what we sell. Here is why we changed the offering, the words, the look and the contact form."
+pubDate: 2026-12-09T12:00:00-05:00
+author: "bobbyg603"
+heroImage: "/images/blog/midnight-rooftop-site-refresh.jpg"
+heroVideo: "/videos/midnight-rooftop-site-refresh-loop.mp4"
+categories: ["AI", "Software"]
+tags: ["design", "astro", "tailwind", "seo", "llms-txt", "json-ld", "posthog", "claude", "supermog", "heroic-lofi"]
+draft: true
+---
+
+Scroll our [home page](/) and the night keeps going. The rooftop sky from the animated hero now runs through every page of this site.
+
+We rebuilt the site because the business had changed and the site had not. The old pages were written for software developers, and the home page still offered "intelligent software solutions" to "startups and enterprises". Meanwhile AI agents had made us useful to a different reader: the person who runs a business and has no time for the work their team repeats every week. We had already done that work for a gym and for our own social accounts, and nothing on the site said so.
+
+Reading the site as that person would, we found more to fix. Two service pages described the same service. The page under the hero looked like a different site from the hero. An AI assistant asked about us had almost nothing to go on, and a visitor who wrote to us left no trace of how they got there.
+
+Claude agents did the building: one on the copy, one on three theme prototypes, one on search and analytics, and four on restyling the pages. We made the decisions, and this post is about why we made each one.
+
+Here is the old home page, with the night ending under the hero:
+
+![The old home page: the night rooftop hero ends in a wave, and below it sit four pale service cards with emoji icons and a purple-to-pink Automate It band.](/images/blog/midnight-rooftop-site-refresh/before-home.webp)
+
+## Two of Our Four Services Were the Same Service 🧭
+
+The old lineup was Full-Stack Development, Operations & AI Integration, Custom Automations and Consulting. The two in the middle both put AI agents to work on a job a team repeats, so a visitor had to work out which page applied to them before they could ask us anything. The contact form also offered a fifth service, Software Factory, that had no page.
+
+![The old services page, with Operations & AI Integration and Custom Automations as separate cards beside Full-Stack Development and Consulting.](/images/blog/midnight-rooftop-site-refresh/before-services.webp)
+
+We merged the two into [AI Automations](/services/automations) and gave [Software Factory](/services/factory) a page. The lineup is now [Full-Stack Development](/services/full-stack), AI Automations, Software Factory and [Consulting](/services/consulting), one page each, and the old addresses redirect.
+
+![The new services page on a dark plum ground: Full-Stack Development, AI Automations, Software Factory and Consulting, each under its own night scene.](/images/blog/midnight-rooftop-site-refresh/after-services.webp)
+
+## A List of Deliverables Promised the Wrong Thing 📝
+
+Our first draft of the AI Automations page listed what a client would get: a discovery session, chatbots, dashboards, training and a handoff. We cut the list, because every automation we build is scoped to one business. A fixed list promises some readers work they do not need and tells others their job is not on the menu.
+
+What a reader needs from that page is to recognize their own work in it. The page now says what counts as an automation, from a daily social media post to a custom data pipeline, and shows what we have automated for others. For [Olympia Fitness](/portfolio/olympia-fitness), a pipeline starts with a client's workout needs and ends with a completed exercise program in Olympia's Dropbox, in Olympia's own format.
+
+We rewrote the case study cards for the same reason. The Olympia card used to list what trainers can do in the app. It now starts where Olympia started, with trainers assessing athletes with pen and paper on clipboards, and says what changed for them.
+
+## The Hero Looked Like Us and the Rest of the Page Looked Like a Template 🌙
+
+The animated hero is drawn in the style of our [Heroic Lofi album](/blog/heroic-lofi-vibe-coding): a night rooftop, a cream moon, gold light in the windows. One scroll down, the old page turned white, with lavender cards, emoji icons and a pink gradient band. The two halves did not look like one company.
+
+We wanted one look on every page, and we wanted to choose it by looking. We asked for three themes as working prototypes, a home page and a service page each, at desktop and phone widths: Midnight Rooftop, Comic Issue and Lofi Dusk. Claude recommended Lofi Dusk. We clicked through all three and picked Midnight Rooftop, which keeps the whole site inside the hero's night: plum grounds, cream type, a skyline where the old site had a wave, and gold only where a window would be lit.
+
+![The new home page: the night rooftop hero runs into a skyline and a dark How We Can Help section, with one scene for each of the four services.](/images/blog/midnight-rooftop-site-refresh/after-home.webp)
+
+The art already existed. The album left us twenty scenes in one style, and each service now has one. Most of the scenes are 1280 pixels wide, which looked soft across a full-width section. Our image generator has no upscaler, and its edit tool redraws a picture when we wanted these exact drawings, so we doubled each scene with [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN), an open-source upscaler with a model made for anime-style art. Here is the same corner of one scene, stretched by the browser on the left and upscaled on the right:
+
+![A close crop of Claudius the lobster beside a server rack, shown twice: blurry when the original is stretched to double size, and with crisp outlines after upscaling with Real-ESRGAN.](/images/blog/midnight-rooftop-site-refresh/upscale-compare.webp)
+
+## People Ask an AI Who to Hire, and It Knew Almost Nothing About Us 🔎
+
+We want to be found when someone asks an AI assistant who can automate their business. On December 9 we searched the web for our own name, and none of the results were ours. A search for an AI automation agency for small businesses in Rhode Island returned a directory, a list article and dozens of near-identical town pages from one vendor. Plenty of companies sell this work, and we were not among the ones that came back.
+
+Crawlers could already reach every page. What they found told them little: our [`llms.txt`](/llms.txt) listed blog posts first and put the services under "Optional", and the structured data on each page described the page and said nothing about where the company is or what it sells. Now `llms.txt` opens with how to reach us and what we offer, every service page describes its service in a form a machine can read, and the company record says we are in Cranston, Rhode Island.
+
+We have no ranking change to report. These changes went live with this post, and search results follow slowly. Two jobs remain that no markup can do: verifying the site with Google Search Console and Bing Webmaster Tools, and earning listings and reviews on the sites those searches already return.
+
+## We Could Not See Where a Message Came From 📬
+
+The contact form was a plain HTML form, and our analytics counted page views. We could see that someone read a service page. We could not see whether they reached the form, which button sent them there, or which service they asked about, so we could not tell which pages were doing their job.
+
+The form now confirms on the page that the message arrived. Our analytics record which contact link was clicked, where on the page it sat, and which service the visitor chose. Nothing the visitor typed is recorded.
+
+## Copy It With Your Agent 🤖
+
+This site's source is public, so your agent can read how each part works. [One list of services](https://github.com/workingdevshero/web/blob/main/src/data/services.ts) feeds the pages, the contact form, `llms.txt` and the structured data. [`structured-data.ts`](https://github.com/workingdevshero/web/blob/main/src/lib/structured-data.ts) builds the company and service records, [`contact-form.ts`](https://github.com/workingdevshero/web/blob/main/src/lib/contact-form.ts) and [`analytics.ts`](https://github.com/workingdevshero/web/blob/main/src/lib/analytics.ts) handle the form and its events, and [`docs/theme.md`](https://github.com/workingdevshero/web/blob/main/docs/theme.md) describes the theme.
+
+If your site still describes the business you used to be, [tell us about it](/contact).
