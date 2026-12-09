@@ -148,9 +148,10 @@ const portraitSizes = '(min-width: 1100px) 15rem, (min-width: 640px) 42vw, 7rem'
 </BaseLayout>
 
 <style>
-  /* Phones: a thumbnail beside the name and role, with the bio under both */
+  /* Phones: a thumbnail beside the name and role, with the bio under both. A .room stacks; this one is a grid. */
   .squad-member {
     --room-pad: 1.5rem;
+    display: grid;
     grid-template-columns: 7rem 1fr;
     grid-template-rows: auto auto auto 1fr;
     gap: 0.6rem 1.1rem;
@@ -212,9 +213,10 @@ const portraitSizes = '(min-width: 1100px) 15rem, (min-width: 640px) 42vw, 7rem'
     transform: rotate(-45deg);
   }
 
+  /* The heading and its line stay together at the foot of the cell */
   .squad-intro {
+    display: grid;
     align-content: end;
-    grid-template-rows: none;
     background: linear-gradient(155deg, var(--night-2), var(--night-1) 55%);
   }
 

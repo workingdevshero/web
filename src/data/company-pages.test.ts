@@ -123,6 +123,12 @@ describe('team page', () => {
     expect(team).not.toMatch(/<Image\b|<img\b/);
   });
 
+  it('lays each card out as a grid of its own, since a .room only stacks', () => {
+    // On a phone the portrait sits beside the name; without this the card falls back to .room's column.
+    expect(team).toMatch(/\.squad-member \{[^}]*display: grid;[^}]*grid-template-columns: 7rem 1fr;/);
+    expect(team).toMatch(/\.squad-intro \{[^}]*display: grid;[^}]*align-content: end;/);
+  });
+
   it('keeps the agents under their own heading inside that grid', () => {
     expect(team).toMatch(/<div class="room squad-intro">\s*<h2 class="title-card">The Agents<\/h2>/);
     expect(team).toContain("heading: 'h2' as const");
@@ -143,6 +149,23 @@ describe('team page', () => {
   });
 });
 
+describe('team share card', () => {
+  const card = read('scripts/og-card-team.html');
+  const cardPortraits = [...card.matchAll(/<img src="\.\.\/src\/assets\/images\/team\/([^"]+)"/g)].map((match) => match[1]);
+  const pagePortraits = [...source.team.matchAll(/from '@assets\/images\/team\/([^']+)'/g)].map((match) => match[1]);
+
+  it('shows the same six portraits as the page, in the same order', () => {
+    expect(cardPortraits).toHaveLength(6);
+    expect(cardPortraits).toEqual(pagePortraits);
+  });
+
+  it('is the 1200 by 630 image the team page shares', async () => {
+    expect(source.team).toContain('image="/og-team.png"');
+    const { width, height } = await sharp(repoPath('public/og-team.png')).metadata();
+    expect([width, height]).toEqual([1200, 630]);
+  });
+});
+
 describe('about and newsletter art', () => {
   it('shows scenes where the old mascot and newsletter illustration were', () => {
     expect(source.about).not.toMatch(/hero-mascot|<Image\b|<img\b/);
@@ -151,13 +174,18 @@ describe('about and newsletter art', () => {
     expect(source.newsletter).toContain('<SceneBand scene={scenes.coffee}');
   });
 
-  it('no longer ships the off-brand newsletter illustration', () => {
+  it('no longer ships the old mascot or the off-brand newsletter illustration', () => {
+    expect(existsSync(repoPath('src/assets/images/hero-mascot.png'))).toBe(false);
     expect(existsSync(repoPath('public/images/pages/newsletter.png'))).toBe(false);
   });
 
   it('keeps the Beehiiv form on the newsletter page, framed as a lit window', () => {
     expect(source.newsletter).toContain('src="https://subscribe-forms.beehiiv.com/dbb5bf8a-5bf4-4e92-a1da-8db4384e52ff"');
     expect(source.newsletter).toMatch(/<div class="lit-window lit-window-lit lit-window-sm">\s*<iframe/);
+  });
+
+  it('names the form for a screen reader, which cannot see into the frame', () => {
+    expect(source.newsletter).toMatch(/<iframe[^>]*\stitle="Newsletter sign-up form"/);
   });
 });
 
