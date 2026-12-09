@@ -20,6 +20,11 @@ import revitDataCenter from '../assets/images/screens/revit-data-center.webp';
 export interface Screen {
   src: ImageMetadata;
   alt: string;
+  /**
+   * For a desktop screen shown behind a phone. 'whole' keeps the screen's full width in view,
+   * for a list or table whose content sits at both edges; the default shows its middle.
+   */
+  fit?: 'whole';
 }
 
 export const screens = {
@@ -37,7 +42,8 @@ export const screens = {
   },
   olympiaWeb: {
     src: olympiaWeb,
-    alt: "The Olympia Fitness app's sign-in page in a desktop browser",
+    alt: "The Olympia Fitness leaderboard in a desktop browser, with sample athletes ranked on one test",
+    fit: 'whole' as const,
   },
   heyBibleAudiobook: {
     src: heyBibleAudiobook,

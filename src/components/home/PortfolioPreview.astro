@@ -67,7 +67,7 @@ const projects = [
               sizes={project.phone ? '180px' : '(min-width: 800px) 560px, 100vw'}
             />
             {'behind' in project && (
-              <Image class="room-art-behind" src={project.behind.src} alt={project.behind.alt} widths={[480, 800, 1200]} sizes="(min-width: 800px) 50vw, 100vw" loading="lazy" />
+              <Image class="room-art-behind" src={project.behind.src} alt={project.behind.alt} data-fit={'fit' in project.behind ? project.behind.fit : undefined} widths={[480, 800, 1200]} sizes="(min-width: 800px) 50vw, 100vw" loading="lazy" />
             )}
           </div>
           <ul class="tags">

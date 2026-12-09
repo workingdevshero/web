@@ -149,7 +149,7 @@ const artSizes = {
                 position={position}
               />
               {behind && (
-                <Image class="room-art-behind" src={behind.src} alt={behind.alt} widths={[480, 800, 1200]} sizes={artSizes.scene} loading="lazy" />
+                <Image class="room-art-behind" src={behind.src} alt={behind.alt} data-fit={behind.fit} widths={[480, 800, 1200]} sizes={artSizes.scene} loading="lazy" />
               )}
             </div>
             <ul class="tags">

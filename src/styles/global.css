@@ -545,6 +545,11 @@
     }
   }
 
+  /* A list with names at one edge and scores at the other shows whole, at every width, so both stay in view around the phone */
+  .room-art-duo > .room-art-behind[data-fit='whole'] {
+    width: 100%;
+  }
+
   /* The phone stands to the right, above the desktop screen, so the middle of that screen shows beside it */
   .room-art-duo > .lit-window {
     position: relative;

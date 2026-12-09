@@ -107,6 +107,13 @@ describe('portfolio index', () => {
       expect(source).toMatch(/'room-art-duo'\]\}>/);
       expect(source).toMatch(/<Image class="room-art-behind" src=\{(?:project\.)?behind\.src\} alt=\{(?:project\.)?behind\.alt\}/);
     }
+    // Behind the Olympia phone is the app itself, not its sign-in page. A leaderboard has names at one edge
+    // and scores at the other, so it shows at its full width.
+    expect(repoFile('src/data/screens.ts')).toMatch(/olympiaWeb: \{\n    src: olympiaWeb,\n    alt: "[^"]*leaderboard[^"]*sample athletes[^"]*",\n    fit: 'whole' as const,/);
+    for (const source of [index, home]) {
+      expect(source).toMatch(/class="room-art-behind"[^>]* data-fit=\{/);
+    }
+    expect(repoFile('src/styles/global.css')).toMatch(/\.room-art-duo > \.room-art-behind\[data-fit='whole'\] \{\s+width: 100%;/);
     const css = repoFile('src/styles/global.css');
     const behind = css.match(/\.room-art-duo > \.room-art-behind \{[^}]+\}/)![0];
     expect(Number(behind.match(/opacity: ([\d.]+);/)![1])).toBeLessThanOrEqual(0.5);
