@@ -145,3 +145,36 @@ describe('service pages', () => {
     expect(layout).not.toContain('title.toLowerCase()');
   });
 });
+
+describe('AI Automations copy', () => {
+  const page = readFileSync(repoFile('src/pages/services/automations.astro'), 'utf8');
+
+  it('says an automation ranges from a daily social media post to a custom data pipeline', () => {
+    expect(page).toContain('daily social media post');
+    expect(page).toContain('custom data pipeline');
+    for (const path of ['src/pages/services/index.astro', 'src/data/services.ts']) {
+      const card = readFileSync(repoFile(path), 'utf8');
+      expect(card).toContain('daily social media post');
+      expect(card).toContain('custom data pipeline');
+    }
+  });
+
+  it("tells Olympia's pipeline from a client's needs to a program in Dropbox", () => {
+    expect(page).toContain("starts with a client's workout needs");
+    expect(page).toContain("published to Olympia's Dropbox");
+  });
+
+  it('describes what qualifies and what we have automated, not a list of deliverables', () => {
+    expect(page).toContain('featuresTitle="What Can Be Automated"');
+    expect(page).toContain('examplesTitle="What We\'ve Automated"');
+    for (const promise of ['discovery session', 'Training and handoff', "We'll set it up", 'Chatbot']) {
+      expect(page).not.toContain(promise);
+    }
+  });
+
+  it('keeps the default section headings for the other service pages', () => {
+    const layout = readFileSync(repoFile('src/layouts/ServicePage.astro'), 'utf8');
+    expect(layout).toContain(`featuresTitle = "What's Included"`);
+    expect(layout).toContain("examplesTitle = 'Case Studies'");
+  });
+});

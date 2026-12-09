@@ -10,12 +10,26 @@ interface Props {
   icon: string;
   heroImage?: string;
   features: string[];
+  /** Heading over the features list. */
+  featuresTitle?: string;
   benefits: { title: string; description: string }[];
   /** Case studies that show this service in use. */
   examples?: { title: string; description: string; href: string }[];
+  /** Heading over the examples. */
+  examplesTitle?: string;
 }
 
-const { title, description, icon, heroImage, features, benefits, examples = [] } = Astro.props;
+const {
+  title,
+  description,
+  icon,
+  heroImage,
+  features,
+  featuresTitle = "What's Included",
+  benefits,
+  examples = [],
+  examplesTitle = 'Case Studies',
+} = Astro.props;
 
 // A service page has to be in the lineup, under the same name, or llms.txt and the JSON-LD would leave it out.
 const service = serviceForPath(Astro.url.pathname);
@@ -58,7 +72,7 @@ if (service?.name !== title) {
   <section class="section bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 class="text-3xl font-heading font-bold text-primary mb-8">
-        What's Included
+        {featuresTitle}
       </h2>
       <div class="grid md:grid-cols-2 gap-6">
         {features.map((feature) => (
@@ -99,7 +113,7 @@ if (service?.name !== title) {
     <section class="section bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 class="text-3xl font-heading font-bold text-primary mb-8">
-          Case Studies
+          {examplesTitle}
         </h2>
         <div class="grid md:grid-cols-2 gap-8">
           {examples.map((example) => (

@@ -22,7 +22,7 @@ export const services = [
     name: 'AI Automations',
     path: '/services/automations/',
     icon: '🤖',
-    summary: 'Hand your weekly busywork to AI agents. They draft the posts, reports and documents, and you approve each one.',
+    summary: 'AI agents run the jobs your team repeats, from a daily social media post to a custom data pipeline. You approve the result before it goes out.',
   },
   {
     slug: 'full-stack',
