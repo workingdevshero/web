@@ -18,16 +18,16 @@ export interface Service {
 
 export const services = [
   {
-    slug: 'automations',
-    name: 'AI Automations',
-    path: '/services/automations/',
-    summary: 'AI agents run the jobs your team repeats, from a daily social media post to a custom data pipeline. You approve the result before it goes out.',
-  },
-  {
     slug: 'full-stack',
     name: 'Full-Stack Development',
     path: '/services/full-stack/',
     summary: 'End-to-end web, mobile, and desktop application development for your business and your customers.',
+  },
+  {
+    slug: 'automations',
+    name: 'AI Automations',
+    path: '/services/automations/',
+    summary: 'AI agents run the jobs your team repeats, from a daily social media post to a custom data pipeline. You approve the result before it goes out.',
   },
   {
     slug: 'factory',

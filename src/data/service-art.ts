@@ -17,13 +17,13 @@ export interface ServiceArt {
 }
 
 export const serviceArt: Record<ServiceSlug, ServiceArt> = {
-  automations: {
-    scene: scenes.onCall,
-    position: '78% 50%',
-  },
   'full-stack': {
     scene: scenes.cityLights,
     position: '58% 40%',
+  },
+  automations: {
+    scene: scenes.onCall,
+    position: '78% 50%',
   },
   factory: {
     scene: scenes.lair,
