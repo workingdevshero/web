@@ -14,11 +14,11 @@
  * the card's HTML is screenshotted with a transparent background and laid
  * over the loop, which is fitted to `window`.
  *
- * Requires ffmpeg on PATH. A post with a card also needs Chrome; set CHROME
- * to override the browser path.
+ * Requires ffmpeg and ffprobe on PATH. A post with a card also needs Chrome;
+ * the default path is macOS's, so set CHROME to the browser binary elsewhere.
  */
 import { execFile, spawn } from 'node:child_process';
-import { mkdir, stat } from 'node:fs/promises';
+import { access, mkdir, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
@@ -110,6 +110,14 @@ async function buildCard({ source, video, image, card, size, window }) {
 const only = process.argv[2];
 const posts = POSTS.filter((post) => !only || post.video.includes(only));
 if (posts.length === 0) throw new Error(`no post video matches "${only}"`);
+
+// Check for Chrome before any output is overwritten, not when the card post is reached.
+// A bare command name (CHROME=chromium) is left for spawn to find on PATH.
+if (posts.some((post) => post.card) && CHROME.includes('/')) {
+  await access(CHROME).catch(() => {
+    throw new Error(`Chrome not found at "${CHROME}". Set CHROME to the browser binary.`);
+  });
+}
 
 for (const post of posts) {
   await (post.card ? buildCard(post) : buildLoop(post));
