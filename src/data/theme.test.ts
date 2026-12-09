@@ -20,15 +20,13 @@ function astroFiles(folder: string): string[] {
  * Component folders that are on the Midnight Rooftop theme. Add a folder here
  * when you restyle the components in it.
  */
-const THEMED_COMPONENTS = ['src/components/ui', 'src/components/layout'];
+const THEMED_COMPONENTS = ['src/components/ui', 'src/components/layout', 'src/components/blog', 'src/components/links'];
 
 /**
  * Pages and layouts that are neither restyled nor marked legacy-light yet.
  * Take a file off this list when you restyle it; the list should end up empty.
  */
 const PENDING = [
-  // Has a dark page of its own (chrome="none"), in the old palette.
-  'src/pages/links.astro',
   'src/layouts/ServicePage.astro',
   'src/pages/services/index.astro',
   'src/pages/services/automations.astro',

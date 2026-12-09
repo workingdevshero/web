@@ -3,15 +3,20 @@
  * A post's image, in its header or on a card, or its looping heroVideo when it has one. The video
  * starts on heroImage (its first frame) and plays muted, only while visible,
  * and never for reduced motion; see src/lib/hero-video.ts.
+ *
+ * It renders the bare `<img>` or `<video>`, so put it in a `<LitWindow>`: the
+ * frame gives it its shape and edge.
  */
 interface Props {
   image: string;
   video?: string;
   alt: string;
   class?: string;
+  /** "lazy" for a cover further down a list; a post's own header cover loads at once. */
+  loading?: 'lazy' | 'eager';
 }
 
-const { image, video, alt, class: className } = Astro.props;
+const { image, video, alt, class: className, loading } = Astro.props;
 ---
 
 {video ? (
@@ -27,7 +32,7 @@ const { image, video, alt, class: className } = Astro.props;
     class={className}
   ></video>
 ) : (
-  <img src={image} alt={alt} class={className} />
+  <img src={image} alt={alt} class={className} loading={loading} decoding={loading === 'lazy' ? 'async' : undefined} />
 )}
 
 <script>

@@ -120,6 +120,39 @@ Blog posts, legal pages and case-study prose:
 
 `prose-rooftop` sets the body in `soft` at 17px with a 1.75 line height and a 44rem measure, headings in cream Bricolage, links cream with a hairline underline that turns gold, code in pale gold, code blocks on `night-street`, and a gold edge on images. Keep long-form text in that one column. Do not center it, and do not put it in a card.
 
+## Blog
+
+`src/components/blog`, for the blog's pages and `src/layouts/BlogPost.astro`:
+
+- **`PostCard`**: a post in a list: cover, categories, title, description, date and author, all one link. A list is a plain grid of them: `grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3`.
+- **`PostMedia`**: a post's cover: its image, or its looping `heroVideo`, which plays through `syncHeroVideos`. It renders the bare `<img>` or `<video>`, so put it in a `LitWindow` with `ratio="16 / 9"`: `tone="lit"` at the top of the post, and class `post-cover` in a list.
+- **`PostFilter`**: the row of category or tag links over a list. It sticks to the top of the window while the list scrolls, so put it first in the list's section.
+- **`BlogSignup`**: the `SceneBand` that ends every blog page, with the newsletter in it.
+
+`src/components/links`, for the links page: **`BioLink`** is one of its links, and the first is the page's gold button. **`BlogCard`** is a recent post.
+
+Covers come in every shape and brightness. `post-cover` lays a plum veil over one until its card is hovered or focused, so a white cover does not glare in a grid of night scenes.
+
+A post's title is a sentence, so `BlogPost.astro` sets it smaller than `title-page`. The post's body is an `<article class="wrap-prose prose prose-rooftop">`. What a post holds besides text (a `<video>` or an embed written in MDX, a table on a phone) is styled under `/* blog */` at the end of `global.css`.
+
+### Code
+
+Shiki colors a post's code blocks at build time, with the theme in `src/plugins/code-theme.mjs`. Every color has at least 7:1 contrast on the block's ground.
+
+Code wraps, which suits the prompts and one-line commands most posts hold. A block set in columns (a text table, comments lined up after commands, a box drawn with rules) gets the class `code-columns` from the `keepColumns` transformer in the same file, and scrolls sideways instead.
+
+| Use | Color | Value |
+| --- | --- | --- |
+| Ground | `night-street` | `#100617` |
+| Plain code, punctuation, variables | `soft` | `#ddd0ee` |
+| Comments | `muted` | `#b5a6cd` |
+| Keywords, operators, tag names | `lilac` | `#c4b5fd` |
+| Strings | `gold` | `#f6bd4b` |
+| Numbers, constants, command-line flags | `gold-bright` | `#ffd27a` |
+| Functions and commands | `cream` | `#f6ecd4` |
+| Types, attributes, property names | plum, for code only | `#e4a3dc` |
+| Invalid code, removed lines | `alert` | `#ff9d8f` |
+
 ## Do and Don't
 
 - Do keep every ground plum. Never navy, cyan, slate, gray or white.

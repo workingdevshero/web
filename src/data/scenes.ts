@@ -15,7 +15,10 @@ import type { ImageMetadata } from 'astro';
 import coffee from '../assets/images/scenes/02-coffee.jpg';
 import cityLights from '../assets/images/scenes/04-city-lights.jpg';
 import lair from '../assets/images/scenes/06-lair.jpg';
+import waiting from '../assets/images/scenes/11-waiting.jpg';
+import alley from '../assets/images/scenes/12-alley.jpg';
 import street from '../assets/images/scenes/13-street.jpg';
+import sideQuest from '../assets/images/scenes/16-side-quest.jpg';
 import dawn from '../assets/images/scenes/20-dawn.jpg';
 
 export interface Scene {
@@ -36,9 +39,21 @@ export const scenes = {
     src: lair,
     alt: 'The Hero typing at a desk in front of a wall of monitors, with Claudius the lobster beside him',
   },
+  waiting: {
+    src: waiting,
+    alt: 'Claudius the lobster sitting with his eyes closed on a rooftop walkway, while the Hero leans on the railing beside a gold laptop under a full moon',
+  },
+  alley: {
+    src: alley,
+    alt: 'The Hero and Claudia the lobster on a fire escape in a brick alley, reading a gold laptop under a purple neon sign',
+  },
   street: {
     src: street,
     alt: 'Neo in a long black coat under a street lamp on a rainy street at night, with the Hero beside him holding a gold laptop',
+  },
+  sideQuest: {
+    src: sideQuest,
+    alt: 'Neo sitting cross-legged on a rooftop beside a gold laptop and Claudius the lobster, under a moonlit billboard for @workingdevshero',
   },
   dawn: {
     src: dawn,
