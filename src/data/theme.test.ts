@@ -266,7 +266,7 @@ describe('home page', () => {
 
   it('shows the newsletter with the coffee scene, not the old mascot', () => {
     const newsletter = home('NewsletterCTA');
-    expect(newsletter).toContain('<SceneBand scene={scenes.coffee} class="scene-band-lift">');
+    expect(newsletter).toContain('<SceneBand scene={scenes.coffee} scenePosition="center bottom" class="scene-band-lift">');
     expect(newsletter).not.toContain('hero-mascot');
     expect(newsletter).toContain('https://subscribe-forms.beehiiv.com/dbb5bf8a-5bf4-4e92-a1da-8db4384e52ff');
   });
