@@ -283,10 +283,12 @@ describe('home page', () => {
     }
   });
 
-  it('lifts the coffee mug clear of the footer skyline, which still overlays the foot of the picture', () => {
+  it('lifts the coffee mug but keeps the foot of the picture hidden behind the footer skyline', () => {
     const css = read('src/styles/global.css');
     expect(css).toContain('padding-bottom: calc(clamp(4.5rem, 9vw, 7.5rem) + 190px);');
-    expect(css).toContain('height: calc(100% - 75px);');
+    // The picture's edge must sit below the skyline's shortest roof, 28px (26% of its 110px height, rounded down).
+    expect(css).toContain('height: calc(100% - 26px);');
+    expect(css).toContain('linear-gradient(#000 calc(100% - 20px), transparent)');
   });
 
   it('gives every featured project a screenshot', () => {

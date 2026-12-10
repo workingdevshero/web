@@ -700,9 +700,11 @@ section.scene-band.scene-band-flush .scene-band-art {
 
 /*
  * <SceneBand class="scene-band-lift">: the band is 100px taller on a wide
- * screen and its picture stops 75px above the bottom, so a subject at the foot
- * of the picture (the home page's coffee mug) clears the footer's skyline,
- * which still overlays the picture's last few pixels.
+ * screen, so a subject at the foot of the picture (the home page's coffee mug)
+ * rises above most of the footer's skyline. The picture stops 26px above the
+ * bottom and fades out over its last 20px: that is below the shortest roof
+ * (28px), so its edge stays behind the buildings and the alleys between them
+ * show a fade, not a line.
  */
 @media (min-width: 900px) {
   section.scene-band.scene-band-lift {
@@ -710,7 +712,11 @@ section.scene-band.scene-band-flush .scene-band-art {
   }
 
   section.scene-band.scene-band-lift .scene-band-art {
-    height: calc(100% - 75px);
+    height: calc(100% - 26px);
+    -webkit-mask-image: linear-gradient(90deg, transparent 10%, #000 62%), linear-gradient(#000 calc(100% - 20px), transparent);
+    mask-image: linear-gradient(90deg, transparent 10%, #000 62%), linear-gradient(#000 calc(100% - 20px), transparent);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
   }
 }
 
