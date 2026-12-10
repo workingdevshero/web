@@ -698,6 +698,22 @@ section.scene-band.scene-band-flush .scene-band-art {
   }
 }
 
+/*
+ * <SceneBand class="scene-band-lift">: the band is 100px taller on a wide
+ * screen and its picture stops 75px above the bottom, so a subject at the foot
+ * of the picture (the home page's coffee mug) clears the footer's skyline,
+ * which still overlays the picture's last few pixels.
+ */
+@media (min-width: 900px) {
+  section.scene-band.scene-band-lift {
+    padding-bottom: calc(clamp(4.5rem, 9vw, 7.5rem) + 190px);
+  }
+
+  section.scene-band.scene-band-lift .scene-band-art {
+    height: calc(100% - 75px);
+  }
+}
+
 /* blog */
 @layer components {
   /*

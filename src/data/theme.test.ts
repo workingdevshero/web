@@ -266,7 +266,7 @@ describe('home page', () => {
 
   it('shows the newsletter with the coffee scene, not the old mascot', () => {
     const newsletter = home('NewsletterCTA');
-    expect(newsletter).toContain('<SceneBand scene={scenes.coffee}>');
+    expect(newsletter).toContain('<SceneBand scene={scenes.coffee} class="scene-band-lift">');
     expect(newsletter).not.toContain('hero-mascot');
     expect(newsletter).toContain('https://subscribe-forms.beehiiv.com/dbb5bf8a-5bf4-4e92-a1da-8db4384e52ff');
   });
@@ -281,6 +281,12 @@ describe('home page', () => {
       expect(frames).toHaveLength(1);
       expect(frames[0]).toContain('class="beehiiv-embed"');
     }
+  });
+
+  it('lifts the coffee mug clear of the footer skyline, which still overlays the foot of the picture', () => {
+    const css = read('src/styles/global.css');
+    expect(css).toContain('padding-bottom: calc(clamp(4.5rem, 9vw, 7.5rem) + 190px);');
+    expect(css).toContain('height: calc(100% - 75px);');
   });
 
   it('gives every featured project a screenshot', () => {
