@@ -229,7 +229,10 @@ describe('app screenshots', () => {
     const panel = read('src/components/ui/ScreenPanel.astro');
     expect(panel).toMatch(/<LitWindow\s+tone="lit"/);
     // A dark video in the panel's media slot needs no lamplight: it gets the dim frame.
-    expect(panel).toMatch(/\{hasMedia \? \(\s+<LitWindow tone="dim" class="screen-panel-shot" ratio=\{ratio\}>\s+<slot name="media" \/>/);
+    expect(panel).toMatch(/\{hasMedia \? \(\s+<LitWindow tone="dim" class="screen-panel-shot screen-panel-shot-media" ratio=\{ratio\}>\s+<slot name="media" \/>/);
+    // The video's frame stops at the panel's edge, so nothing is cut off and its middle stays in the middle.
+    expect(panel).toMatch(/\.screen-panel :global\(\.screen-panel-shot-media\) \{\s+width: calc\(100% \+ var\(--panel-pad\)\);/);
+    expect(read('src/styles/global.css')).toMatch(/\.panel \{[^}]*--panel-pad: clamp\(1\.5rem, 4vw, 3\.5rem\);\s+padding: var\(--panel-pad\);/);
     expect(read('src/components/home/PortfolioPreview.astro')).toMatch(/<div class:list=\{\['room-art'[^>]+>\s+<LitWindow\s+tone="lit"/);
   });
 });

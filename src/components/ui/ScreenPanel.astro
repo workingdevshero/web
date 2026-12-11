@@ -7,7 +7,9 @@
  * Pass a screenshot imported from src/ (see src/data/screens.ts), or a path
  * under public/ with its width and height. For a video, leave `src` out, put
  * a `<PostMedia slot="media">` in the panel and give the frame's `ratio`: the
- * frame is then a dim window, since a dark video needs no lamplight.
+ * frame is then a dim window, since a dark video needs no lamplight, and it
+ * stops at the panel's edge, so what is in the middle of the video is in the
+ * middle of what shows.
  */
 import type { ImageMetadata } from 'astro';
 import LitWindow from './LitWindow.astro';
@@ -33,7 +35,7 @@ const hasMedia = Astro.slots.has('media');
     <slot />
   </div>
   {hasMedia ? (
-    <LitWindow tone="dim" class="screen-panel-shot" ratio={ratio}>
+    <LitWindow tone="dim" class="screen-panel-shot screen-panel-shot-media" ratio={ratio}>
       <slot name="media" />
     </LitWindow>
   ) : (
@@ -70,6 +72,11 @@ const hasMedia = Astro.slots.has('media');
       width: 118%;
       max-width: none;
       border-radius: 12px 0 0 12px;
+    }
+
+    /* A video's subject is in the middle of its frame, so the frame stops at the panel's edge and none of it is cut off */
+    .screen-panel :global(.screen-panel-shot-media) {
+      width: calc(100% + var(--panel-pad));
     }
   }
 </style>

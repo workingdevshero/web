@@ -8,14 +8,23 @@ import { SPOTLIGHT_WALL, spotlightWallFilter } from './spotlight-wall.mjs';
 const repoPath = (path: string) => fileURLToPath(new URL(`../${path}`, import.meta.url));
 
 describe('Automate It wall settings', () => {
-  // The header video is 3840x1646. Its tagline plate ("Social media, on autopilot.") ends near x=1900
-  // and the phone starts near x=2085. The section has its own heading, so the plate stays out.
-  it('keeps the phone and the wall right of it, and leaves the tagline plate out', () => {
-    const { x, y, width, height } = SPOTLIGHT_WALL.crop;
-    expect(x).toBeGreaterThanOrEqual(1900);
-    expect(x).toBeLessThanOrEqual(2085);
-    expect(x + width).toBeLessThanOrEqual(3840);
-    expect(y + height).toBeLessThanOrEqual(1646);
+  // The header video is 3840x1646. Its tagline plate ("Social media, on autopilot.") ends near x=1900.
+  // The section has its own heading, so the plate stays out.
+  it('takes the phone from the header video without the tagline plate', () => {
+    const { phone, phoneBody } = SPOTLIGHT_WALL;
+    expect(phone.x).toBeGreaterThanOrEqual(1900);
+    expect(phone.x).toBeLessThan(phoneBody.left);
+    expect(phone.x + phone.width).toBeGreaterThan(phoneBody.right);
+  });
+
+  it('puts the phone in the middle of the frame', () => {
+    const { crop, phone, phoneBody } = SPOTLIGHT_WALL;
+    expect(Math.abs(crop.x + crop.width / 2 - (phoneBody.left + phoneBody.right) / 2)).toBeLessThanOrEqual(2);
+    // The whole strip with the phone and its shadow is inside the frame, and the frame is inside the video.
+    expect(crop.x).toBeLessThan(phone.x);
+    expect(crop.x + crop.width).toBeGreaterThan(phone.x + phone.width);
+    expect(crop.x + crop.width).toBeLessThanOrEqual(3840);
+    expect(crop.y + crop.height).toBeLessThanOrEqual(1646);
   });
 
   it('crops to the shape it scales to, which is the frame the section gives it', () => {
@@ -25,8 +34,11 @@ describe('Automate It wall settings', () => {
     expect(readFileSync(repoPath('src/components/home/ProductSpotlight.astro'), 'utf8')).toContain('<ScreenPanel ratio="8 / 7">');
   });
 
-  it('crops, scales and sets the frame rate', () => {
-    expect(spotlightWallFilter()).toBe('crop=1880:1645:1960:0,scale=1024:896:flags=lanczos,setsar=1,fps=24,format=yuv420p');
+  it('lays the phone over the wall-only video, then crops, scales and sets the frame rate', () => {
+    expect(spotlightWallFilter()).toBe(
+      '[0:v]crop=960:ih:1960:0[phone];[1:v][phone]overlay=1960:0[wall];'
+        + '[wall]crop=1880:1645:1485:0,scale=1024:896:flags=lanczos,setsar=1,fps=24,format=yuv420p[out]',
+    );
   });
 });
 

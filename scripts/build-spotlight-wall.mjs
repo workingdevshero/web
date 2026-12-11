@@ -2,10 +2,10 @@
 /**
  * Builds the looping video in the home page's Automate It section.
  *
- *   node scripts/build-spotlight-wall.mjs <path to the App Store header video>
+ *   node scripts/build-spotlight-wall.mjs <App Store header video> <its wall-only version>
  *
- * Writes public/videos/automate-it-wall.mp4 (silent, cropped to the phone and
- * the wall of posts; see scripts/spotlight-wall.mjs) and its first frame as
+ * Writes public/videos/automate-it-wall.mp4 (silent, the phone in the middle
+ * of the wall of posts; see scripts/spotlight-wall.mjs) and its first frame as
  * the poster under public/images/home/. The video is a loop, so its first
  * frame is also where it ends: the poster is what shows before the video
  * plays and to anyone who has motion turned off.
@@ -24,9 +24,9 @@ const run = promisify(execFile);
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const ffmpeg = (...args) => run('ffmpeg', ['-v', 'error', '-y', ...args]);
 
-const [header] = process.argv.slice(2);
-if (!header) {
-  console.error('Usage: node scripts/build-spotlight-wall.mjs <path to the App Store header video>');
+const [header, wall] = process.argv.slice(2);
+if (!header || !wall) {
+  console.error('Usage: node scripts/build-spotlight-wall.mjs <App Store header video> <its wall-only version>');
   process.exit(1);
 }
 
@@ -36,7 +36,9 @@ const frame = join(ROOT, 'node_modules/.cache/automate-it-wall-first.png');
 
 await ffmpeg(
   '-i', header,
-  '-vf', spotlightWallFilter(),
+  '-i', wall,
+  '-filter_complex', spotlightWallFilter(),
+  '-map', '[out]',
   '-an',
   '-c:v', 'libx264', '-profile:v', 'high',
   '-preset', 'slow', '-crf', '30',

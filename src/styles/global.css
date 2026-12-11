@@ -331,7 +331,9 @@
   .panel {
     position: relative;
     overflow: hidden;
-    padding: clamp(1.5rem, 4vw, 3.5rem);
+    /* Named so that something inside can reach the panel's edge: see ScreenPanel.astro */
+    --panel-pad: clamp(1.5rem, 4vw, 3.5rem);
+    padding: var(--panel-pad);
     background: linear-gradient(155deg, var(--night-2), var(--night-1) 55%);
     border: 1px solid var(--line);
     border-radius: 24px;
