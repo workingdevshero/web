@@ -1,15 +1,21 @@
 ---
 import Arrow from '@components/ui/Arrow.astro';
+import PostMedia from '@components/blog/PostMedia.astro';
 import Button from '@components/ui/Button.astro';
 import ScreenPanel from '@components/ui/ScreenPanel.astro';
 import SectionLabel from '@components/ui/SectionLabel.astro';
-import { screens } from '@/data/screens';
 ---
 
 <section class="section">
   <div class="wrap">
-    <!-- The one large lit window on the page -->
-    <ScreenPanel src={screens.automateItReview.src} alt={screens.automateItReview.alt}>
+    <!-- The product at work: built by scripts/build-spotlight-wall.mjs from Automate It's App Store header video -->
+    <ScreenPanel ratio="8 / 7">
+      <PostMedia
+        slot="media"
+        video="/videos/automate-it-wall.mp4"
+        image="/images/home/automate-it-wall.webp"
+        alt="A wall of our approved posts scrolls behind a phone working through Automate It's review queue: it approves a draft, asks for a candlestick chart in a comment, and sends one back to be redone"
+      />
       <SectionLabel>Our Product</SectionLabel>
       <h2 class="spotlight-title">
         Automate It

@@ -126,6 +126,23 @@ describe('shared components', () => {
     expect(skyline).toContain('aria-hidden="true"');
   });
 
+  it('gives the skyline the box its drawing is made for: as wide as the screen, as tall as the drawing, sliced to fit', () => {
+    // src/lib/skyline.test.ts works out from these what a screen crops. A box of any other shape would magnify the row.
+    const skyline = read('src/components/ui/Skyline.astro');
+    expect(skyline).toContain('const drawing = skyline(seed, { height });');
+    expect(skyline).toContain('viewBox={`${drawing.x} 0 ${drawing.width} ${drawing.height}`}');
+    expect(skyline).toContain('height={drawing.height}');
+    expect(skyline).toContain('preserveAspectRatio="xMidYMax slice"');
+    expect(read('src/styles/global.css')).toMatch(/\.skyline \{[^}]*\bwidth: 100%;/);
+  });
+
+  it("tucks a closing band under the footer's skyline by that skyline's own height", () => {
+    const height = read('src/components/layout/Footer.astro').match(/<Skyline [^>]*\bheight=\{(\d+)\}/)![1];
+    const css = read('src/styles/global.css');
+    expect(css).toContain(`--skyline-h: ${height}px;`);
+    expect(css).toMatch(/\.tuck-skyline \{\s+margin-bottom: calc\(-1 \* var\(--skyline-h\)\);/);
+  });
+
   it.each(['src/components/layout/PageHero.astro', 'src/components/layout/SceneBand.astro'])(
     '%s renders a section, to sit directly under main',
     (path) => {
@@ -209,7 +226,13 @@ describe('app screenshots', () => {
   });
 
   it('frames a light screenshot as a lit window wherever one is shown', () => {
-    expect(read('src/components/ui/ScreenPanel.astro')).toMatch(/<LitWindow\s+tone="lit"/);
+    const panel = read('src/components/ui/ScreenPanel.astro');
+    expect(panel).toMatch(/<LitWindow\s+tone="lit"/);
+    // A dark video in the panel's media slot needs no lamplight: it gets the dim frame.
+    expect(panel).toMatch(/\{hasMedia \? \(\s+<LitWindow tone="dim" class="screen-panel-shot screen-panel-shot-media" ratio=\{ratio\}>\s+<slot name="media" \/>/);
+    // The video's frame stops at the panel's edge, so nothing is cut off and its middle stays in the middle.
+    expect(panel).toMatch(/\.screen-panel :global\(\.screen-panel-shot-media\) \{\s+width: calc\(100% \+ var\(--panel-pad\)\);/);
+    expect(read('src/styles/global.css')).toMatch(/\.panel \{[^}]*--panel-pad: clamp\(1\.5rem, 4vw, 3\.5rem\);\s+padding: var\(--panel-pad\);/);
     expect(read('src/components/home/PortfolioPreview.astro')).toMatch(/<div class:list=\{\['room-art'[^>]+>\s+<LitWindow\s+tone="lit"/);
   });
 });
@@ -246,6 +269,18 @@ describe('home page', () => {
     expect(newsletter).toContain('<SceneBand scene={scenes.coffee}>');
     expect(newsletter).not.toContain('hero-mascot');
     expect(newsletter).toContain('https://subscribe-forms.beehiiv.com/dbb5bf8a-5bf4-4e92-a1da-8db4384e52ff');
+  });
+
+  it('keeps the Beehiiv sign-up frame see-through, so no white shows around its rounded button', () => {
+    const css = read('src/styles/global.css');
+    // The site is color-scheme: dark and the form is a light page; a browser paints a frame of the other scheme on opaque white.
+    expect(css).toMatch(/\n  color-scheme: dark;\n\}/);
+    expect(css).toMatch(/iframe\.beehiiv-embed \{\s+color-scheme: light;\s+\}/);
+    for (const path of ['src/components/home/NewsletterCTA.astro', 'src/pages/newsletter.astro']) {
+      const frames = read(path).match(/<iframe\b[^>]*>/g)!;
+      expect(frames).toHaveLength(1);
+      expect(frames[0]).toContain('class="beehiiv-embed"');
+    }
   });
 
   it('gives every featured project a screenshot', () => {

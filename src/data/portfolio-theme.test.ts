@@ -92,7 +92,36 @@ describe('case study pages', () => {
 
 describe('portfolio index', () => {
   const index = repoFile(`${folder}/index.astro`);
+
+  it('opens on the cathedral loop, with the picture lifted above the skyline', () => {
+    expect(index).toMatch(/<PageHero\s+title="Our Work"[\s\S]*?scene=\{scenes\.keyboard\}\s+scenePosition="[^"]+"\s+sceneVideo=\{sceneLoops\.keyboard\}\s+sceneClear\s+\/>/);
+    const hero = repoFile('src/components/layout/PageHero.astro');
+    expect(hero).toContain("scene && sceneClear && 'page-top-clear'");
+    // The section keeps its own height: the picture is lifted, and shown whole where 64% of the screen is wide enough for it.
+    expect(hero).not.toMatch(/\.page-top-clear \{/);
+    expect(hero).toMatch(/\.page-top-clear \.page-art \{\s+bottom: 5rem;/);
+    // It stays inside a 1440-wide stage in the middle of the screen, so a wider screen keeps the layout of a 1440 one.
+    expect(hero).toMatch(
+      /@media \(min-width: 1320px\) \{\s+\.page-top-clear \.page-art \{\s+right: max\(0px, calc\(50% - 720px\)\);\s+width: auto;\s+aspect-ratio: 16 \/ 9;/,
+    );
+    // Past the stage its right edge is in view and dissolves like the left one.
+    expect(hero).toMatch(/@media \(min-width: 1441px\) \{\s+\.page-top-clear \.page-art \{[^}]*#000 86%, transparent\)/);
+    // The lift is less than the skyline's height, so roofs still stand in front of the picture's floor.
+    expect(5 * 16).toBeLessThan(120);
+    expect(hero).toMatch(/const \{[^}]*sceneClear = false, skylineSeed = 19 \} = Astro\.props;/);
+  });
   const cards = [...index.matchAll(/^    href: '([^']+)',\n    art: (.+?),?\n(?:    frame: '(\w+)',\n)?/gm)];
+
+  it('shows Automate It with its schedule, so two task boards do not sit side by side', () => {
+    // Its card is next to the Software Factory's, whose picture is Supermog's board.
+    for (const source of [index, repoFile('src/components/home/PortfolioPreview.astro')]) {
+      expect(source).toMatch(/href: '\/portfolio\/automate-it',\n    art: screens\.automateItSchedule,/);
+      expect(source).not.toContain('screens.automateItBoard');
+    }
+    expect(repoFile('src/data/screens.ts')).toMatch(/automateItSchedule: \{\n    src: automateItSchedule,\n    alt: "[^"]*schedule in month view[^"]*",/);
+    // The board is still what the AI Automations page shows.
+    expect(repoFile('src/pages/services/automations.astro')).toContain('screens.automateItBoard');
+  });
 
   it('gives every card a picture', () => {
     expect(cards).toHaveLength(caseStudies.length);

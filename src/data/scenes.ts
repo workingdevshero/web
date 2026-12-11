@@ -18,6 +18,7 @@ import cityLights from '../assets/images/scenes/04-city-lights.jpg';
 import capeOnDusk from '../assets/images/scenes/05-cape-on-dusk.jpg';
 import lair from '../assets/images/scenes/06-lair.jpg';
 import ledge from '../assets/images/scenes/07-ledge.jpg';
+import busStop from '../assets/images/scenes/08-bus-stop.jpg';
 import rainFireEscape from '../assets/images/scenes/08-rain-fire-escape.jpg';
 import keyboard from '../assets/images/scenes/09-keyboard.jpg';
 import waiting from '../assets/images/scenes/11-waiting.jpg';
@@ -91,6 +92,10 @@ export const scenes = {
   ledge: {
     src: ledge,
     alt: 'The Hero sitting on a rooftop ledge beside his gold laptop, talking with Claudius the lobster under a full moon',
+  },
+  busStop: {
+    src: busStop,
+    alt: 'The Hero typing on a gold laptop beside Claudius the lobster on a bench in a glass bus shelter, in the rain under a full moon',
   },
   rainFireEscape: {
     src: rainFireEscape,
