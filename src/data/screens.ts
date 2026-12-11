@@ -10,7 +10,6 @@
  */
 import type { ImageMetadata } from 'astro';
 import automateItBoard from '../assets/images/screens/automate-it-board.png';
-import automateItReview from '../assets/images/screens/automate-it-review.png';
 import heyBibleAudiobook from '../assets/images/screens/hey-bible-audiobook.webp';
 import heyBibleWeb from '../assets/images/screens/hey-bible-web.webp';
 import olympiaSignIn from '../assets/images/screens/olympia-sign-in.png';
@@ -28,10 +27,6 @@ export interface Screen {
 }
 
 export const screens = {
-  automateItReview: {
-    src: automateItReview,
-    alt: "Automate It's review screen: a drafted LinkedIn post with its chart, and buttons to approve, comment, redo or skip it",
-  },
   automateItBoard: {
     src: automateItBoard,
     alt: "Automate It's task board, with columns for upcoming, in progress, needs review and approved",

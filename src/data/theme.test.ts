@@ -226,7 +226,10 @@ describe('app screenshots', () => {
   });
 
   it('frames a light screenshot as a lit window wherever one is shown', () => {
-    expect(read('src/components/ui/ScreenPanel.astro')).toMatch(/<LitWindow\s+tone="lit"/);
+    const panel = read('src/components/ui/ScreenPanel.astro');
+    expect(panel).toMatch(/<LitWindow\s+tone="lit"/);
+    // A dark video in the panel's media slot needs no lamplight: it gets the dim frame.
+    expect(panel).toMatch(/\{hasMedia \? \(\s+<LitWindow tone="dim" class="screen-panel-shot" ratio=\{ratio\}>\s+<slot name="media" \/>/);
     expect(read('src/components/home/PortfolioPreview.astro')).toMatch(/<div class:list=\{\['room-art'[^>]+>\s+<LitWindow\s+tone="lit"/);
   });
 });
