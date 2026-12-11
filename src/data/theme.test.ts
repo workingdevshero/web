@@ -265,6 +265,18 @@ describe('home page', () => {
     expect(newsletter).toContain('https://subscribe-forms.beehiiv.com/dbb5bf8a-5bf4-4e92-a1da-8db4384e52ff');
   });
 
+  it('keeps the Beehiiv sign-up frame see-through, so no white shows around its rounded button', () => {
+    const css = read('src/styles/global.css');
+    // The site is color-scheme: dark and the form is a light page; a browser paints a frame of the other scheme on opaque white.
+    expect(css).toMatch(/\n  color-scheme: dark;\n\}/);
+    expect(css).toMatch(/iframe\.beehiiv-embed \{\s+color-scheme: light;\s+\}/);
+    for (const path of ['src/components/home/NewsletterCTA.astro', 'src/pages/newsletter.astro']) {
+      const frames = read(path).match(/<iframe\b[^>]*>/g)!;
+      expect(frames).toHaveLength(1);
+      expect(frames[0]).toContain('class="beehiiv-embed"');
+    }
+  });
+
   it('gives every featured project a screenshot', () => {
     const preview = home('PortfolioPreview');
     const projects = preview.match(/^    title: '/gm)!;

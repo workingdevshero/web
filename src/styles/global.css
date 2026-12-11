@@ -50,6 +50,16 @@
     -webkit-text-size-adjust: 100%;
   }
 
+  /*
+   * Beehiiv's sign-up form is a light page. Under the site's dark color-scheme
+   * a browser paints such a frame on opaque white, which shows as white
+   * corners around the form's rounded button. With matching schemes the frame
+   * stays see-through.
+   */
+  iframe.beehiiv-embed {
+    color-scheme: light;
+  }
+
   body {
     @apply bg-night font-sans text-cream antialiased;
     font-size: 1.0625rem;
