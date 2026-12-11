@@ -15,7 +15,7 @@ interface Props {
   fill?: 'night' | 'night-1' | 'night-2' | 'street';
   /** Each seed draws a different skyline. Use a different one for each divider on a page. */
   seed?: number;
-  /** Height in pixels. */
+  /** Height in pixels, on every screen: the drawing is as wide as the widest screen, so it is sliced to fit and never magnified. */
   height?: number;
   /** false leaves it in the flow, as the footer does, instead of pinning it to its section's bottom edge. */
   anchored?: boolean;
@@ -37,8 +37,8 @@ const glows = [...new Set(drawing.windows.map((window) => window.opacity))].sort
 
 <svg
   class:list={['skyline', anchored && 'skyline-anchored', className]}
-  viewBox={`0 0 ${drawing.width} ${height}`}
-  height={height}
+  viewBox={`${drawing.x} 0 ${drawing.width} ${drawing.height}`}
+  height={drawing.height}
   preserveAspectRatio="xMidYMax slice"
   aria-hidden="true"
   focusable="false"
