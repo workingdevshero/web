@@ -30,7 +30,8 @@ export const serviceArt: Record<ServiceSlug, ServiceArt> = {
   },
   factory: {
     scene: scenes.lair,
-    position: '45% 40%',
+    // Far enough left in the frame that the Hero's hands clear the lede
+    position: '36% 40%',
     video: sceneLoops.lair,
   },
   consulting: {

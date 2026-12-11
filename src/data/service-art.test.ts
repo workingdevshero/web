@@ -92,6 +92,19 @@ describe('service art', () => {
   });
 });
 
+describe("the service pages' picture positions", () => {
+  it('keeps the part of each scene chosen for the top of its page', () => {
+    // A lower first number shows more of the scene's left, which moves the picture right.
+    expect(Object.fromEntries(services.map((service) => [service.slug, serviceArt[service.slug].position]))).toEqual({
+      'full-stack': '58% 40%',
+      automations: '78% 50%',
+      factory: '36% 40%',
+      consulting: '70% 40%',
+    });
+    expect(read('src/layouts/ServicePage.astro')).toContain('scenePosition={art.position}');
+  });
+});
+
 describe("the service pages' loops", () => {
   const HERO = read('src/components/layout/PageHero.astro');
 
