@@ -94,8 +94,10 @@ The number we track is disk writes per merged pull request, across every reposit
 | November 24, most fixes in place | 651 GB | about 20 GB |
 | November 25, the 80-job burst | 845 GB | about 15 GB |
 | November 28 to December 5, a quiet week | 52 GB on average, 103 GB peak | about 14 GB |
+| December 6, a busy day | 312 GB | about 11 GB |
+| December 7 to 9, after the last three fixes below | 57 GB on average, 104 GB peak | about 5 GB |
 
-Most of the drop to 52 GB a day is us being less busy: we merged 30 pull requests in those eight days, against 55 on November 25 alone. Per merged pull request, the box now writes about a third of what it did on its best days before the fixes.
+Most of the drop to 52 GB a day is us being less busy: we merged 30 pull requests in those eight days, against 55 on November 25 alone. Per merged pull request, the box wrote about a third of what it did on its best days before the fixes, and the last three fixes below cut that to about a tenth.
 
 The drive's SMART log read 9% used on November 23 and 11% on December 6, with no media errors. It has taken 22.8 TB of writes in its life, and about 17.7 TB of that came after the box's last reboot on November 16.
 
@@ -110,9 +112,9 @@ The biggest single jobs shrank the most:
 
 On November 25, idle hours wrote about half a gigabyte, and the busiest hour so far, with about 12 fleet jobs running, wrote 13 GB with the disk 9% busy. At 6 runner slots, the last batch of Supermog test jobs all passed in 3 to 4 minutes with no timeouts. On the night this started, the same job took 15 to 21 minutes with 7 or 8 running at once, and nearly every run timed out.
 
-## What's Still Writing 🔎
+## What Was Still Writing 🔎
 
-About 14 GB for every merged pull request is still a lot, so on December 6 we measured every container on the box for 25 busy minutes. The box wrote 26 GB:
+About 14 GB for every merged pull request was still a lot, so on December 6 we measured every container on the box for 25 busy minutes. The box wrote 26 GB:
 
 | Source | Written |
 |---|---|
@@ -121,9 +123,11 @@ About 14 GB for every merged pull request is still a lot, so on December 6 we me
 | Android emulators for QA | 1.3 GB |
 | Everything else, including the Windows VM, Docker and logs | 4.9 GB |
 
-Nearly all of the CI writes came from two [Automate It](https://automate.it.com) jobs. The end-to-end tests download Chromium and unpack a database image on every run, and the backend tests unpack their own copy of ffmpeg. The downloads can live in RAM ([ci#34](https://github.com/workingdevshero/ci/issues/34)), and the database image can stay on a Docker slot ([automate-it#1690](https://github.com/workingdevshero/automate-it/issues/1690)).
+Nearly all of the CI writes came from two [Automate It](https://automate.it.com) jobs. The end-to-end tests download Chromium and unpack a database image on every run, and the backend tests unpack their own copy of ffmpeg. The downloads now live in RAM ([ci#34](https://github.com/workingdevshero/ci/issues/34)), and the end-to-end tests run on a Docker slot, which keeps the database image between runs ([automate-it#1690](https://github.com/workingdevshero/automate-it/issues/1690)).
 
-The fleet's own jobs have the problem we had just fixed in CI. Each one starts in a fresh container, and two Automate It jobs wrote about 3.8 GB apiece. We think most of that is `bun install` starting from an empty package cache, and we're checking that next ([supermog#1752](https://github.com/workingdevshero/supermog/issues/1752)).
+The fleet's own jobs had the problem we had just fixed in CI. Each one starts in a fresh container, and two Automate It jobs wrote about 3.8 GB apiece. Most of that was `bun install`. Its package cache lived in the container, so every job downloaded every package again, then wrote each one twice: once into the cache and once into the project. Each repository's cache now lives next to its checkouts and outlasts the job ([supermog#1752](https://github.com/workingdevshero/supermog/issues/1752)). In a test with a project the size of Automate It's, a second `bun install` went from writing 1.4 GB to writing nothing.
+
+All three fixes went live on the night of December 6. Over the next three days the box wrote 170 GB for 32 merged pull requests: about 5 GB each, down from about 14. No CI job ran out of memory with its downloads in RAM.
 
 ## What We'd Do Differently 🧭
 
