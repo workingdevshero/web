@@ -100,7 +100,12 @@ describe('portfolio index', () => {
     // The section keeps its own height: the picture is lifted, and shown whole where 64% of the screen is wide enough for it.
     expect(hero).not.toMatch(/\.page-top-clear \{/);
     expect(hero).toMatch(/\.page-top-clear \.page-art \{\s+bottom: 5rem;/);
-    expect(hero).toMatch(/@media \(min-width: 1320px\) \{\s+\.page-top-clear \.page-art \{\s+width: auto;\s+aspect-ratio: 16 \/ 9;/);
+    // It stays inside a 1440-wide stage in the middle of the screen, so a wider screen keeps the layout of a 1440 one.
+    expect(hero).toMatch(
+      /@media \(min-width: 1320px\) \{\s+\.page-top-clear \.page-art \{\s+right: max\(0px, calc\(50% - 720px\)\);\s+width: auto;\s+aspect-ratio: 16 \/ 9;/,
+    );
+    // Past the stage its right edge is in view and dissolves like the left one.
+    expect(hero).toMatch(/@media \(min-width: 1441px\) \{\s+\.page-top-clear \.page-art \{[^}]*#000 86%, transparent\)/);
     // The lift is less than the skyline's height, so roofs still stand in front of the picture's floor.
     expect(5 * 16).toBeLessThan(120);
     expect(hero).toMatch(/const \{[^}]*sceneClear = false, skylineSeed = 19 \} = Astro\.props;/);

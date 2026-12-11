@@ -30,7 +30,8 @@ interface Props {
   /**
    * For a scene whose subject sits at the bottom of the frame. On wide screens
    * the picture stops 5rem above the ground, so the roofs cover only its
-   * floor, and from 1320 pixels wide it is shown whole at the section's height.
+   * floor. From 1320 pixels wide it is shown whole at the section's height,
+   * and it stays in a 1440-wide stage so wider screens keep the same layout.
    */
   sceneClear?: boolean;
   /** Each seed draws a different skyline. */
@@ -249,14 +250,24 @@ const LOOP_MEDIA = '(min-width: 900px) and (prefers-reduced-motion: no-preferenc
   /*
    * From here a 16:9 picture as tall as the section fits in its 64%, so
    * sceneClear shows it whole. Its left third, which is wall in such a scene,
-   * dissolves into the sky.
+   * dissolves into the sky. The picture never leaves a 1440-wide stage in the
+   * middle of the screen, so a wider screen keeps the layout of a 1440 one.
    */
   @media (min-width: 1320px) {
     .page-top-clear .page-art {
+      right: max(0px, calc(50% - 720px));
       width: auto;
       aspect-ratio: 16 / 9;
       -webkit-mask-image: linear-gradient(90deg, transparent, #000 32%), linear-gradient(#000 88%, transparent);
       mask-image: linear-gradient(90deg, transparent, #000 32%), linear-gradient(#000 88%, transparent);
+    }
+  }
+
+  /* Past the stage the picture's right edge is in view, so it dissolves too */
+  @media (min-width: 1441px) {
+    .page-top-clear .page-art {
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 32%, #000 86%, transparent), linear-gradient(#000 88%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 32%, #000 86%, transparent), linear-gradient(#000 88%, transparent);
     }
   }
 
