@@ -57,7 +57,13 @@ describe('service art', () => {
     const source = read(path);
     expect(source).toContain(usage);
     // No surface picks a picture of its own.
-    expect(source).not.toMatch(/scenes\.(?!dawn\b)\w+|screens\.|supermogActivity/);
+    // The one scene a surface may name is its closing band's: dawn on /services, the bus stop on a service's page.
+    expect(source).not.toMatch(/scenes\.(?!(?:dawn|busStop)\b)\w+|screens\.|supermogActivity/);
+  });
+
+  it('closes every service page on the bus stop scene, above Tell Us What You Need', () => {
+    expect(read('src/layouts/ServicePage.astro')).toMatch(/<SceneBand scene=\{scenes\.busStop\} scenePosition="0% center">\s+<h2 class="title-section">\s+Tell Us What You Need/);
+    expect(read('src/data/scenes.ts')).toMatch(/busStop: \{\n    src: busStop,\n    alt: '[^']*bus shelter[^']*',/);
   });
 
   it('reads the scene from service-art.ts in the card and at the top of the page', () => {
