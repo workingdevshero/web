@@ -5,6 +5,7 @@
  * service cannot be listed without a scene. ServiceArt.astro draws the cards;
  * ServicePage.astro draws the top of the page.
  */
+import { sceneLoops, type SceneLoop } from './scene-loops';
 import { scenes, type Scene } from './scenes';
 import type { ServiceSlug } from './services';
 
@@ -12,26 +13,29 @@ export interface ServiceArt {
   scene: Scene;
   /** Which part of the scene to keep at the top of the service's page, as a CSS object-position. */
   position?: string;
-  /** A loop of the scene under public/, with its first frame, played at the top of the service's page on wide screens. */
-  video?: { src: string; poster: string };
+  /** A loop of the scene, played at the top of the service's page on wide screens. */
+  video: SceneLoop;
 }
 
 export const serviceArt: Record<ServiceSlug, ServiceArt> = {
   'full-stack': {
     scene: scenes.cityLights,
     position: '58% 40%',
+    video: sceneLoops.cityLights,
   },
   automations: {
     scene: scenes.onCall,
     position: '78% 50%',
+    video: sceneLoops.onCall,
   },
   factory: {
     scene: scenes.lair,
     position: '45% 40%',
-    video: { src: '/videos/heroic-lofi-lair-loop.mp4', poster: '/images/blog/heroic-lofi-lair.jpg' },
+    video: sceneLoops.lair,
   },
   consulting: {
     scene: scenes.street,
     position: '70% 40%',
+    video: sceneLoops.street,
   },
 };

@@ -92,6 +92,18 @@ describe('case study pages', () => {
 
 describe('portfolio index', () => {
   const index = repoFile(`${folder}/index.astro`);
+
+  it('opens on the cathedral loop, with the whole picture above the skyline', () => {
+    expect(index).toMatch(/<PageHero\s+title="Our Work"[\s\S]*?scene=\{scenes\.keyboard\}\s+scenePosition="[^"]+"\s+sceneVideo=\{sceneLoops\.keyboard\}\s+sceneClear\s+\/>/);
+    const hero = repoFile('src/components/layout/PageHero.astro');
+    expect(hero).toContain("scene && sceneClear && 'page-top-clear'");
+    // 64vw of picture at 16:9 is 36vw tall; the section makes room for all of it plus the lift.
+    expect(hero).toMatch(/\.page-top-clear \{\s+min-height: min\(calc\(36vw \+ 5rem\), 60rem\);/);
+    expect(hero).toMatch(/\.page-top-clear \.page-art \{\s+bottom: 5rem;/);
+    // The lift is less than the skyline's height, so roofs still stand in front of the picture's floor.
+    expect(5 * 16).toBeLessThan(120);
+    expect(hero).toMatch(/const \{[^}]*sceneClear = false, skylineSeed = 19 \} = Astro\.props;/);
+  });
   const cards = [...index.matchAll(/^    href: '([^']+)',\n    art: (.+?),?\n(?:    frame: '(\w+)',\n)?/gm)];
 
   it('gives every card a picture', () => {

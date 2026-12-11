@@ -6,6 +6,7 @@ import Arrow from '@components/ui/Arrow.astro';
 import Button from '@components/ui/Button.astro';
 import { Image } from 'astro:assets';
 import LitWindow from '@components/ui/LitWindow.astro';
+import { sceneLoops } from '@/data/scene-loops';
 import { scenes, type Scene } from '@/data/scenes';
 import { screens, supermogActivity, type PublicScreen, type Screen } from '@/data/screens';
 
@@ -130,6 +131,8 @@ const artSizes = {
     lede="Our own products, and the apps and automations we built for clients. Each case study shows what we built and what we built it with."
     scene={scenes.keyboard}
     scenePosition="62% 45%"
+    sceneVideo={sceneLoops.keyboard}
+    sceneClear
   />
 
   <!-- Projects Grid -->

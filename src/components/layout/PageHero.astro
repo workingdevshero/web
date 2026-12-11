@@ -27,11 +27,17 @@ interface Props {
    * (src/lib/hero-video.ts).
    */
   sceneVideo?: { src: string; poster: string };
+  /**
+   * For a scene whose subject sits at the bottom of the frame. On wide screens
+   * the section grows to the picture's height and the picture stops short of
+   * the skyline, so the roofs cover only its floor.
+   */
+  sceneClear?: boolean;
   /** Each seed draws a different skyline. */
   skylineSeed?: number;
 }
 
-const { title, lede, crumbs = [], scene, scenePosition = '58% 40%', sceneVideo, skylineSeed = 19 } = Astro.props;
+const { title, lede, crumbs = [], scene, scenePosition = '58% 40%', sceneVideo, sceneClear = false, skylineSeed = 19 } = Astro.props;
 const hasMedia = Astro.slots.has('media');
 
 const still = scene && (await getImage({ src: scene.src, widths: SCENE_WIDTHS, format: 'webp' }));
@@ -39,7 +45,7 @@ const still = scene && (await getImage({ src: scene.src, widths: SCENE_WIDTHS, f
 const LOOP_MEDIA = '(min-width: 900px) and (prefers-reduced-motion: no-preference)';
 ---
 
-<section class:list={['page-top under-header', scene && 'page-top-scene', hasMedia && 'page-top-media']}>
+<section class:list={['page-top under-header', scene && 'page-top-scene', scene && sceneClear && 'page-top-clear', hasMedia && 'page-top-media']}>
   {scene && still && (
     <div class="page-art">
       <picture>
@@ -211,6 +217,21 @@ const LOOP_MEDIA = '(min-width: 900px) and (prefers-reduced-motion: no-preferenc
       aspect-ratio: auto;
       -webkit-mask-image: linear-gradient(90deg, transparent 24%, #000 60%);
       mask-image: linear-gradient(90deg, transparent 24%, #000 60%);
+    }
+
+    /* The picture is 64vw wide, so 36vw tall at 16:9. Lifted 5rem, only the tallest roofs reach it. */
+    .page-top-clear {
+      min-height: min(calc(36vw + 5rem), 60rem);
+    }
+
+    .page-top-clear .page-art {
+      bottom: 5rem;
+      /* As wide as the tallest section can show whole */
+      max-width: calc(55rem * 16 / 9);
+      -webkit-mask-image: linear-gradient(90deg, transparent 24%, #000 60%), linear-gradient(#000 86%, transparent);
+      mask-image: linear-gradient(90deg, transparent 24%, #000 60%), linear-gradient(#000 86%, transparent);
+      -webkit-mask-composite: source-in;
+      mask-composite: intersect;
     }
 
     .page-head,

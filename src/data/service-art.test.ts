@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
 import { topLevelBoxes } from '../lib/mp4';
+import { sceneLoops } from './scene-loops';
 import { serviceArt } from './service-art';
 import { services, type ServiceSlug } from './services';
 
@@ -91,28 +92,19 @@ describe('service art', () => {
   });
 });
 
-describe("the Software Factory page's loop", () => {
-  const { video } = serviceArt.factory;
-  if (!video) throw new Error('expected the lair scene to have its loop');
+describe("the service pages' loops", () => {
   const HERO = read('src/components/layout/PageHero.astro');
 
-  it('belongs to the lair scene, and no other service has one', () => {
-    expect(sceneFile('factory')).toContain('06-lair');
-    expect(services.filter((service) => serviceArt[service.slug].video).map((service) => service.slug)).toEqual(['factory']);
-  });
-
-  it('is silent H.264 that starts playing before it finishes downloading, under 1 MB', () => {
-    const mp4 = readFileSync(repoFile(`public${video.src}`));
-    expect(mp4.includes('avc1', 0, 'latin1')).toBe(true);
-    expect(mp4.includes('mp4a', 0, 'latin1')).toBe(false);
-    const boxes = topLevelBoxes(mp4);
-    expect(boxes.indexOf('moov')).toBeLessThan(boxes.indexOf('mdat'));
-    expect(mp4.length).toBeLessThanOrEqual(1024 * 1024);
-  });
-
-  it('starts from a poster in public/ that is the size of the loop', async () => {
-    const meta = await sharp(repoFile(`public${video.poster}`)).metadata();
-    expect({ width: meta.width, height: meta.height }).toEqual({ width: 1280, height: 720 });
+  it('plays a loop of its own scene at the top of every service page', () => {
+    expect(Object.fromEntries(services.map((service) => [service.slug, serviceArt[service.slug].video]))).toEqual({
+      'full-stack': sceneLoops.cityLights,
+      automations: sceneLoops.onCall,
+      factory: sceneLoops.lair,
+      consulting: sceneLoops.street,
+    });
+    expect(read('src/layouts/ServicePage.astro')).toContain('sceneVideo={art.video}');
+    // The files themselves are checked in scene-loops.test.ts.
+    for (const service of services) expect(existsSync(repoFile(`public${serviceArt[service.slug].video.src}`))).toBe(true);
   });
 
   it('costs nothing until it is played', () => {
