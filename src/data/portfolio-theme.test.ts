@@ -93,13 +93,14 @@ describe('case study pages', () => {
 describe('portfolio index', () => {
   const index = repoFile(`${folder}/index.astro`);
 
-  it('opens on the cathedral loop, with the whole picture above the skyline', () => {
+  it('opens on the cathedral loop, with the picture lifted above the skyline', () => {
     expect(index).toMatch(/<PageHero\s+title="Our Work"[\s\S]*?scene=\{scenes\.keyboard\}\s+scenePosition="[^"]+"\s+sceneVideo=\{sceneLoops\.keyboard\}\s+sceneClear\s+\/>/);
     const hero = repoFile('src/components/layout/PageHero.astro');
     expect(hero).toContain("scene && sceneClear && 'page-top-clear'");
-    // 64vw of picture at 16:9 is 36vw tall; the section makes room for all of it plus the lift.
-    expect(hero).toMatch(/\.page-top-clear \{\s+min-height: min\(calc\(36vw \+ 5rem\), 60rem\);/);
+    // The section keeps its own height: the picture is lifted, and shown whole where 64% of the screen is wide enough for it.
+    expect(hero).not.toMatch(/\.page-top-clear \{/);
     expect(hero).toMatch(/\.page-top-clear \.page-art \{\s+bottom: 5rem;/);
+    expect(hero).toMatch(/@media \(min-width: 1320px\) \{\s+\.page-top-clear \.page-art \{\s+width: auto;\s+aspect-ratio: 16 \/ 9;/);
     // The lift is less than the skyline's height, so roofs still stand in front of the picture's floor.
     expect(5 * 16).toBeLessThan(120);
     expect(hero).toMatch(/const \{[^}]*sceneClear = false, skylineSeed = 19 \} = Astro\.props;/);

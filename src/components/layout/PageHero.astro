@@ -29,8 +29,8 @@ interface Props {
   sceneVideo?: { src: string; poster: string };
   /**
    * For a scene whose subject sits at the bottom of the frame. On wide screens
-   * the section grows to the picture's height and the picture stops short of
-   * the skyline, so the roofs cover only its floor.
+   * the picture stops 5rem above the ground, so the roofs cover only its
+   * floor, and from 1320 pixels wide it is shown whole at the section's height.
    */
   sceneClear?: boolean;
   /** Each seed draws a different skyline. */
@@ -219,17 +219,11 @@ const LOOP_MEDIA = '(min-width: 900px) and (prefers-reduced-motion: no-preferenc
       mask-image: linear-gradient(90deg, transparent 24%, #000 60%);
     }
 
-    /* The picture is 64vw wide, so 36vw tall at 16:9. Lifted 5rem, only the tallest roofs reach it. */
-    .page-top-clear {
-      min-height: min(calc(36vw + 5rem), 60rem);
-    }
-
+    /* For sceneClear: the picture stops 5rem above the ground, where only the tallest roofs reach it */
     .page-top-clear .page-art {
       bottom: 5rem;
-      /* As wide as the tallest section can show whole */
-      max-width: calc(55rem * 16 / 9);
-      -webkit-mask-image: linear-gradient(90deg, transparent 24%, #000 60%), linear-gradient(#000 86%, transparent);
-      mask-image: linear-gradient(90deg, transparent 24%, #000 60%), linear-gradient(#000 86%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent 24%, #000 60%), linear-gradient(#000 88%, transparent);
+      mask-image: linear-gradient(90deg, transparent 24%, #000 60%), linear-gradient(#000 88%, transparent);
       -webkit-mask-composite: source-in;
       mask-composite: intersect;
     }
@@ -249,6 +243,20 @@ const LOOP_MEDIA = '(min-width: 900px) and (prefers-reduced-motion: no-preferenc
       grid-template-columns: 5fr 6fr;
       align-items: center;
       gap: 3.5rem;
+    }
+  }
+
+  /*
+   * From here a 16:9 picture as tall as the section fits in its 64%, so
+   * sceneClear shows it whole. Its left third, which is wall in such a scene,
+   * dissolves into the sky.
+   */
+  @media (min-width: 1320px) {
+    .page-top-clear .page-art {
+      width: auto;
+      aspect-ratio: 16 / 9;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 32%), linear-gradient(#000 88%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 32%), linear-gradient(#000 88%, transparent);
     }
   }
 
