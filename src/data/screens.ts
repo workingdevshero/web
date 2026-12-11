@@ -10,6 +10,7 @@
  */
 import type { ImageMetadata } from 'astro';
 import automateItBoard from '../assets/images/screens/automate-it-board.png';
+import automateItSchedule from '../assets/images/screens/automate-it-schedule.png';
 import heyBibleAudiobook from '../assets/images/screens/hey-bible-audiobook.webp';
 import heyBibleWeb from '../assets/images/screens/hey-bible-web.webp';
 import olympiaSignIn from '../assets/images/screens/olympia-sign-in.png';
@@ -30,6 +31,10 @@ export const screens = {
   automateItBoard: {
     src: automateItBoard,
     alt: "Automate It's task board, with columns for upcoming, in progress, needs review and approved",
+  },
+  automateItSchedule: {
+    src: automateItSchedule,
+    alt: "Automate It's schedule in month view: a month of automation runs, scheduled posts and posts waiting for review",
   },
   olympiaSignIn: {
     src: olympiaSignIn,

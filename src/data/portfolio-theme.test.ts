@@ -112,6 +112,17 @@ describe('portfolio index', () => {
   });
   const cards = [...index.matchAll(/^    href: '([^']+)',\n    art: (.+?),?\n(?:    frame: '(\w+)',\n)?/gm)];
 
+  it('shows Automate It with its schedule, so two task boards do not sit side by side', () => {
+    // Its card is next to the Software Factory's, whose picture is Supermog's board.
+    for (const source of [index, repoFile('src/components/home/PortfolioPreview.astro')]) {
+      expect(source).toMatch(/href: '\/portfolio\/automate-it',\n    art: screens\.automateItSchedule,/);
+      expect(source).not.toContain('screens.automateItBoard');
+    }
+    expect(repoFile('src/data/screens.ts')).toMatch(/automateItSchedule: \{\n    src: automateItSchedule,\n    alt: "[^"]*schedule in month view[^"]*",/);
+    // The board is still what the AI Automations page shows.
+    expect(repoFile('src/pages/services/automations.astro')).toContain('screens.automateItBoard');
+  });
+
   it('gives every card a picture', () => {
     expect(cards).toHaveLength(caseStudies.length);
     expect(index).toMatch(/<div class:list=\{\['room-art'[^>]+>\s+<LitWindow\b/);
