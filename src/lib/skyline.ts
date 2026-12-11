@@ -18,6 +18,8 @@ export interface SkylineWindow extends SkylineRect {
 }
 
 export interface Skyline {
+  /** Where the drawing starts: the left edge of its viewBox. */
+  x: number;
   width: number;
   height: number;
   /** Buildings and what stands on their roofs: water towers, stair bulkheads, antennas. */
@@ -30,6 +32,7 @@ export interface SkylineOptions {
   height?: number;
   /** Share of windows that are lit in an ordinary building, 0 to 1. */
   lit?: number;
+  /** Width of the drawing. A screen narrower than this sees the middle of it. */
   width?: number;
 }
 
@@ -45,6 +48,20 @@ function random(seed: number): () => number {
   };
 }
 
+/**
+ * The widest screen the row is drawn for: a 4K one. Skyline.astro shows the row
+ * at one pixel a unit and slices off the ends a narrower screen has no room
+ * for. A wider screen would magnify the row to reach both sides, and the fixed
+ * height would then crop the roofs.
+ */
+export const SKYLINE_WIDTH = 3840;
+/**
+ * The middle of the row is drawn first, left to right from x = 0, and the row
+ * then grows outwards from it. Drawing a wider row adds buildings at its ends
+ * and leaves the ones a phone or a laptop shows where they are.
+ */
+const MIDDLE_WIDTH = 1440;
+
 const BUILDING_WIDTHS = [34, 42, 52, 60, 72, 88, 104];
 /** Most buildings touch; some leave an alley. Nothing narrower, which would read as a crack over a bright scene. */
 const GAPS = [0, 0, 0, 6];
@@ -52,7 +69,7 @@ const GAPS = [0, 0, 0, 6];
 const OCCUPANCY = [0, 0.5, 1, 1, 1.6];
 const WINDOW_GLOW = [0.5, 0.7, 0.9, 1];
 
-export function skyline(seed: number, { height = 120, lit = 0.3, width = 1440 }: SkylineOptions = {}): Skyline {
+export function skyline(seed: number, { height = 120, lit = 0.3, width = SKYLINE_WIDTH }: SkylineOptions = {}): Skyline {
   const next = random(seed);
   const pick = <T>(items: readonly T[]): T => items[Math.floor(next() * items.length)];
 
@@ -60,11 +77,10 @@ export function skyline(seed: number, { height = 120, lit = 0.3, width = 1440 }:
   const windows: SkylineWindow[] = [];
   const shortest = Math.floor(height * 0.26);
   const tallest = Math.floor(height * 0.9);
+  const left = (MIDDLE_WIDTH - width) / 2;
+  const right = left + width;
 
-  // Start and end past the edges, so the row has no gap when the SVG is sliced to fit.
-  let x = -12;
-  while (x < width + 12) {
-    const w = pick(BUILDING_WIDTHS);
+  const build = (x: number, w: number): void => {
     const h = shortest + Math.floor(next() * (tallest - shortest + 1));
     const top = height - h;
     silhouette.push({ x, y: top, width: w, height: h });
@@ -99,11 +115,24 @@ export function skyline(seed: number, { height = 120, lit = 0.3, width = 1440 }:
         }
       }
     }
+  };
 
+  // The middle, then on to the right. The row ends past each edge, so it has no gap when the SVG is sliced to fit.
+  let x = -12;
+  while (x < right + 12) {
+    const w = pick(BUILDING_WIDTHS);
+    build(x, w);
     x += w + pick(GAPS);
   }
+  // Then leftwards from the first building.
+  x = -12;
+  while (x > left - 12) {
+    const w = pick(BUILDING_WIDTHS);
+    x -= w + pick(GAPS);
+    build(x, w);
+  }
 
-  return { width, height, silhouette, windows };
+  return { x: left, width, height, silhouette, windows };
 }
 
 /** One SVG path for a set of rectangles: far smaller in the page than a `<rect>` each. */

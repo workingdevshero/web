@@ -65,7 +65,7 @@ Headings are left-aligned, in Title Case, and never gold except one phrase in th
 - **`SectionLabel`**: the small label alone, for a heading you write by hand. It names the section in a word or two.
 - **`LitWindow`**: the frame for every picture; see Images.
 - **`ScreenPanel`**: a raised panel for one product or feature, with its copy on the left and one lit screenshot running off the right edge. Put the label, heading, text and actions in its slot. The home page's Automate It section is one.
-- **`Skyline`**: the row of buildings that marks a change of ground. It is pinned to the bottom of the section above the change, which must be `relative` and keep about 9rem of bottom padding; `fill` is the ground below. `PageHero` and the footer already have one, so a page rarely needs another. Give each one on a page a different `seed`.
+- **`Skyline`**: the row of buildings that marks a change of ground. It is pinned to the bottom of the section above the change, which must be `relative` and keep about 9rem of bottom padding; `fill` is the ground below. The row is drawn as wide as a 4K screen and is never stretched: a narrower screen shows the middle of it, so `height` (120 by default) is its height in pixels on every screen. `PageHero` and the footer already have one, so a page rarely needs another. Give each one on a page a different `seed`.
 - **`Arrow`**: the arrow after a link's text. It nudges when its link, or an ancestor with class `group`, is hovered. Use it where the old pages typed `→`.
 - **`Card`**: a boxed card, for one item that stands alone, such as a person or a form. For several parallel items use `.bays` or `.rooms`.
 - **`SocialIcons`**: social links as icons, or as names with `text`.

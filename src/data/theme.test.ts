@@ -126,6 +126,23 @@ describe('shared components', () => {
     expect(skyline).toContain('aria-hidden="true"');
   });
 
+  it('gives the skyline the box its drawing is made for: as wide as the screen, as tall as the drawing, sliced to fit', () => {
+    // src/lib/skyline.test.ts works out from these what a screen crops. A box of any other shape would magnify the row.
+    const skyline = read('src/components/ui/Skyline.astro');
+    expect(skyline).toContain('const drawing = skyline(seed, { height });');
+    expect(skyline).toContain('viewBox={`${drawing.x} 0 ${drawing.width} ${drawing.height}`}');
+    expect(skyline).toContain('height={drawing.height}');
+    expect(skyline).toContain('preserveAspectRatio="xMidYMax slice"');
+    expect(read('src/styles/global.css')).toMatch(/\.skyline \{[^}]*\bwidth: 100%;/);
+  });
+
+  it("tucks a closing band under the footer's skyline by that skyline's own height", () => {
+    const height = read('src/components/layout/Footer.astro').match(/<Skyline [^>]*\bheight=\{(\d+)\}/)![1];
+    const css = read('src/styles/global.css');
+    expect(css).toContain(`--skyline-h: ${height}px;`);
+    expect(css).toMatch(/\.tuck-skyline \{\s+margin-bottom: calc\(-1 \* var\(--skyline-h\)\);/);
+  });
+
   it.each(['src/components/layout/PageHero.astro', 'src/components/layout/SceneBand.astro'])(
     '%s renders a section, to sit directly under main',
     (path) => {
