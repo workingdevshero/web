@@ -1,9 +1,9 @@
 ---
-title: "Humans Draw the Chairs, AI Arranges Them: How Two Skills Fixed BugSplat's Social Images"
-description: "BugSplat's first batch of AI hero images looked generic. Two Automate It skills, a folder of hand-drawn art and one rule from BugSplat's CEO turned them into posts that look like BugSplat."
+title: "How We Scheduled 22 BugSplat Posts Through February With Every Image Built From Real Art"
+description: "Twenty-two BugSplat posts are queued for X, Bluesky and LinkedIn through February. Two Automate It skills made sure every image came from BugSplat's hand-drawn art, real screenshots or charts, following one rule from BugSplat's CEO: humans draw the pieces, AI arranges them."
 pubDate: 2026-12-14T12:00:00-05:00
 author: "bobbyg603"
-heroImage: "/images/blog/humans-draw-the-chairs.jpg"
+heroImage: "/images/blog/bugsplat-posts-through-february.jpg"
 categories: ["AI", "Tips & Tricks"]
 tags: ["ai", "generativeai", "design", "automate-it", "claude", "skills", "bugsplat"]
 ---
@@ -12,7 +12,7 @@ Twenty-two BugSplat posts are queued for X and Bluesky from December 14 to Febru
 
 It didn't start that way. [BugSplat](https://bugsplat.com) makes crash reporting tools for games and desktop apps, and its posts run through [Automate It](https://automate.it.com), the content platform we build. In November we cleared BugSplat's backlog and scheduled it. This month we went back for the images, because a lot of them were generic, and some were strange.
 
-The fix came in one working session with Claude Code connected to Automate It: an inventory of BugSplat's real art, two skills that tell Automate It's worker how to use it, and a rule from Joey Plunkett, BugSplat's CEO and cofounder, about which parts a person makes and which parts the AI makes. This post covers all three, and the places where the rule ran into how image models actually work.
+The how is two Automate It skills. **BugSplat Look** tells Automate It's worker to build every image with `edit_image` from files in BugSplat's Brand folder: the mascot, the sticky notes, the splats, the props, real screenshots. It may arrange those pieces, but it may not draw new ones. **No Slop (Images)** asks for one concrete metaphor per story and bans the generic AI look by name. Both skills put into words a rule from Joey Plunkett, BugSplat's CEO and cofounder: humans draw the pieces, and AI arranges them. We built all of it in one working session with Claude Code connected to Automate It, and this post covers the inventory of BugSplat's art, the two skills, and the places where the rule ran into how image models actually work.
 
 ## The First Batch Looked Like Anyone's 🫠
 
@@ -63,7 +63,7 @@ Here is something we learned the hard way: `edit_image` does not paste your file
 
 Text shows the problem most clearly. We captured real Jira, Slack, Azure DevOps and GitLab items that BugSplat had created from a test crash, and asked for screenshot cards. Here is an early Jira attempt:
 
-![An AI-made hero image: a real Jira issue screenshot repainted inside a blue desktop monitor. The text has drifted: the reporter reads "Bubby Calll", the priority label reads "Priurily", and the call stack lines are garbled.](/images/blog/humans-draw-the-chairs/jira-in-a-monitor.jpg)
+![An AI-made hero image: a real Jira issue screenshot repainted inside a blue desktop monitor. The text has drifted: the reporter reads "Bubby Calll", the priority label reads "Priurily", and the call stack lines are garbled.](/images/blog/bugsplat-posts-through-february/jira-in-a-monitor.jpg)
 
 Two things are wrong. The screenshot sits inside a monitor, which makes a small snippet pretend to be a full screen, so the skill now bans devices around screenshots. And the text drifted: the reporter became "Bubby Calll", and the call stack turned into nonsense that looks like code. A later card came back with "Babty Gatt". In our samples, large text such as a dialog title survived the repaint, and dense small text did not, so the skill now tells the worker to zoom in and compare every word with the file.
 
@@ -73,15 +73,15 @@ Even with that check, small text is where this approach is weakest. When an imag
 
 Some posts didn't need a scene at all. "The problems with user-reported bugs" is about how few crashes users bother to report, and the clearest picture of that is a chart. We pulled the top crash groups from a sample BugSplat database, drew a donut with [Chart.js](https://www.chartjs.org/), rendered it in headless Chrome, and paired it with a card holding the one comment a user left on a report: "crashed again lol".
 
-![A BugSplat social card: a donut chart of the top crash groups in a sample Unreal project, with a smaller card in front showing the user comment "crashed again lol".](/images/blog/humans-draw-the-chairs/donut-and-comment-card.jpg)
+![A BugSplat social card: a donut chart of the top crash groups in a sample Unreal project, with a smaller card in front showing the user comment "crashed again lol".](/images/blog/bugsplat-posts-through-february/donut-and-comment-card.jpg)
 
 The 80/20 post got a Pareto chart. Because the database is a sample project, the chart says so in its subtitle, and we asked the worker not to quote its numbers in post text.
 
-![A Pareto chart from a sample Unreal project: blue bars for crashes per crash group, sorted largest first, with a red running-total line crossing a dashed 80% line after six groups.](/images/blog/humans-draw-the-chairs/pareto-chart.png)
+![A Pareto chart from a sample Unreal project: blue bars for crashes per crash group, sorted largest first, with a red running-total line crossing a dashed 80% line after six groups.](/images/blog/bugsplat-posts-through-february/pareto-chart.png)
 
 Posts about how a feature works got diagrams drawn in HTML. This one explains BugSplat's Auto-Group rules with three real-looking call stacks:
 
-![A diagram titled "One rule, three real bugs": three call stacks first grouped together on KERNELBASE!RaiseException, then an Auto-Group rule that ignores frames up to RaiseException, then three separate groups for SaveGame, LoadTexture and ThrowByUser.](/images/blog/humans-draw-the-chairs/auto-group-rules-diagram.png)
+![A diagram titled "One rule, three real bugs": three call stacks first grouped together on KERNELBASE!RaiseException, then an Auto-Group rule that ignores frames up to RaiseException, then three separate groups for SaveGame, LoadTexture and ThrowByUser.](/images/blog/bugsplat-posts-through-february/auto-group-rules-diagram.png)
 
 Charts and diagrams fit Joey's rule well. Code draws exactly what the data says and adds nothing the data doesn't. Real screenshots fit too, and capturing them had a side effect: the same Jira, Slack, Azure DevOps and GitLab items gave BugSplat's documentation fresh screenshots, in five pull requests.
 
