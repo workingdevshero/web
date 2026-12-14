@@ -21,8 +21,15 @@ import {
 const repoFile = (path: string) => fileURLToPath(new URL(`../../${path}`, import.meta.url));
 
 describe('PostHog configuration', () => {
-  it('uses the shared Working Dev\'s Hero project on US Cloud', () => {
-    expect(POSTHOG_KEY).toBe('phc_zJPF68yYJU8yJnwvBG9dss3CuvZN2NbBU4cr7W5qNYKU');
+  it('uses the Working Dev\'s Hero project on US Cloud', () => {
+    expect(POSTHOG_KEY).toBe('phc_vU8JQSV7UJ72tpWn7r65EADrMXguZYzTAif9rqAC8GZx');
+  });
+
+  it('no longer sends to the old shared Default project', () => {
+    expect(POSTHOG_KEY).not.toBe('phc_zJPF68yYJU8yJnwvBG9dss3CuvZN2NbBU4cr7W5qNYKU');
+  });
+
+  it('talks to US Cloud', () => {
     expect(POSTHOG_HOST).toBe('https://us.i.posthog.com');
     expect(POSTHOG_UI_HOST).toBe('https://us.posthog.com');
     expect(posthogConfig.api_host).toBe(POSTHOG_HOST);

@@ -3,16 +3,17 @@ import type { PostHogConfig } from 'posthog-js';
 /**
  * PostHog web analytics for workingdevshero.com.
  *
- * One PostHog project is shared by every Working Dev's Hero site, so each
- * site registers a `product` super property and dashboards filter on it
- * (or on `$host`). The project key is a public, write-only token and is
- * meant to ship in the page source.
+ * Events go to the Working Dev's Hero PostHog project, which this site
+ * shares with wdh.sh; each product (Automate It, Chart Splat, Hey Bible) has
+ * its own project. Each site registers a `product` super property, so
+ * dashboards can tell the two sites apart (or filter on `$host`). The project
+ * key is a public, write-only token and is meant to ship in the page source.
  *
  * Autocapture is off, so beyond pageviews PostHog only hears the events named
  * below. They follow Automate It's convention: snake_case, the thing first and
  * a past-tense verb after it (`task_created`, `signed_up`).
  */
-export const POSTHOG_KEY = 'phc_zJPF68yYJU8yJnwvBG9dss3CuvZN2NbBU4cr7W5qNYKU';
+export const POSTHOG_KEY = 'phc_vU8JQSV7UJ72tpWn7r65EADrMXguZYzTAif9rqAC8GZx';
 
 /** US Cloud ingest endpoint. The site is static assets only, so no proxy. */
 export const POSTHOG_HOST = 'https://us.i.posthog.com';
@@ -20,7 +21,7 @@ export const POSTHOG_HOST = 'https://us.i.posthog.com';
 /** Where toolbar and dashboard links point. */
 export const POSTHOG_UI_HOST = 'https://us.posthog.com';
 
-/** Super property that tells the shared project which site sent the event. */
+/** Super property that tells the project which site sent the event. */
 export const PRODUCT = 'workingdevshero';
 
 export const posthogConfig = {
