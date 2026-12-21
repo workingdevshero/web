@@ -225,6 +225,6 @@ describe('software factory case study', () => {
   });
 
   it('redirects the old /portfolio/supermog URL', () => {
-    expect(repoFile('public/_redirects')).toContain('/portfolio/supermog /portfolio/factory 301');
+    expect(repoFile('public/_redirects')).toContain('/portfolio/supermog /portfolio/factory/ 301');
   });
 });

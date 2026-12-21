@@ -34,3 +34,7 @@
 
 /og-video.mp4
   Cache-Control: public, max-age=86400
+
+# Markdown mirrors of posts are for AI agents; keep search results on the HTML page
+/blog/*.md
+  X-Robots-Tag: noindex

@@ -14,6 +14,8 @@ interface Props {
   video?: string;
   type?: 'website' | 'article';
   chrome?: 'full' | 'none';
+  /** Keep the page out of search results; crawlers still follow its links. */
+  noindex?: boolean;
   /** Article-only: when the post was first published. */
   publishedDate?: Date;
   /** Article-only: when the post was last updated. */
@@ -33,6 +35,7 @@ const {
   video,
   type = 'website',
   chrome = 'full',
+  noindex = false,
   publishedDate,
   updatedDate,
   author,
@@ -116,6 +119,7 @@ const jsonLdHtml = JSON.stringify(jsonLd)
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="canonical" href={canonicalURL} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
 
     <!-- Primary Meta Tags -->
     <title>{title} | Working Dev's Hero</title>
