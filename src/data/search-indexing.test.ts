@@ -19,6 +19,10 @@ describe('addTrailingSlashes', () => {
     'leaves %s alone',
     (html) => expect(fix(html)).toBe(html),
   );
+
+  it('leaves protocol-relative links alone even when the path is a page', () => {
+    expect(addTrailingSlashes('<a href="//about">', () => true)).toBe('<a href="//about">');
+  });
 });
 
 describe('_redirects', () => {
@@ -31,7 +35,13 @@ describe('_redirects', () => {
   it('matches every exact rule with and without the trailing slash', () => {
     const exact = sources.filter((from) => !from.endsWith('*'));
     const twin = (from: string) => (from.endsWith('/') ? from.slice(0, -1) : `${from}/`);
-    expect(exact.filter((from) => !sources.includes(twin(from)))).toEqual([]);
+    const hasTwin = (from: string) => sources.includes(twin(from)) || sources.includes(`${from}/*`);
+    expect(exact.filter((from) => !hasTwin(from))).toEqual([]);
+  });
+
+  it('gives every /x/* splat a rule for the bare /x, which the splat does not match', () => {
+    const splats = sources.filter((from) => from.endsWith('/*'));
+    expect(splats.filter((from) => !sources.includes(from.slice(0, -2)))).toEqual([]);
   });
 
   it('has no duplicate rules, and never redirects to another redirect', () => {

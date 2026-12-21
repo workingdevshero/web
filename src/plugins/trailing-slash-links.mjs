@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
  * @param {(path: string) => boolean} isPage whether a slashless path is a built page
  */
 export function addTrailingSlashes(html, isPage) {
-  return html.replace(/(<a\b[^>]*?\shref=")(\/[^"?#]*[^"?#/])(?=["?#])/g, (match, before, path) =>
+  return html.replace(/(<a\b[^>]*?\shref=")(\/(?!\/)[^"?#]*[^"?#/])(?=["?#])/g, (match, before, path) =>
     isPage(path) ? `${before}${path}/` : match,
   );
 }
