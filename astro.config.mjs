@@ -3,6 +3,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwind from '@astrojs/tailwind';
 import rehypeExternalLinks from './src/plugins/rehype-external-links.mjs';
+import trailingSlashLinks from './src/plugins/trailing-slash-links.mjs';
 import codeTheme, { keepColumns } from './src/plugins/code-theme.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -45,6 +46,8 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
+      // Tag pages are noindex (see src/pages/blog/tag/[tag].astro)
+      filter: (page) => !new URL(page).pathname.startsWith('/blog/tag/'),
       serialize(item) {
         // /blog/<slug> and its /blog/<slug>.md mirror → that post's updatedDate || pubDate.
         // Pages that list posts (home, /blog, category/tag indexes, feeds) → newest post.
@@ -58,6 +61,7 @@ export default defineConfig({
       },
     }),
     tailwind(),
+    trailingSlashLinks(),
   ],
   markdown: {
     rehypePlugins: [rehypeExternalLinks],

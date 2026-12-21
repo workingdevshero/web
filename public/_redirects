@@ -1,49 +1,54 @@
 # Cloudflare Pages redirects for old WordPress URLs
 
-/linktree /links 301
-/link /links 301
+/linktree /links/ 301
+/linktree/ /links/ 301
+/link /links/ 301
+/link/ /links/ 301
 /discord https://discord.gg/UxNXrBukjZ 302
+/discord/ https://discord.gg/UxNXrBukjZ 302
 
 # Short link from the animated link previews videos ("…like workingdevshero.com/previews")
-/previews /blog/animated-link-previews 301
+/previews /blog/animated-link-previews/ 301
+/previews/ /blog/animated-link-previews/ 301
 
 # Old WordPress category pages
-/category/* /blog 301
+/category/* /blog/ 301
 
 # Old WordPress tag pages
-/tag/* /blog 301
+/tag/* /blog/ 301
 
 # Old WordPress author pages
-/author/* /about 301
+/author/* /about/ 301
 
 # Old WordPress pagination
-/page/* /blog 301
+/page/* /blog/ 301
 
 # Old WordPress blog post redirects (WordPress slug -> new slug)
-/hero-stack-chatgpt/* /blog/hero-stack-chatgpt 301
-/hero-stack-midjourney/* /blog/hero-stack-midjourney 301
-/hero-stack-github-copilot/* /blog/hero-stack-github-copilot 301
-/adventures-in-ai-metagpt/* /blog/adventures-in-ai-metagpt 301
-/adventures-in-ai-qr-codes/* /blog/adventures-in-ai-qr-codes 301
-/tips-tricks-deno-scripting/* /blog/tips-tricks-deno-scripting 301
-/productivity-power-ups-treadmill-desk/* /blog/productivity-power-ups-treadmill-desk 301
-/productivity-power-ups-co2-monitoring/* /blog/productivity-power-ups-co2-monitoring 301
-/productivity-power-ups-chatgpt-in-the-car/* /blog/productivity-power-ups-chatgpt-in-the-car 301
-/productivity-power-ups-zbiotics/* /blog/productivity-power-ups-zbiotics 301
-/productivity-power-ups-jocko-go/* /blog/productivity-power-ups-jocko-go 301
-/productivity-power-ups-ketone-iq/* /blog/productivity-power-ups-ketone-iq 301
-/productivity-power-ups-sidecar/* /blog/productivity-power-ups-sidecar 301
-/whats-in-the-mug-september/* /blog/whats-in-the-mug-september 301
-/whats-in-the-mug-may/* /blog/whats-in-the-mug-may 301
-/copilot-shorts-tsconfig/* /blog/copilot-shorts-tsconfig 301
-/copilot-shorts-ts-types/* /blog/copilot-shorts-ts-types 301
-/copilot-shorts-test-data/* /blog/copilot-shorts-test-data 301
-/copilot-shorts-imports/* /blog/copilot-shorts-imports 301
-/copilot-tips-sync-async/* /blog/copilot-tips-sync-async 301
-/publish-wordpress-posts-to-discord/* /blog/publish-wordpress-posts-to-discord 301
-/how-to-start-selling-online/* /blog/how-to-start-selling-online 301
-/working-devs-hero-origin/* /blog/working-devs-hero-origin 301
-/chatgpt-practice-makes-perfect/* /blog/chatgpt-practice-makes-perfect 301
+/hero-stack-chatgpt/* /blog/hero-stack-chatgpt/ 301
+/hero-stack-midjourney/* /blog/hero-stack-midjourney/ 301
+/hero-stack-github-copilot/* /blog/hero-stack-github-copilot/ 301
+/adventures-in-ai-metagpt/* /blog/adventures-in-ai-metagpt/ 301
+/adventures-in-ai-qr-codes/* /blog/adventures-in-ai-qr-codes/ 301
+/tips-tricks-deno-scripting/* /blog/tips-tricks-deno-scripting/ 301
+/productivity-power-ups-treadmill-desk/* https://bobbyg603.com/blog/productivity-power-ups-treadmill-desk/ 301
+/productivity-power-ups-co2-monitoring/* https://bobbyg603.com/blog/productivity-power-ups-co2-monitoring/ 301
+/productivity-power-ups-chatgpt-in-the-car/* https://bobbyg603.com/blog/productivity-power-ups-chatgpt-in-the-car/ 301
+/productivity-power-ups-zbiotics/* https://bobbyg603.com/blog/productivity-power-ups-zbiotics/ 301
+/productivity-power-ups-jocko-go/* https://bobbyg603.com/blog/productivity-power-ups-jocko-go/ 301
+/productivity-power-ups-ketone-iq/* https://bobbyg603.com/blog/productivity-power-ups-ketone-iq/ 301
+/productivity-power-ups-sidecar/* https://bobbyg603.com/blog/productivity-power-ups-sidecar/ 301
+/productivity-power-ups-how-to-use-chatgpt-in-the-car/* https://bobbyg603.com/blog/productivity-power-ups-chatgpt-in-the-car/ 301
+/whats-in-the-mug-september/* https://bobbyg603.com/blog/whats-in-the-mug-september/ 301
+/whats-in-the-mug-may/* https://bobbyg603.com/blog/whats-in-the-mug-may/ 301
+/copilot-shorts-tsconfig/* /blog/copilot-shorts-tsconfig/ 301
+/copilot-shorts-ts-types/* /blog/copilot-shorts-ts-types/ 301
+/copilot-shorts-test-data/* /blog/copilot-shorts-test-data/ 301
+/copilot-shorts-imports/* /blog/copilot-shorts-imports/ 301
+/copilot-tips-sync-async/* /blog/copilot-tips-sync-async/ 301
+/publish-wordpress-posts-to-discord/* /blog/publish-wordpress-posts-to-discord/ 301
+/how-to-start-selling-online/* https://bobbyg603.com/blog/how-to-start-selling-online/ 301
+/working-devs-hero-origin/* /blog/working-devs-hero-origin/ 301
+/chatgpt-practice-makes-perfect/* /blog/chatgpt-practice-makes-perfect/ 301
 
 # Operations & AI Integration and Custom Automations merged into AI Automations
 # Astro serves directory-style URLs, so the indexed forms end in a slash; _redirects matches each form separately
@@ -53,22 +58,35 @@
 /services/custom-automations/ /services/automations/ 301
 
 # The Supermog case study moved to /portfolio/factory
-/portfolio/supermog /portfolio/factory 301
+/portfolio/supermog /portfolio/factory/ 301
+/portfolio/supermog/ /portfolio/factory/ 301
 
 # Common WordPress paths
 # /wp-admin and /wp-login.php: 410 Gone from the Worker (see worker/index.ts).
-/feed /blog 301
-/rss /blog 301
+/feed /blog/ 301
+/feed/ /blog/ 301
+/rss /blog/ 301
+/rss/ /blog/ 301
 
 
 # Lifestyle posts moved to bobbyg603.com (workingdevshero/web#11)
-/blog/productivity-power-ups-jocko-go https://bobbyg603.com/blog/productivity-power-ups-jocko-go 301
-/blog/productivity-power-ups-ketone-iq https://bobbyg603.com/blog/productivity-power-ups-ketone-iq 301
-/blog/productivity-power-ups-zbiotics https://bobbyg603.com/blog/productivity-power-ups-zbiotics 301
-/blog/productivity-power-ups-co2-monitoring https://bobbyg603.com/blog/productivity-power-ups-co2-monitoring 301
-/blog/productivity-power-ups-treadmill-desk https://bobbyg603.com/blog/productivity-power-ups-treadmill-desk 301
-/blog/productivity-power-ups-sidecar https://bobbyg603.com/blog/productivity-power-ups-sidecar 301
-/blog/productivity-power-ups-chatgpt-in-the-car https://bobbyg603.com/blog/productivity-power-ups-chatgpt-in-the-car 301
-/blog/whats-in-the-mug-may https://bobbyg603.com/blog/whats-in-the-mug-may 301
-/blog/whats-in-the-mug-september https://bobbyg603.com/blog/whats-in-the-mug-september 301
-/blog/how-to-start-selling-online https://bobbyg603.com/blog/how-to-start-selling-online 301
+/blog/productivity-power-ups-jocko-go https://bobbyg603.com/blog/productivity-power-ups-jocko-go/ 301
+/blog/productivity-power-ups-jocko-go/ https://bobbyg603.com/blog/productivity-power-ups-jocko-go/ 301
+/blog/productivity-power-ups-ketone-iq https://bobbyg603.com/blog/productivity-power-ups-ketone-iq/ 301
+/blog/productivity-power-ups-ketone-iq/ https://bobbyg603.com/blog/productivity-power-ups-ketone-iq/ 301
+/blog/productivity-power-ups-zbiotics https://bobbyg603.com/blog/productivity-power-ups-zbiotics/ 301
+/blog/productivity-power-ups-zbiotics/ https://bobbyg603.com/blog/productivity-power-ups-zbiotics/ 301
+/blog/productivity-power-ups-co2-monitoring https://bobbyg603.com/blog/productivity-power-ups-co2-monitoring/ 301
+/blog/productivity-power-ups-co2-monitoring/ https://bobbyg603.com/blog/productivity-power-ups-co2-monitoring/ 301
+/blog/productivity-power-ups-treadmill-desk https://bobbyg603.com/blog/productivity-power-ups-treadmill-desk/ 301
+/blog/productivity-power-ups-treadmill-desk/ https://bobbyg603.com/blog/productivity-power-ups-treadmill-desk/ 301
+/blog/productivity-power-ups-sidecar https://bobbyg603.com/blog/productivity-power-ups-sidecar/ 301
+/blog/productivity-power-ups-sidecar/ https://bobbyg603.com/blog/productivity-power-ups-sidecar/ 301
+/blog/productivity-power-ups-chatgpt-in-the-car https://bobbyg603.com/blog/productivity-power-ups-chatgpt-in-the-car/ 301
+/blog/productivity-power-ups-chatgpt-in-the-car/ https://bobbyg603.com/blog/productivity-power-ups-chatgpt-in-the-car/ 301
+/blog/whats-in-the-mug-may https://bobbyg603.com/blog/whats-in-the-mug-may/ 301
+/blog/whats-in-the-mug-may/ https://bobbyg603.com/blog/whats-in-the-mug-may/ 301
+/blog/whats-in-the-mug-september https://bobbyg603.com/blog/whats-in-the-mug-september/ 301
+/blog/whats-in-the-mug-september/ https://bobbyg603.com/blog/whats-in-the-mug-september/ 301
+/blog/how-to-start-selling-online https://bobbyg603.com/blog/how-to-start-selling-online/ 301
+/blog/how-to-start-selling-online/ https://bobbyg603.com/blog/how-to-start-selling-online/ 301
