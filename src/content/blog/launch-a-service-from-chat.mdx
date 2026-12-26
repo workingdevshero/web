@@ -8,7 +8,7 @@ tags: ["ai", "claude-code", "mcp", "cloudflare", "clerk", "stripe", "agents"]
 draft: true
 ---
 
-We typed a domain name into a chat and got a price back: $8.20 for the first year and $12.20 a year after that. We told the agent to buy it, and Cloudflare refused the order.
+We typed a domain name into a chat and got a price back: $8.20 for the first year and $12.20 a year after that. We told the agent to buy it, and Cloudflare refused the order. So we bought it ourselves in Cloudflare's dashboard, where the first year cost $1.
 
 Starting a web service usually means a tour of dashboards. The domain, the hosting, the database, the sign-in and the payments each live in a different account, with its own settings pages and its own keys. A coding agent can now reach most of those accounts from the same conversation where it writes the code.
 
@@ -69,6 +69,8 @@ Is example.dev available? Tell me what it costs to register and to renew, and lo
 > This server does not send requests that spend money (domain registration or transfer, credit top-ups, subscriptions, invoice payments, payment methods). Ask the user to do it in the Cloudflare dashboard.
 
 Cloudflare gave the same answer when the agent tried to turn on auto-renew for a domain we already own, because auto-renew approves a future charge. We did both ourselves in the Cloudflare dashboard, then asked the agent to confirm them. Domain registrations are non-refundable, so check the spelling and the price before you confirm.
+
+The $1 price at checkout was a surprise, because the agent had quoted us $8.20. People have [posted about the lower price since August 2026](https://x.com/Vincent_AINotes/status/2083389350596039021), and [a deal site](https://textfrog.com/offer/cloudflare) lists the terms: $1 for the first year of a `.dev` or `.app` domain for accounts on Cloudflare's Workers Paid plan, which starts at $5 a month. We found no Cloudflare page that describes the offer. The price lookup our agent used still said $8.20 for a new `.dev` domain after we had paid, so treat an agent's quote as an estimate and read the total at checkout.
 
 ## Open the Links Your Agent Gives You 🔗
 
