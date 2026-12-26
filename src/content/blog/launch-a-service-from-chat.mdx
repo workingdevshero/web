@@ -136,8 +136,21 @@ npx cf deploy --mode staging --secrets-file .dev.vars
 
 The deploy also created the DNS record and the certificate, because the subdomain is listed in the project's configuration. The `--secrets-file` option sent the Clerk key from a local file to Cloudflare, so the key never appeared in the chat.
 
-The site was live, but the computer we were working on could not find it. The agent had looked up the address before it existed, and our network remembered that answer. Asking a public DNS server showed the site was working:
+The site was live, but the computer we were working on could not find it for about half an hour. The agent had looked up the address before it existed, and our network remembered that answer. Asking a public DNS server showed that the address was ready:
 
 ```bash
 dig +short @1.1.1.1 staging.example.com
 ```
+
+## Sign In to It From Claude Code ✅
+
+With the test copy online, we could try what a customer would do first: connect Claude Code and sign in. Two commands were enough:
+
+```bash
+claude mcp add --transport http my-service https://staging.example.com/mcp
+claude mcp login my-service
+```
+
+The second command opened Clerk's consent screen, which named the person, their organization and what Claude Code was asking to see. The agent went through the screen itself in a test browser, as one of Clerk's test users. It then started a new Claude Code session, had that session add an item to the service, and opened the live page to check that the item was there.
+
+A test like this one covers the sign-in, the agent connection, the database and the page together. Run it before you point your real domain at the service.
