@@ -40,6 +40,8 @@ gh auth login
 
 We were already signed in to `wrangler`, Cloudflare's CLI for Workers. In December 2026 Cloudflare released version 1.0 of [`cf`](https://developers.cloudflare.com/cf/), which covers its whole platform, and recommends `cf` for new projects, so the first command above signs in to `cf`.
 
+Read the approval screen before you accept it. Ours granted `cf` 478 permission scopes across our Cloudflare account, far more than one project needs. `cf auth login` has a `--scopes` option for requesting a smaller set.
+
 Supabase and Railway each have a CLI and an MCP server too. We chose Cloudflare and Clerk because we already run another service on them.
 
 ## Ask What Each Connection Can Change 🧰
@@ -79,3 +81,63 @@ The $1 price at checkout was a surprise, because the agent had quoted us $8.20. 
 Before we decided to build anything, we asked whether a tool like ours already existed. The agent named an open-source project as the closest match, and its GitHub page returned a 404. A second project it suggested had no stars. The agent had taken both from search results without opening either one.
 
 We pointed that out, and the agent changed how it worked. It opened each page before citing it, and it asked the services themselves what they supported. Asking the Clerk CLI for its own list of commands showed us that it could create our application and change its settings.
+
+## Create the Sign-In Project From the Chat 🔐
+
+Our agent created the Clerk application and chose its sign-in settings without anyone opening Clerk's dashboard. We wanted emailed codes for sign-in, and an organization for every new customer. The agent previewed each settings change with `--dry-run` before applying it:
+
+```bash
+npx clerk apps create "My Service"
+npx clerk config patch --app <app-id> --file config.json --dry-run
+npx clerk config patch --app <app-id> --file config.json
+```
+
+Clerk's documentation did not tell us what happens when somebody with an invitation signs up, so the agent tried it in a real browser. [Clerk's test addresses](https://clerk.com/docs/guides/development/testing/test-emails-and-phones) made that possible without a mailbox: any email address containing `+clerk_test` accepts the code `424242`.
+
+| Who signs up | What they get |
+| --- | --- |
+| A new person with no invitation | Their own organization, as its admin |
+| An invited person who follows the link | Membership in the organization that invited them |
+| An invited person who skips the link | A choice between joining that organization and creating one |
+
+Clerk already did what we wanted in all three cases, so we wrote no code for it.
+
+## Run the Whole Service on Your Computer 💻
+
+We asked whether the entire service could run locally, and the agent said yes before it had checked the sign-in. The database, the web page and the API all ran on a laptop. Agent sign-in did not, because Clerk only registers MCP servers with an `https` address.
+
+The agent added a second sign-in for local use, with two test people: an admin and a member. The code accepts them only in development builds, and only when the address is `localhost`. We then blocked the internet connection and used the service as both people to confirm that nothing depended on a remote server.
+
+Ask for the same check in your own project:
+
+```text
+Run the whole service on this computer with the internet blocked, including the database and sign-in. Show me what still works, what fails, and what you had to fake. Then prove that the fake sign-in is refused in a production build.
+```
+
+## Have Other Agents Review the Work 👀
+
+A second set of agents reviewed each pull request. They read the changes and started their own copy of the service, and for changes people would see, they recorded a video of the page in use. They found problems that our building agent and its tests had missed:
+
+- **A failure that spread between customers.** When one of a person's organizations had no workspaces left, the list failed for all of their organizations. Our tests only covered people with one organization.
+- **A setup that worked on one machine.** On a fresh copy of the repository, a request without a token returned a 500 error. The building agent had promised a 401, and had tested with its own Clerk key in place.
+- **A session name that was too long.** Most emoji count as one character in Python and two in JavaScript, so a long name with emoji passed the check in our plugin and would have been refused by the service.
+
+Ask the reviewing agent to start from a clean copy and follow only the README. The missing key showed up because the reviewer did not share the first agent's setup.
+
+## Put a Test Copy Online 🚀
+
+Agent sign-in needed a real `https` address, so we put a test copy on a subdomain of a domain we already owned. It has its own database and uses Clerk's development sign-in, which keeps test accounts away from production. These commands created the database, applied its migrations and deployed the service:
+
+```bash
+npx cf d1 create --name my-service-staging
+npx cf d1 migrations apply <database-id>
+npx cf deploy --mode staging --secrets-file .dev.vars
+```
+
+The deploy also created the DNS record and the certificate, because the subdomain is listed in the project's configuration. The `--secrets-file` option sent the Clerk key from a local file to Cloudflare, so the key never appeared in the chat.
+
+The site was live, but the computer we were working on could not find it. The agent had looked up the address before it existed, and our network remembered that answer. Asking a public DNS server showed the site was working:
+
+```bash
+dig +short @1.1.1.1 staging.example.com
+```
