@@ -1,0 +1,79 @@
+---
+title: "How to Launch a New Web Service From a Coding Agent Chat"
+description: "We are setting up a new web service from one Claude Code conversation. Here is what the agent handled, the commands and prompts we used, and the steps that needed a person."
+pubDate: 2026-12-26T12:00:00-05:00
+author: "bobbyg603"
+categories: ["AI", "Tutorials"]
+tags: ["ai", "claude-code", "mcp", "cloudflare", "clerk", "stripe", "agents"]
+draft: true
+---
+
+We typed a domain name into a chat and got a price back: $8.20 for the first year and $12.20 a year after that. We told the agent to buy it, and Cloudflare refused the order.
+
+Starting a web service usually means a tour of dashboards. The domain, the hosting, the database, the sign-in and the payments each live in a different account, with its own settings pages and its own keys. A coding agent can now reach most of those accounts from the same conversation where it writes the code.
+
+We are building a new service for developers this way, doing as much of the setup as we can from one [Claude Code](https://claude.com/claude-code) chat. This article follows the build in order and marks every step where a person had to take over.
+
+## Connect Your Accounts First 🔌
+
+An agent can only set up what it can sign in to. These connections were in place before we asked for anything:
+
+| Service | How the agent reaches it | What it handles |
+| --- | --- | --- |
+| Cloudflare | MCP server and the `wrangler` CLI | Domain lookups, DNS, hosting and the database |
+| Clerk | `clerk` CLI | Sign-in |
+| GitHub | `gh` CLI | The repository and pull requests |
+
+To add Cloudflare's MCP server to Claude Code, run this command, then type `/mcp` in a session to sign in:
+
+```bash
+claude mcp add --transport http cloudflare https://mcp.cloudflare.com/mcp
+```
+
+The command line tools each have their own sign-in, which opens your browser:
+
+```bash
+npx wrangler login
+npx clerk auth login
+gh auth login
+```
+
+Supabase and Railway each have a CLI and an MCP server too. We chose Cloudflare and Clerk because we already run another service on them.
+
+## Ask What Each Connection Can Change 🧰
+
+We planned to set up sign-in through Clerk's MCP server. [Clerk's documentation](https://clerk.com/docs/cli) describes that server as a source of SDK snippets and implementation patterns, so it helps an agent write the code. The Clerk CLI is the tool that changes your account. `clerk apps create` makes a new application, and `clerk config patch --dry-run` shows a settings change before you apply it.
+
+Ask the agent to list what each connection can read and what it can change before you plan around it:
+
+```text
+List the accounts you can reach from here. For each one, tell me what you can
+read, what you can change, and what I would have to do myself. Only read for
+now, and don't create or change anything.
+```
+
+## Have the Agent Check Names Before You Pick One 🔎
+
+We went through several names. For each one, the agent checked whether the domain was registered, whether GitHub projects used the name and whether a product already had it. One name we liked belonged to a live product in the same category, on three of the domains we checked, so we moved on.
+
+For the name we chose, the agent asked Cloudflare for the exact price, which is how we got the $8.20 quote. A lookup prompt can be this short:
+
+```text
+Is example.dev available? Tell me what it costs to register and to renew, and
+look for products and GitHub projects that already use the name. Open every
+link before you give it to me, and don't buy anything.
+```
+
+## Expect to Pay for the Domain Yourself 💳
+
+[Cloudflare's documentation](https://developers.cloudflare.com/registrar/registrar-api/) gives "Register example.com on my Cloudflare account" as an example prompt for agents. On December 26, 2026, our order came back with this answer:
+
+> This server does not send requests that spend money (domain registration or transfer, credit top-ups, subscriptions, invoice payments, payment methods). Ask the user to do it in the Cloudflare dashboard.
+
+Cloudflare gave the same answer when the agent tried to turn on auto-renew for a domain we already own, because auto-renew approves a future charge. We did both ourselves in the Cloudflare dashboard, then asked the agent to confirm them. Domain registrations are non-refundable, so check the spelling and the price before you confirm.
+
+## Open the Links Your Agent Gives You 🔗
+
+Before we decided to build anything, we asked whether a tool like ours already existed. The agent named an open-source project as the closest match, and its GitHub page returned a 404. A second project it suggested had no stars. The agent had taken both from search results without opening either one.
+
+We pointed that out, and the agent changed how it worked. It opened each page before citing it, and it asked the services themselves what they supported. Asking the Clerk CLI for its own list of commands showed us that it could do the job we had planned for the MCP server.
