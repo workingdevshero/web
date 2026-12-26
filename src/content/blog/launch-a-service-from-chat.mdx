@@ -33,10 +33,12 @@ claude mcp add --transport http cloudflare https://mcp.cloudflare.com/mcp
 The command line tools each have their own sign-in, which opens your browser:
 
 ```bash
-npx wrangler login
+npx cf auth login
 npx clerk auth login
 gh auth login
 ```
+
+We were already signed in to `wrangler`, Cloudflare's CLI for Workers. In December 2026 Cloudflare released version 1.0 of [`cf`](https://developers.cloudflare.com/cf/), which covers its whole platform, and recommends `cf` for new projects, so the first command above signs in to `cf`.
 
 Supabase and Railway each have a CLI and an MCP server too. We chose Cloudflare and Clerk because we already run another service on them.
 
@@ -47,9 +49,7 @@ We planned to set up sign-in through Clerk's MCP server. [Clerk's documentation]
 Ask the agent to list what each connection can read and what it can change before you plan around it:
 
 ```text
-List the accounts you can reach from here. For each one, tell me what you can
-read, what you can change, and what I would have to do myself. Only read for
-now, and don't create or change anything.
+List the accounts you can reach from here. For each one, tell me what you can read, what you can change, and what I would have to do myself. Only read for now, and don't create or change anything.
 ```
 
 ## Have the Agent Check Names Before You Pick One 🔎
@@ -59,9 +59,7 @@ We went through several names. For each one, the agent checked whether the domai
 For the name we chose, the agent asked Cloudflare for the exact price, which is how we got the $8.20 quote. A lookup prompt can be this short:
 
 ```text
-Is example.dev available? Tell me what it costs to register and to renew, and
-look for products and GitHub projects that already use the name. Open every
-link before you give it to me, and don't buy anything.
+Is example.dev available? Tell me what it costs to register and to renew, and look for products and GitHub projects that already use the name. Open every link before you give it to me, and don't buy anything.
 ```
 
 ## Expect to Pay for the Domain Yourself 💳
