@@ -44,7 +44,9 @@ Supabase and Railway each have a CLI and an MCP server too. We chose Cloudflare 
 
 ## Ask What Each Connection Can Change 🧰
 
-We planned to set up sign-in through Clerk's MCP server. [Clerk's documentation](https://clerk.com/docs/cli) describes that server as a source of SDK snippets and implementation patterns, so it helps an agent write the code. The Clerk CLI is the tool that changes your account. `clerk apps create` makes a new application, and `clerk config patch --dry-run` shows a settings change before you apply it.
+Clerk has an MCP server and a CLI, and our agent misjudged the server. It read [the CLI's documentation](https://clerk.com/docs/cli), which describes the server as a source of code snippets, and told us the server could not change our account. [The server's own guide](https://clerk.com/docs/guides/ai/mcp/clerk-mcp-server) says it can create and configure applications, manage users and set up production.
+
+We are using the CLI, because it was already signed in. `clerk apps create` makes a new application, and `clerk config patch --dry-run` shows a settings change before you apply it.
 
 Ask the agent to list what each connection can read and what it can change before you plan around it:
 
@@ -76,4 +78,4 @@ The $1 price at checkout was a surprise, because the agent had quoted us $8.20. 
 
 Before we decided to build anything, we asked whether a tool like ours already existed. The agent named an open-source project as the closest match, and its GitHub page returned a 404. A second project it suggested had no stars. The agent had taken both from search results without opening either one.
 
-We pointed that out, and the agent changed how it worked. It opened each page before citing it, and it asked the services themselves what they supported. Asking the Clerk CLI for its own list of commands showed us that it could do the job we had planned for the MCP server.
+We pointed that out, and the agent changed how it worked. It opened each page before citing it, and it asked the services themselves what they supported. Asking the Clerk CLI for its own list of commands showed us that it could create our application and change its settings.
