@@ -43,6 +43,11 @@ export const caseStudies: readonly CaseStudy[] = [
     summary: 'A markdown viewer and editor for the web and macOS. Watch Claude edit your docs live, edit them formatted or as raw markdown, and open them as native tabs on macOS.',
   },
   {
+    name: 'WDH BTC',
+    path: '/portfolio/wdh-btc/',
+    summary: 'A Bitcoin cold wallet lookup for iPhone. Paste an address or scan its QR code to see the balance, without connecting the wallet.',
+  },
+  {
     name: 'Chart Splat',
     path: '/portfolio/chartsplat/',
     summary: 'A serverless Chart.js API that converts JSON data into beautiful PNG charts in milliseconds.',

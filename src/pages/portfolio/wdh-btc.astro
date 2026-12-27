@@ -1,0 +1,122 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import PageHero from '@components/layout/PageHero.astro';
+import SceneBand from '@components/layout/SceneBand.astro';
+import Button from '@components/ui/Button.astro';
+import BuiltWith from '@components/portfolio/BuiltWith.astro';
+import CaseSection from '@components/portfolio/CaseSection.astro';
+import Lightbox from '@components/ui/Lightbox.astro';
+import LitWindow from '@components/ui/LitWindow.astro';
+import { scenes } from '@/data/scenes';
+---
+
+<BaseLayout
+  title="WDH BTC - Case Study"
+  description="WDH BTC is our free iPhone app that shows what a Bitcoin cold wallet holds. Paste its address or scan the QR code, and the wallet stays unplugged."
+>
+  <!-- Hero Section -->
+  <PageHero
+    crumbs={[{ label: 'Portfolio', href: '/portfolio' }, { label: 'WDH BTC' }]}
+    title="WDH BTC"
+    lede="See what a Bitcoin cold wallet holds while it stays unplugged. Paste an address or scan its QR code, and the app shows the balance in BTC, satoshis and US dollars."
+  >
+    <ul slot="actions" class="tags w-full">
+      <li>Our Product</li>
+      <li>Mobile App</li>
+      <li>iOS</li>
+      <li>React Native</li>
+    </ul>
+    <LitWindow slot="media" tone="lit" ratio="804 / 1748" class="mx-auto w-[min(60%,16rem)] rounded-panel">
+      <img src="/images/portfolio/wdh-btc/balance.webp" alt="The balance of a Bitcoin address in BTC, satoshis and US dollars, with the current rate" width="804" height="1748" fetchpriority="high" class="lightbox-img cursor-zoom-in" />
+    </LitWindow>
+  </PageHero>
+
+  <!-- Screenshots Section -->
+  <CaseSection title="App Screenshots">
+    <div class="grid grid-cols-3 gap-3 sm:gap-5">
+      <LitWindow tone="lit" small ratio="804 / 1748" class="rounded-panel">
+        <img src="/images/portfolio/wdh-btc/splash.webp" alt="The splash screen: our masked hero behind a laptop with the Bitcoin symbol, on an orange comic book burst" width="804" height="1748" loading="lazy" decoding="async" class="lightbox-img cursor-zoom-in" />
+      </LitWindow>
+      <LitWindow tone="lit" small ratio="804 / 1748" class="rounded-panel">
+        <img src="/images/portfolio/wdh-btc/start.webp" alt="The start screen before the first lookup, with an address field, a search button and a QR code button" width="804" height="1748" loading="lazy" decoding="async" class="lightbox-img cursor-zoom-in" />
+      </LitWindow>
+      <LitWindow tone="lit" small ratio="804 / 1748" class="rounded-panel">
+        <img src="/images/portfolio/wdh-btc/recent.webp" alt="The list of recent balance checks, each with its address and date" width="804" height="1748" loading="lazy" decoding="async" class="lightbox-img cursor-zoom-in" />
+      </LitWindow>
+    </div>
+    <div class="actions mt-8">
+      <Button href="https://apps.apple.com/us/app/id6752259775" variant="secondary" external>
+        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        View on App Store
+      </Button>
+      <Button href="https://btc.workingdevshero.com" variant="secondary" external>
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+        Visit Website
+      </Button>
+    </div>
+  </CaseSection>
+
+  <!-- Overview Section -->
+  <CaseSection title="Overview">
+    <div class="prose prose-rooftop">
+      <p>
+        WDH BTC is a free iPhone app that looks up the balance of a Bitcoin address. It needs only the public address. It never asks for a private key or a recovery phrase, and it can't send bitcoin.
+      </p>
+      <p>
+        The first version reached the App Store as BTC Checker on September 13, 2025, five days after its first commit.
+      </p>
+    </div>
+  </CaseSection>
+
+  <!-- Challenge Section -->
+  <CaseSection title="The Challenge">
+    <div class="prose prose-rooftop">
+      <p>
+        A cold wallet keeps its keys offline, and plugging it in just to check a balance defeats the purpose. Bitcoin's ledger is public, so the address alone is enough to look the balance up.
+      </p>
+      <p>
+        The hard part is doing that on a phone. A Bitcoin address is a long string of letters and numbers that nobody wants to type, and a block explorer's page is full of transaction details when all you want is one number.
+      </p>
+    </div>
+  </CaseSection>
+
+  <!-- Solution Section -->
+  <CaseSection title="Our Solution">
+    <div class="prose prose-rooftop">
+      <p>
+        Point the camera at the wallet's QR code, or paste the address. The app checks that the address is valid, then shows the balance in BTC, satoshis and US dollars, along with the current rate.
+      </p>
+      <p>
+        The last 10 lookups stay on the phone, so checking an address again takes one tap. There's no account to create.
+      </p>
+      <p>
+        Balances and prices come from <a href="https://mempool.space" target="_blank" rel="noopener">mempool.space</a>, a public Bitcoin explorer. The app sends the address straight to mempool.space, and we never receive it.
+      </p>
+    </div>
+  </CaseSection>
+
+  <BuiltWith
+    rows={[
+      ['App', ['React Native', 'TypeScript']],
+      ['QR codes', ['VisionCamera']],
+      ['Balances and prices', ['mempool.space API']],
+      ['Recent lookups', ['AsyncStorage']],
+    ]}
+  />
+
+  <!-- CTA Section -->
+  <SceneBand scene={scenes.capeOnDusk}>
+    <h2 class="title-section">Have an App in Mind?</h2>
+    <p class="subhead">Tell us what it should do. We'll take it from the first screen to the App Store.</p>
+    <div class="actions mt-3">
+      <Button href="/contact" variant="primary" size="lg">
+        Start Your Project
+      </Button>
+      <Button href="/portfolio" variant="secondary" size="lg">
+        View More Projects
+      </Button>
+    </div>
+  </SceneBand>
+
+  <Lightbox />
+</BaseLayout>

@@ -169,7 +169,7 @@ describe('Automate It case study', () => {
 });
 
 describe('portfolio case studies', () => {
-  const pages = ['automate-it', 'chartsplat', 'hey-bible', 'markydowny', 'mcp-servers-for-revit', 'olympia-fitness', 'factory', 'wdh-sh'];
+  const pages = ['automate-it', 'chartsplat', 'hey-bible', 'markydowny', 'mcp-servers-for-revit', 'olympia-fitness', 'factory', 'wdh-btc', 'wdh-sh'];
 
   it.each(pages)('%s lists its technologies near the end, with no feature cards', (name) => {
     const page = repoFile(`src/pages/portfolio/${name}.astro`);
