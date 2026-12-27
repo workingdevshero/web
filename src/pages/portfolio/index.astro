@@ -131,8 +131,8 @@ const artSizes = {
   phone: '180px',
   scene: '(min-width: 800px) 50vw, 100vw',
   screen: '(min-width: 800px) 560px, 100vw',
-  // With an odd number of cards, the last one spans the whole row from 800px (.rooms in global.css).
-  wide: '(min-width: 800px) 75rem, 100vw',
+  // With an odd number of cards, the last one spans the whole row from 800px (.rooms in global.css), as wide as .wrap.
+  wide: '(min-width: 800px) min(75rem, 100vw - 2.5rem), 100vw',
 };
 const stretchesLast = (index: number) => projects.length % 2 === 1 && index === projects.length - 1;
 ---
