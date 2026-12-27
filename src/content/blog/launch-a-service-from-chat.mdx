@@ -154,3 +154,61 @@ claude mcp login my-service
 The second command opened Clerk's consent screen, which named the person, their organization and what Claude Code was asking to see. The agent went through the screen itself in a test browser, as one of Clerk's test users. It then started a new Claude Code session, had that session add an item to the service, and opened the live page to check that the item was there.
 
 A test like this one covers the sign-in, the agent connection, the database and the page together. Run it before you point your real domain at the service.
+
+## Sign Your Windows Programs Without Storing a Key 🔏
+
+Our service comes with a command line program, and Windows warns people about programs from an unknown publisher. A signature puts your company's name on the file. We sign with [Azure Artifact Signing](https://azure.microsoft.com/en-us/pricing/details/artifact-signing/), which costs $9.99 a month on the Basic plan and works from GitHub Actions with no signing key or password stored in GitHub.
+
+One step needs a person and a browser. Microsoft verifies your company before it issues a certificate, and [its guide](https://learn.microsoft.com/en-us/azure/artifact-signing/quickstart) says that check can only be completed in the Azure portal. The guide allows 1 to 30 business days. Ours passed within hours. If the button for a new request is grayed out, give your own account the "Artifact Signing Identity Verifier" role first. Owning the Azure account is not enough.
+
+Once the check has passed, the agent can do the rest with Azure's command line tool. On a Mac, install the tool and sign in:
+
+```bash
+brew install azure-cli
+az login
+az extension add --name artifact-signing
+```
+
+First, create the certificate profile. The validation ID is on the identity check's page in the portal:
+
+```bash
+az artifact-signing certificate-profile create \
+  --resource-group signing --account-name my-company --name my-company \
+  --profile-type PublicTrust --identity-validation-id <validation-id>
+```
+
+Next, create an identity for your release job and tell Azure to accept it only from one GitHub environment:
+
+```bash
+az identity create --resource-group signing --name github-release-signing
+az identity federated-credential create \
+  --resource-group signing --identity-name github-release-signing --name my-service-release \
+  --issuer https://token.actions.githubusercontent.com \
+  --audiences api://AzureADTokenExchange \
+  --subject "<prefix>:environment:release"
+```
+
+The subject has to match what GitHub sends, character for character. Newer repositories include ID numbers in it, so ask GitHub for the prefix:
+
+```bash
+gh api repos/<owner>/<repo>/actions/oidc/customization/sub --jq .sub_claim_prefix
+```
+
+Last, let that identity sign with that one certificate, and with nothing else:
+
+```bash
+az role assignment create \
+  --role "Artifact Signing Certificate Profile Signer" \
+  --assignee-principal-type ServicePrincipal \
+  --assignee-object-id <principal-id> \
+  --scope <certificate-profile-id>
+```
+
+`az identity create` prints the principal ID, and the certificate profile's command prints the profile's ID.
+
+Two details are worth checking in your own setup:
+
+- **The name on the certificate.** Microsoft verified our company's name without its apostrophe. Our release checks who signed each file, and it was looking for the name with the apostrophe, so it would have refused every good signature.
+- **Who can start a release.** Pushing a version tag starts ours, and a tag can point at code that nobody has reviewed. One of the reviewing agents noticed. We added a GitHub rule that lets only admins create release tags, and we limited the `release` environment to the main branch and those tags.
+
+Windows can still show a SmartScreen warning for a new signed file. [Microsoft says](https://learn.microsoft.com/en-us/azure/artifact-signing/faq) the prompt stops once enough people have downloaded it.
