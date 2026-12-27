@@ -47,11 +47,11 @@ describe('Organization', () => {
       addressRegion: 'RI',
       addressCountry: 'US',
     });
-    expect(JSON.stringify(organization)).not.toMatch(/Narragansett|02905/);
+    expect(JSON.stringify(organization)).not.toMatch(/Gould|36728|82801/);
   });
 
-  it('uses the legal name and location the terms page states', () => {
-    expect(repoFile('src/pages/terms.astro')).toContain("Working Dev's Hero LLC, 1180 Narragansett Blvd, Cranston, RI 02905");
+  it('uses the legal name the terms page states, beside the company address', () => {
+    expect(repoFile('src/pages/terms.astro')).toContain("Working Dev's Hero LLC, 30 N Gould St #36728, Sheridan, WY 82801");
   });
 });
 
