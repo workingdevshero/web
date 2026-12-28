@@ -241,10 +241,13 @@ const track = 'h-2.5 overflow-hidden rounded-full border border-line bg-night-2'
   <CaseSection title="The Fleet">
     <div class="prose prose-rooftop">
       <p>
-        Supermog started on hardware we already had and grew as the queue did. Two Raspberry Pi 5s do most of the work. Two old Android phones, retired from daily use, are plugged into them over USB and serve as the test devices. An M6 MacBook Pro joins the fleet when a change needs an iOS simulator or a Mac desktop.
+        Supermog started on hardware we already had and grew as the queue did. Two Raspberry Pi 5s still do most of the work. Two old Android phones, retired from daily use, are plugged into them over USB and serve as the test devices.
       </p>
       <p>
-        Some things a Raspberry Pi cannot do. Android's build tools and its emulator need an x86-64 machine, so we bought a Minisforum MS-A2 mini PC for that work. It also takes everyday jobs, runs our CI, and hosts the Windows virtual machine where we test desktop apps. Each box reports what it is able to do, and the queue gives every job to a box that can do it.
+        Some things a Raspberry Pi cannot do. Android's build tools and its emulator need an x86-64 machine, so we bought a Minisforum MS-A2 mini PC for that work. It also takes everyday jobs, runs our CI, and hosts a Windows virtual machine with four CI runners, where we build and test Windows desktop apps.
+      </p>
+      <p>
+        Apple's tools need a Mac. A Mac mini took over from an M6 MacBook Pro in December. It runs the iOS simulators that phone checks use, builds the iOS app a pull request needs in a throwaway macOS virtual machine, and runs our macOS CI. Each box reports what it is able to do, and the queue gives every job to a box that can do it.
       </p>
       <table>
         <thead>
@@ -280,7 +283,7 @@ const track = 'h-2.5 overflow-hidden rounded-full border border-line bg-night-2'
       ['Core', ['Bun', 'TypeScript']],
       ['Control plane', ['Cloudflare Workers', 'Durable Objects']],
       ['Agents', ['Claude Code', 'Grok', 'Codex', 'OpenCode']],
-      ['Agent boxes', ['Docker']],
+      ['Agent boxes', ['Docker', 'Tart']],
       ['Testing', ['Playwright', 'adb', 'Android emulator', 'iOS simulator']],
       ['GitHub access', ['GitHub App']],
     ]}

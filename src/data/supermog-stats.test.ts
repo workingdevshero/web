@@ -7,10 +7,10 @@ const repoFile = (path: string) => fileURLToPath(new URL(`../../${path}`, import
 
 describe('supermog stats', () => {
   it('adds the outcomes up, and the shares to a whole', () => {
-    expect(pullRequestTotal()).toBe(1042);
-    expect(mergedTotal()).toBe(1011);
+    expect(pullRequestTotal()).toBe(1173);
+    expect(mergedTotal()).toBe(1139);
     const shares = outcomeShares();
-    expect(shares).toEqual({ mergedClean: 91.4, mergedAfterEdits: 5.5, closedUnmerged: 3, reverted: 0.1 });
+    expect(shares).toEqual({ mergedClean: 90.4, mergedAfterEdits: 6.6, closedUnmerged: 2.9, reverted: 0.1 });
     expect(Math.round(Object.values(shares).reduce((a, b) => a + b, 0) * 10) / 10).toBe(100);
   });
 
