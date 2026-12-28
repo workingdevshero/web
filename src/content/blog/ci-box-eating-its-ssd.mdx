@@ -134,5 +134,6 @@ All three fixes went live on the night of December 6. Over the next three days t
 - **Measure a box's writes before deciding how many jobs it can run.** CPU and network were the numbers we tuned on, and neither was the limit.
 - **Treat "every job starts from nothing" as a cost to budget for.** Decide per directory whether a job's files belong on disk, in RAM, or in a cache that outlives the job.
 - **Count RAM disks as memory.** Moving writes to RAM is cheap until every slot does it at once. Size the slot's memory cap for its RAM disks plus its processes, and size the slot count for the box's total.
+- **Remember that everything on the box draws from the same memory.** Months later, three Android emulators for QA left sidekick so little free memory that its CI slots, which wait for room before starting a job, stopped taking work, and pull requests sat waiting on CI. Running one fewer emulator freed 12 GB and the slots started again.
 - **Check what each tool thinks the machine is.** Jest, Playwright and most build tools size themselves by the cores they can see, and a container's CPU limit doesn't change that number.
 - **Track one number per unit of work.** Writes per merged PR told us whether a fix worked; raw daily totals mostly told us how busy the day was.
