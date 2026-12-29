@@ -225,7 +225,7 @@ Strangers could not sign up over the weekend. They could join a waitlist while w
 
 - **How fast.** Each person, and each agent with its own key, gets a set number of requests a minute.
 - **How much.** Each list has a maximum number of unfinished items, and a maximum number added per day.
-- **Who is asking.** Requests that fail to sign in are counted separately. The first version counted them for each key, so somebody guessing keys could use a new one every time. One of the reviewing agents caught that, and the service now counts them for each internet address too.
+- **Who is asking.** Requests that fail to sign in are counted separately. The first version counted them for each internet address, so one misconfigured agent could lock out everybody in the same office. Counting them for each key fixed that, but somebody guessing keys could use a new one every time. The reviewing agents caught both problems, and the service now counts failed sign-ins both ways.
 
 We used [Cloudflare's rate limiting](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/), which describes its limits as approximate. Our test showed the same thing: a quick burst got slightly past the limit before the refusals began.
 
