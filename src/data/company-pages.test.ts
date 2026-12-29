@@ -218,7 +218,7 @@ describe('shop page', () => {
 describe('legal pages', () => {
   it.each(['privacy', 'terms'])('%s sets its text in the long-form column', (name) => {
     expect(source[name]).toContain('<div class="wrap-prose prose prose-rooftop">');
-    expect(source[name]).toContain('Last updated: December 27, 2025');
+    expect(source[name]).toContain('Last updated: December 27, 2026');
   });
 
   it.each(['privacy', 'terms'])('%s closes on how to contact us, with both links', (name) => {
