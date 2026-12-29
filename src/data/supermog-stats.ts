@@ -6,28 +6,28 @@
  */
 export const supermogStats = {
   since: '2026-08-19',
-  asOf: '2026-12-06',
+  asOf: '2026-12-28',
 
   /** Every job a box ran: a develop round, a QA round, a rebase. */
-  runs: 9521,
-  activeDays: 97,
+  runs: 11_215,
+  activeDays: 114,
   busiestDay: { date: '2026-11-24', runs: 741 },
-  repositories: 14,
+  repositories: 21,
   organizations: 2,
 
   /** The terminal fate of each pull request the fleet opened. */
   outcomes: {
-    mergedClean: 953,
-    mergedAfterEdits: 57,
-    closedUnmerged: 31,
+    mergedClean: 1060,
+    mergedAfterEdits: 78,
+    closedUnmerged: 34,
     reverted: 1,
   },
   medianHoursToMerge: 2.4,
 
   /** Across the merged pull requests. */
-  linesAdded: 484_907,
-  linesDeleted: 115_270,
-  fileChanges: 11_636,
+  linesAdded: 564_033,
+  linesDeleted: 128_737,
+  fileChanges: 13_513,
   largestPullRequest: {
     title: 'Move to Angular 22 and Ionic 9',
     project: 'Olympia Fitness',
@@ -41,40 +41,41 @@ export const supermogStats = {
    * carry no cost and the true total is higher.
    */
   spend: {
-    totalUsd: 15_589,
-    runsWithCost: 4903,
-    medianUsdPerMergedPullRequest: 7.31,
+    totalUsd: 17_062,
+    runsWithCost: 6027,
+    medianUsdPerMergedPullRequest: 6.91,
     byStep: [
-      { step: 'Writing the code', usd: 5559 },
-      { step: 'Verifying', usd: 3774 },
-      { step: 'Addressing review', usd: 2467 },
-      { step: 'Reviewing', usd: 2207 },
+      { step: 'Writing the code', usd: 5892 },
+      { step: 'Verifying', usd: 4355 },
+      { step: 'Addressing review', usd: 2719 },
+      { step: 'Reviewing', usd: 2501 },
       { step: 'Learning from review', usd: 924 },
-      { step: 'Resolving conflicts', usd: 654 },
+      { step: 'Resolving conflicts', usd: 671 },
     ],
-    cacheReadTokens: 31_385_000_000,
+    cacheReadTokens: 33_634_000_000,
     inputTokens: 1_034_000_000,
-    outputTokens: 205_000_000,
+    outputTokens: 220_000_000,
   },
 
   /** Wall-clock hours inside each kind of step, summed over every run. */
   hours: {
-    developing: 981,
-    verifying: 365,
-    allRuns: 1772,
+    developing: 1054,
+    verifying: 411,
+    allRuns: 1922,
   },
   verification: {
-    sessions: 2722,
-    medianMinutes: 5.6,
-    longestMinutes: 62,
+    sessions: 3309,
+    medianMinutes: 4.7,
+    longestMinutes: 63,
   },
   longestCodingStepMinutes: 90,
 
   runsByBox: [
-    { box: 'pi-1', hardware: 'Raspberry Pi 5, 8 GB', runs: 4075 },
-    { box: 'pi-2', hardware: 'Raspberry Pi 5, 8 GB', runs: 3379 },
-    { box: 'sidekick', hardware: 'Minisforum MS-A2', runs: 1408 },
-    { box: 'mac', hardware: 'M6 MacBook Pro', runs: 659 },
+    { box: 'pi-1', hardware: 'Raspberry Pi 5, 8 GB', runs: 4964 },
+    { box: 'pi-2', hardware: 'Raspberry Pi 5, 8 GB', runs: 3919 },
+    { box: 'sidekick', hardware: 'Minisforum MS-A2', runs: 1622 },
+    { box: 'mac', hardware: 'M6 MacBook Pro, retired in December', runs: 673 },
+    { box: 'mini', hardware: 'Mac mini, M6, 32 GB', runs: 37 },
   ],
 } as const;
 
