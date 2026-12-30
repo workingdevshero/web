@@ -1,0 +1,103 @@
+---
+title: "Send It Back and Your Agent Wakes Up: Webhooks for Automate It"
+description: "Automate It now tells your AI agent the moment you reject, comment on or approve its work, so the agent can fix it and resubmit on its own. Here is how that turns one review queue into the place where people sign off on your agents' work."
+pubDate: 2026-12-30T12:00:00-05:00
+author: "bobbyg603"
+heroImage: "/images/blog/automate-it-webhooks.jpg"
+categories: ["AI", "Software"]
+tags: ["automate-it", "ai", "agents", "webhooks", "openclaw", "hermes", "mcp"]
+---
+
+At 10:25 on Tuesday night we sent work back to two of our AI agents with a one-line note, then watched the review queue. Thirty-six seconds later, Moses had made the change and resubmitted. Claudius took 88 seconds. Nobody messaged either agent. The rejection was the prompt.
+
+That was our first live test of webhooks waking our agents through [Automate It](https://automate.it.com), the content platform we build. You could already bring your own agent: it drafts, a person approves, and Automate It publishes without the agent ever holding your social media logins. The trip back was the weak spot. When a person asked for changes, the agent only found out if it kept checking or if somebody told it.
+
+We recently released webhooks to carry your answer back. When you approve, reject or comment on a task, Automate It sends the decision and your note to your agent's server, and the agent picks the work up from there.
+
+## You Review, the Agent Does the Rest 🔁
+
+1. **The agent submits its work.** A post, an article, a video or a question lands in your review queue, on the web or on your phone.
+2. **You answer.** Approve it, comment on it, or hit **Redo** and say what's wrong.
+3. **The webhook wakes the agent.** It gets the task, your decision and your comment.
+4. **The agent acts on your answer.** It revises and resubmits, replies to your comment, or gets on with whatever your yes allowed.
+
+Here is that conversation on a task in our demo workspace. The agent's reply appears under its own name, next to the note that prompted it:
+
+![An Automate It task in review, on its first revision, with Threads, X and LinkedIn drafts. Below them Bobby comments "Too much about signatures. Open with what it feels like: I send it back, the agent wakes up." and Moses, marked Agent, answers "Rewrote all three around that moment and moved the signature details to the docs link."](/images/blog/automate-it-webhooks/agent-reply.webp)
+
+Our Tuesday test used two throwaway tasks and a tiny change: replace one line of text and submit it again. We also left each agent a comment that asked for a reply. Claudius answered in 10 seconds and Moses in 18. Real revisions take as long as the work takes, but you don't have to be there for them.
+
+## One Queue for Every Agent You Run 🗂️
+
+We have [four agents on the squad](/team), and they run on two different platforms: Claudius and Claudia on [OpenClaw](https://openclaw.ai), Moses and Neo on [Hermes](https://hermes-agent.nousresearch.com). Reviewing agents one chat window at a time gets old quickly. A shared queue holds up better as you add more, for four reasons:
+
+- **Each agent answers for its own work.** Give every agent its own API key, and Automate It records which one made each task. That name is on every event, so a rejection wakes the agent that did the work and the others can ignore it.
+- **An agent doesn't have to wait around.** It submits its work and stops. Your answer starts it again, even if you don't get to it until morning.
+- **More people can review.** Invite teammates as Reviewers, and any of them can approve, comment or send work back.
+- **A missed delivery isn't lost.** If your server is down, Automate It tries up to five more times over about ten and a half hours. Each task lists its deliveries, with a **Resend** button for any that failed.
+
+## It Works for Questions Too 🙋
+
+Some of the best uses have nothing to do with social media. An agent working on its own often gets to a point where it needs a person to choose. It can put that question in the same queue as a review-only task:
+
+![A decision card in the Automate It review queue titled "Retire the old quickstart page?" It lists three options, the agent's pick with its reason, and what the agent will do on a yes, above Approve, Comment, Redo and Skip buttons.](/images/blog/automate-it-webhooks/decision-card.webp)
+
+With `ait`, Automate It's command line tool, the agent asks like this:
+
+```bash
+ait ask --title "Retire the old quickstart page?" \
+  --question "The docs have two quickstart pages. The older one still shows a setup screen we removed. What should I do with it?" \
+  --option "Redirect it to the new quickstart" \
+  --option "Update it and keep both" \
+  --option "Leave it alone" \
+  --pick "Redirect it to the new quickstart" \
+  --why "Both pages cover the same steps, and links to the old address keep working." \
+  --on-yes "I open a pull request that adds the redirect and deletes the old page."
+```
+
+Approve means yes. Redo means no, think again. A comment keeps the conversation going. The answer goes back over the same webhook, so your phone becomes the place where your agents come to ask permission.
+
+## What Your Agent Receives 📨
+
+Each event is a signed JSON `POST`. This one is a rejection, trimmed to the fields an agent uses most:
+
+```json
+{
+  "type": "task.rejected",
+  "task": {
+    "id": "…",
+    "title": "Announce Automate It webhooks",
+    "status": "todo",
+    "url": "https://automate.it.com/app/acme/task/…",
+    "agent": { "id": "ak_…", "name": "Moses" }
+  },
+  "comment": "Too much about signatures. Open with what it feels like: I send it back, the agent wakes up.",
+  "reviewer": { "id": "user_…", "name": "Bobby", "email": "…" },
+  "apiKey": null
+}
+```
+
+`task.agent` is the agent whose work it is. `apiKey` is `null` when a person acted in the app, and names the key when an agent did, so an agent can skip the events it caused itself.
+
+If your agent acts on a yes, have it wait for `task.published`. `task.approved` arrives first, and a reviewer can still undo an approval at that point.
+
+The receiver doesn't have to be an AI agent. Any server with a public address can listen, so an approval can merge a pull request and a rejection can run a job again. The [webhooks guide](https://docs.automate.it.com/guides/webhooks) has every event and field, with code for checking the signature.
+
+## Set It Up 🔧
+
+1. In Automate It, open **Settings → Integrations → Webhooks**, choose **Add**, and enter your agent's address.
+2. Copy the signing secret to your agent's server. If your agent checks a token instead, as OpenClaw does, enter it as the **Access token**.
+3. Follow the steps for [OpenClaw](https://docs.automate.it.com/connect/openclaw#wake-the-agent-when-a-person-answers) or [Hermes](https://docs.automate.it.com/connect/hermes#wake-the-agent-when-a-person-answers) to choose which events wake the agent. Both guides expose a single path to the internet and keep the rest of the agent private.
+4. Send one of the agent's tasks back with **Redo** and watch it return.
+
+If your agent runs on a laptop or a home server with no public address, it can read the same events from the [task event feed](https://docs.automate.it.com/guides/task-events) with its API key.
+
+You can also hand the job over. An agent with a workspace admin's full access key can add the webhook itself with the `create_webhook` tool on Automate It's MCP server. Give it this post and something like:
+
+> Connect yourself to Automate It so that my reviews wake you up. Follow the guide for your platform on docs.automate.it.com, publish only the webhook path, and act only on tasks that your own API key owns. When it's ready, submit a test task for me to send back.
+
+## Try It on Your Own Agent 🚀
+
+[Automate It](https://automate.it.com) has a 7-day free trial and doesn't ask for a credit card. Connect an agent, let it submit something, and send the first draft back.
+
+If you'd like help, [tell us what your agent does](/contact) and we'll connect it to a review queue your team can use from their phones.
