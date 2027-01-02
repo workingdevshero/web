@@ -1,0 +1,118 @@
+---
+title: "How We Built Seven Weeks of BugSplat Posts in a Single Day"
+description: "In one day of work, we queued seven weeks of BugSplat posts for X, Bluesky and LinkedIn. Two Automate It skills made sure every image came from BugSplat's hand-drawn art, real screenshots or charts, following one rule from BugSplat's CEO: humans draw the pieces, AI arranges them."
+pubDate: 2026-12-14T12:00:00-05:00
+author: "bobbyg603"
+heroImage: "/images/blog/bugsplat-posts-through-february.jpg"
+categories: ["AI", "Tips & Tricks"]
+tags: ["ai", "generativeai", "design", "automate-it", "claude", "skills", "bugsplat"]
+---
+
+Twenty-two BugSplat posts are queued for X and Bluesky from December 14 to February 5, and fourteen of them go to LinkedIn too. Every image in that queue is a real screenshot, a chart drawn from data, or a scene built from art that BugSplat's illustrators drew by hand. None of it is the model's idea of what a crash reporting company looks like.
+
+It didn't start that way. [BugSplat](https://bugsplat.com) makes crash reporting tools for games and desktop apps, and its posts run through [Automate It](https://automate.it.com), the content platform we build. In November we cleared BugSplat's backlog and scheduled it. This month we went back for the images, because a lot of them were generic, and some were strange.
+
+The how is two Automate It skills. **BugSplat Look** tells Automate It's worker to build every image with `edit_image` from files in BugSplat's Brand folder: the mascot, the sticky notes, the splats, the props, real screenshots. It may arrange those pieces, but it may not draw new ones. **No Slop (Images)** asks for one concrete metaphor per story and bans the generic AI look by name. Both skills put into words a rule from Joey Plunkett, BugSplat's CEO and cofounder: humans draw the pieces, and AI arranges them. We built all of it in one working session with Claude Code connected to Automate It, and this post covers the inventory of BugSplat's art, the two skills, the places where the rule ran into how image models actually work, and how we fixed the images that broke it.
+
+## The First Batch Looked Like Anyone's 🫠
+
+The worker had made BugSplat's hero images with `generate_image` and a short style note. The results had the usual problems. A profile head in the foreground came out wonky. A crowd of cartoon bugs had faces that looked off. Several images sat on small grainy blobs nobody at BugSplat recognized, which turned out to come from an old icon set. When we asked for a wall of sticky notes with player feedback on them, the model drew its own sticky notes.
+
+Joey's review was kind and exact: the post-its "read a little AI-drawn", and the splats weren't BugSplat's splats. BugSplat has real versions of both. The model had never been shown them.
+
+## Joey's Rule 🪑
+
+Along with the real sticky notes and splats, Joey sent the rule we now use for every BugSplat image:
+
+> AI can rearrange the chairs, but humans draw the chairs, at least for now. Compose, resize, remix, make variants, go nuts, as long as the pieces are ours.
+
+His reason is about the pitch. BugSplat sells itself as a human-led team on the customer's side, and hand-made art is one of the few places a stranger scrolling past can feel that. He also made an offer that turned out to matter: if a post needs an asset that doesn't exist, ask, and BugSplat's illustrators will make it.
+
+Joey's rule gives the work a clean split. People make the pieces: the mascot, the notes, the splats, the props, the screenshots. The AI picks the pieces for a story and arranges them. When the pieces can't tell the story, the right outcome is a request to a person.
+
+## Taking Inventory of the Real Art 🗂️
+
+The rule only works if the worker can find the pieces, so the first job was getting BugSplat's art into Automate It's file library.
+
+- **The ready-made files.** On the first night, four parallel agents uploaded 123 PNG and JPG files from the design folder Joey shared and from the BugSplat website repository, and filed them into Brand folders: Cast, Backgrounds, Props, Icons, Logos and so on.
+- **The PSDs.** Much of the art only existed as layers inside 37 Photoshop files, and nothing in the first pass opened them. We read them with [psd-tools](https://github.com/psd-tools/psd-tools), an open-source Python library, and exported each layer as a transparent PNG. Joey's sticky-note PSD alone gave us 22 files: blank notes in three colors, notes with his marker scribbles, five finished handwritten notes and the full header strip.
+- **The pieces hiding inside scenes.** The layers also turned up the fly swatter, shoe, spray can and newspaper as separate props, four more mascot poses, devices, and the icon set without those grainy blobs. Before this, those only existed baked into finished scenes.
+- **The real splats.** We removed every splat in the library and replaced it with the set from BugSplat's website.
+
+## Two Skills: BugSplat Look and No Slop (Images) 🧩
+
+An Automate It skill is a block of instructions, plus attached files and folders, that the worker loads whenever it runs a task the skill is attached to. We wrote two.
+
+**No Slop (Images)** carries the ideas from our [art direction post](/blog/art-direction-beats-prompts) and works for any brand. It explains why a vague prompt returns the model's average look, asks for one concrete metaphor per story staged in a real place, and bans the defaults by name: glowing circuit traces, hexagon meshes, floating holographic UI, red error triangles, text drawn by the model. It also maps BugSplat's common stories to metaphors, such as alerts as a bell ringing on a desk and regressions as the bug climbing back out of the trash can.
+
+**BugSplat Look** is Joey's rule written as instructions. Its first heading is his line, "humans draw the chairs, AI arranges them", and the rest gets specific:
+
+- **`edit_image` only.** The worker never calls `generate_image`. Every image starts from files in the Brand folder.
+- **Every recognizable element comes from a reference file.** That covers the mascot, each note, each splat, each prop, each screenshot and the logo. If an element isn't in Brand, the worker leaves it out or changes the idea.
+- **A map of the pieces.** The skill lists every Brand folder and what is in it, down to which mascot file is on model and which handwritten notes exist.
+- **Pick the format for the story.** Sticky-note scenes are for posts about scattered feedback. Posts about crash data, stacks, symbols and integrations get a screenshot card: a real screenshot floating on BugSplat blue with the full logo and two or three splats.
+- **No new words.** The only readable text allowed is text already in a reference file, like Joey's handwriting or a screenshot.
+- **Ask instead of inventing.** If BugSplat's pieces can't tell the story, the worker leaves a comment on the task saying which asset is missing.
+- **Check before submitting.** The worker compares the result with the reference files and redoes it if a piece looks redrawn or a word in a screenshot changed.
+
+The skills also learn. When we corrected the worker, for example "fewer splats", it saved that correction to the skill's memory, and the next run started with it.
+
+## Where the Rule Meets the Model 🔍
+
+Here is something we learned the hard way: `edit_image` does not paste your files into a new picture. It looks at them and paints the whole image again. Given Joey's real sticky note, it paints a very good copy of Joey's sticky note. The copy is closer than anything `generate_image` produced, and it is still a copy.
+
+Text shows the problem most clearly. We captured real Jira, Slack, Azure DevOps and GitLab items that BugSplat had created from a test crash, and asked for screenshot cards. Here is an early Jira attempt:
+
+![An AI-made hero image: a real Jira issue screenshot repainted inside a blue desktop monitor. The text has drifted: the reporter reads "Bubby Calll", the priority label reads "Priurily", and the call stack lines are garbled.](/images/blog/bugsplat-posts-through-february/jira-in-a-monitor.jpg)
+
+Two things are wrong. The screenshot sits inside a monitor, which makes a small snippet pretend to be a full screen, so the skill now bans devices around screenshots. And the text drifted: the reporter became "Bubby Calll", and the call stack turned into nonsense that looks like code. A later card came back with "Babty Gatt". In our samples, large text such as a dialog title survived the repaint, and dense small text did not, so the skill now tells the worker to zoom in and compare every word with the file.
+
+Even with that check, small text is where this approach is weakest. When an image has to be exact to the pixel, the dependable answer is to layer the real files in code, which the worker can't do yet. We've filed that as a feature request for Automate It.
+
+## Fixing the Text Outside the Worker 🔧
+
+Before the posts went out, we checked every image in the queue against its source, and seven needed work. The Jira, Slack, Azure DevOps and GitLab cards had the text drift described above. Three more looked fine until we zoomed in on the corner: the BugSplat logo had been repainted as a lookalike, close enough to pass at a glance and wrong up close. A logo is text too, and it drifts the same way.
+
+So we split the job in two. First, an image edit model takes things away. We ran the worker's images through [Venice](https://venice.ai), a service that hosts image models from several providers, and asked for one change: erase the logo and blank out the screenshot card. Erasing gives the model nothing to misspell, and what came back was the same scene with an empty card in the middle. Each edit cost about seven cents.
+
+Then code puts the real pieces back. A short Python script using [Pillow](https://python-pillow.org) finds the empty card, crops the original screenshot to fit it, rounds the corners and pastes BugSplat's real logo file in the corner. Every word in the finished card is a pixel from the screenshot we captured. For the three images whose only problem was the logo, the script kept everything else and replaced just the corner.
+
+![The finished Jira card: the real Jira issue screenshot, text intact, on a blue background with BugSplat's real logo in the top left and three splats from BugSplat's library.](/images/blog/bugsplat-posts-through-february/jira-screenshot-card.jpg)
+
+The fixed posts went back into review so a person could approve the new images.
+
+## Rearranging the Chairs, Literally 🪑
+
+The clearest test of Joey's rule came last. BugSplat's Unity SDK deep dive needed a hero image in the same style as its .NET announcement. Our first plan was to have the edit model paint a variation of the .NET image's background, and Joey's rule said no: a new background is a new chair. So the Unity hero reuses the same starry-night scene, unflipped so the mascot stands on the left, with the Unity, C# and C++ logos from BugSplat's library and the call stack from a real Unity crash on top. Code placed every piece, and no model touched the image.
+
+![The Unity SDK Deep Dive hero: BugSplat's starry-night game scene with the knight mascot on the left, Unity, C# and C++ logo tiles, a dark call stack card with C# frames mapped to file and line, and the setup path Edit, Project Settings, BugSplat.](/images/blog/bugsplat-posts-through-february/unity-hero-rearranged.jpg)
+
+## When the Story Is Data, Draw It With Code 📊
+
+Some posts didn't need a scene at all. "The problems with user-reported bugs" is about how few crashes users bother to report, and the clearest picture of that is a chart. We pulled the top crash groups from a sample BugSplat database, drew a donut with [Chart.js](https://www.chartjs.org/), rendered it in headless Chrome, and paired it with a card holding the one comment a user left on a report: "crashed again lol".
+
+![A BugSplat social card: a donut chart of the top crash groups in a sample Unreal project, with a smaller card in front showing the user comment "crashed again lol".](/images/blog/bugsplat-posts-through-february/donut-and-comment-card.jpg)
+
+The 80/20 post got a Pareto chart. Because the database is a sample project, the chart says so in its subtitle, and we asked the worker not to quote its numbers in post text.
+
+![A Pareto chart from a sample Unreal project: blue bars for crashes per crash group, sorted largest first, with a red running-total line crossing a dashed 80% line after six groups.](/images/blog/bugsplat-posts-through-february/pareto-chart.png)
+
+Posts about how a feature works got diagrams drawn in HTML. This one explains BugSplat's Auto-Group rules with three real-looking call stacks:
+
+![A diagram titled "One rule, three real bugs": three call stacks first grouped together on KERNELBASE!RaiseException, then an Auto-Group rule that ignores frames up to RaiseException, then three separate groups for SaveGame, LoadTexture and ThrowByUser.](/images/blog/bugsplat-posts-through-february/auto-group-rules-diagram.png)
+
+Charts and diagrams fit Joey's rule well. Code draws exactly what the data says and adds nothing the data doesn't. Real screenshots fit too, and capturing them had a side effect: the same Jira, Slack, Azure DevOps and GitLab items gave BugSplat's documentation fresh screenshots, in five pull requests.
+
+## The Calendar and the Review Seat 📅
+
+With images settled, we moved BugSplat from one post a day to three a week, on Mondays, Wednesdays and Fridays at 11 a.m. Eastern, skipping Christmas and New Year's Day. Fourteen of the 22 posts also carry a LinkedIn version, two a week.
+
+Every post waits for a person. Automate It's server tells connected agents not to approve or publish unless asked, and Claude Code never approved a post in this session. That review seat earned its keep. Our first LinkedIn brief asked the worker to open each post with business costs like refunds and churn, and the worker wrote framing that the source article never made. Checking the post against the article caught it. The fix was to open with the strongest point the article itself makes, which for that post was its own line about finding defects through your tooling instead of an angry user.
+
+## What's Still Missing 🧰
+
+- **Assets nobody has drawn yet.** There is no magnifying glass, or a dozen other props, in BugSplat's style. Under Joey's rule those are requests for his illustrators, and the skill tells the worker to ask for them in a task comment.
+- **A tool that places files exactly.** The worker still can't layer real pixels in code, so the fixes above ran outside it, in Claude Code. Building that into Automate It is the feature request we filed.
+- **Budget.** The worker's image budget ran out once mid-session. Adding credits fixed it, but plan for redo rounds when you tighten a style: we sent some posts back five or more times.
+
+If your brand has hand-made art, the same setup works for you: put the real pieces in the library, write the rule down as a skill, and keep a person in the review seat. [Automate It](https://automate.it.com) has the skills, the library and the review queue. Tell us how it goes on [X @workingdevshero](https://x.com/workingdevshero).
