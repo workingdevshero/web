@@ -1,0 +1,350 @@
+---
+title: "How to Launch a New Web Service From a Coding Agent Chat"
+description: "We launched a new web service, with sign-ups and payments, from one Claude Code conversation. Here is what the agent handled, the commands and prompts we used, and the steps that needed a person."
+pubDate: 2026-12-29T12:00:00-05:00
+author: "bobbyg603"
+heroImage: "/images/blog/launch-a-service-from-chat.jpg"
+categories: ["AI", "Tutorials"]
+tags: ["ai", "claude-code", "mcp", "cloudflare", "clerk", "stripe", "agents"]
+draft: true
+---
+
+On a Saturday morning in December, we typed a domain name into a chat. By Monday afternoon, anyone could go to that address, create an account and buy a team plan.
+
+Starting a web service usually means a tour of dashboards. The domain, the hosting, the database, the sign-in and the payments each live in a different account, with its own settings pages and its own keys. A coding agent can now reach most of those accounts from the same conversation where it writes the code.
+
+We recently launched a service for developers this way, doing as much of the setup as we could from one [Claude Code](https://claude.com/claude-code) chat. This article follows the build from the first name search to open sign-ups. It includes the prompts and commands we used, the mistakes the agent made, and every step where a person had to take over.
+
+## Connect Your Accounts First 🔌
+
+An agent can only set up what it can sign in to. These are the connections ours used:
+
+| Service | How the agent reaches it | What it handles |
+| --- | --- | --- |
+| Cloudflare | MCP server and the `wrangler` CLI | Domain lookups, DNS, hosting and the database |
+| Clerk | `clerk` CLI | Sign-in |
+| GitHub | `gh` CLI | The repository and pull requests |
+| Stripe | `stripe` CLI | Prices, the billing page and payments |
+
+To add Cloudflare's MCP server to Claude Code, run this command, then type `/mcp` in a session to sign in:
+
+```bash
+claude mcp add --transport http cloudflare https://mcp.cloudflare.com/mcp
+```
+
+The command line tools each have their own sign-in, which opens your browser:
+
+```bash
+npx cf auth login
+npx clerk auth login
+gh auth login
+stripe login
+```
+
+We were already signed in to `wrangler`, Cloudflare's CLI for Workers. In December 2026 Cloudflare released version 1.0 of [`cf`](https://developers.cloudflare.com/cf/), which covers its whole platform, and recommends `cf` for new projects, so the first command above signs in to `cf`.
+
+Read the approval screen before you accept it. Ours granted `cf` 478 permission scopes across our Cloudflare account, far more than one project needs. `cf auth login` has a `--scopes` option for requesting a smaller set.
+
+Supabase and Railway each have a CLI and an MCP server too. We chose Cloudflare and Clerk because we already run another service on them.
+
+## Ask What Each Connection Can Change 🧰
+
+Clerk has an MCP server and a CLI, and our agent misjudged the server. It read [the CLI's documentation](https://clerk.com/docs/cli), which describes the server as a source of code snippets, and told us the server could not change our account. [The server's own guide](https://clerk.com/docs/guides/ai/mcp/clerk-mcp-server) says it can create and configure applications, manage users and set up production.
+
+We used the CLI, because it was already signed in. `clerk apps create` makes a new application, and `clerk config patch --dry-run` shows a settings change before you apply it.
+
+Ask the agent to list what each connection can read and what it can change before you plan around it:
+
+```text
+List the accounts you can reach from here. For each one, tell me what you can read, what you can change, and what I would have to do myself. Only read for now, and don't create or change anything.
+```
+
+## Have the Agent Check Names Before You Pick One 🔎
+
+We went through several names. For each one, the agent checked whether the domain was registered, whether GitHub projects used the name and whether a product already had it. One name we liked belonged to a live product in the same category, on three of the domains we checked, so we moved on.
+
+For the name we chose, the agent asked Cloudflare for the exact price, which is how we got the $8.20 quote. A lookup prompt can be this short:
+
+```text
+Is example.dev available? Tell me what it costs to register and to renew, and look for products and GitHub projects that already use the name. Open every link before you give it to me, and don't buy anything.
+```
+
+## Expect to Pay for the Domain Yourself 💳
+
+[Cloudflare's documentation](https://developers.cloudflare.com/registrar/registrar-api/) gives "Register example.com on my Cloudflare account" as an example prompt for agents. On December 26, 2026, our order came back with this answer:
+
+> This server does not send requests that spend money (domain registration or transfer, credit top-ups, subscriptions, invoice payments, payment methods). Ask the user to do it in the Cloudflare dashboard.
+
+Cloudflare gave the same answer when the agent tried to turn on auto-renew for a domain we already own, because auto-renew approves a future charge. We did both ourselves in the Cloudflare dashboard, then asked the agent to confirm them. Domain registrations are non-refundable, so check the spelling and the price before you confirm.
+
+The $1 price at checkout was a surprise, because the agent had quoted us $8.20. People have [posted about the lower price since August 2026](https://x.com/Vincent_AINotes/status/2083389350596039021), and [a deal site](https://textfrog.com/offer/cloudflare) lists the terms: $1 for the first year of a `.dev` or `.app` domain for accounts on Cloudflare's Workers Paid plan, which starts at $5 a month. Our account is on that plan. We found no Cloudflare page that describes the offer. The price lookup our agent used still said $8.20 for a new `.dev` domain after we had paid, so treat an agent's quote as an estimate and read the total at checkout.
+
+## Open the Links Your Agent Gives You 🔗
+
+Before we decided to build anything, we asked whether a tool like ours already existed. The agent named an open-source project as the closest match, and its GitHub page returned a 404. A second project it suggested had no stars. The agent had taken both from search results without opening either one.
+
+We pointed that out, and the agent changed how it worked. It opened each page before citing it, and it asked the services themselves what they supported. Asking the Clerk CLI for its own list of commands showed us that it could create our application and change its settings.
+
+## Create the Sign-In Project From the Chat 🔐
+
+Our agent created the Clerk application and chose its sign-in settings without anyone opening Clerk's dashboard. We wanted emailed codes for sign-in, and an organization for every new customer. The agent previewed each settings change with `--dry-run` before applying it:
+
+```bash
+npx clerk apps create "My Service"
+npx clerk config patch --app <app-id> --file config.json --dry-run
+npx clerk config patch --app <app-id> --file config.json
+```
+
+Clerk's documentation did not tell us what happens when somebody with an invitation signs up, so the agent tried it in a real browser. [Clerk's test addresses](https://clerk.com/docs/guides/development/testing/test-emails-and-phones) made that possible without a mailbox: any email address containing `+clerk_test` accepts the code `424242`.
+
+| Who signs up | What they get |
+| --- | --- |
+| A new person with no invitation | Their own organization, as its admin |
+| An invited person who follows the link | Membership in the organization that invited them |
+| An invited person who skips the link | A choice between joining that organization and creating one |
+
+Clerk already did what we wanted in all three cases, so we wrote no code for it.
+
+## Run the Whole Service on Your Computer 💻
+
+We asked whether the entire service could run locally, and the agent said yes before it had checked the sign-in. The database, the web page and the API all ran on a laptop. Agent sign-in did not, because Clerk only registers MCP servers with an `https` address.
+
+The agent added a second sign-in for local use, with two test people: an admin and a member. The code accepts them only in development builds, and only when the address is `localhost`. We then blocked the internet connection and used the service as both people to confirm that nothing depended on a remote server.
+
+Ask for the same check in your own project:
+
+```text
+Run the whole service on this computer with the internet blocked, including the database and sign-in. Show me what still works, what fails, and what you had to fake. Then prove that the fake sign-in is refused in a production build.
+```
+
+## Have Other Agents Review the Work 👀
+
+A second set of agents reviewed each pull request. They read the changes and started their own copy of the service, and for changes people would see, they recorded a video of the page in use. They found problems that our building agent and its tests had missed:
+
+- **A failure that spread between customers.** When one of a person's organizations had no workspaces left, the list failed for all of their organizations. Our tests only covered people with one organization.
+- **A setup that worked on one machine.** On a fresh copy of the repository, a request without a token returned a 500 error. The building agent had promised a 401, and had tested with its own Clerk key in place.
+- **A session name that was too long.** Most emoji count as one character in Python and two in JavaScript, so a long name with emoji passed the check in our plugin and would have been refused by the service.
+
+Ask the reviewing agent to start from a clean copy and follow only the README. The missing key showed up because the reviewer did not share the first agent's setup.
+
+## Put a Test Copy Online 🚀
+
+Agent sign-in needed a real `https` address, so we put a test copy on a subdomain of a domain we already owned. It has its own database and uses Clerk's development sign-in, which keeps test accounts away from production. These commands created the database, applied its migrations and deployed the service:
+
+```bash
+npx cf d1 create --name my-service-staging
+npx cf d1 migrations apply <database-id>
+npx cf deploy --mode staging --secrets-file .dev.vars
+```
+
+The deploy also created the DNS record and the certificate, because the subdomain is listed in the project's configuration. The `--secrets-file` option sent the Clerk key from a local file to Cloudflare, so the key never appeared in the chat.
+
+The site was live, but the computer we were working on could not find it for about half an hour. The agent had looked up the address before it existed, and our network remembered that answer. Asking a public DNS server showed that the address was ready:
+
+```bash
+dig +short @1.1.1.1 staging.example.com
+```
+
+## Sign In to It From Claude Code ✅
+
+With the test copy online, we could try what a customer would do first: connect Claude Code and sign in. Two commands were enough:
+
+```bash
+claude mcp add --transport http my-service https://staging.example.com/mcp
+claude mcp login my-service
+```
+
+The second command opened Clerk's consent screen, which named the person, their organization and what Claude Code was asking to see. The agent went through the screen itself in a test browser, as one of Clerk's test users. It then started a new Claude Code session, had that session add an item to the service, and opened the live page to check that the item was there.
+
+A test like this one covers the sign-in, the agent connection, the database and the page together. Run it before you point your real domain at the service.
+
+## Put the Real Site Online 🌍
+
+The service went live at its own address about nine hours after the first commit. We said yes in one message, and the agent set up Clerk's production copy, added the DNS records, created the production tables and deployed, without anyone opening a dashboard. Clerk's command returns the DNS records it needs, and a second command shows whether they are working yet:
+
+```bash
+npx clerk deploy --domain example.com
+npx clerk deploy status
+```
+
+The order of the steps matters. The agent closed sign-ups to strangers before the site had an address, so nobody could find it half finished:
+
+```bash
+npx clerk config patch --app <app-id> --instance prod \
+  --json '{"auth_access_control":{"sign_up_mode":"restricted"}}'
+```
+
+Two things needed fixing after the first deploy. Clerk copied its main settings from development to production, but left out two that agents need to sign in, and comparing the two copies found them. Plain `http` addresses also did not redirect to `https` until we turned that on in Cloudflare.
+
+Ask for the comparison before you announce anything:
+
+```text
+Compare every sign-in setting between the development and production copies. List each difference, say whether it is intentional, and tell me what a customer would notice.
+```
+
+## Practice the Payments With Test Cards 🧾
+
+The agent built the paid plan against [Stripe](https://stripe.com)'s test mode, where cards are fake and no money moves. It created the prices, the billing page and the webhook, which is the message Stripe sends when a payment changes. Then it paid for a plan on the test copy, using [the card numbers Stripe publishes](https://docs.stripe.com/testing) for each situation:
+
+| Test card | What happens |
+| --- | --- |
+| `4242 4242 4242 4242` | The payment goes through |
+| `4000 0000 0000 3220` | The bank asks the customer to confirm the payment |
+| `4000 0000 0000 9995` | The card is declined for insufficient funds |
+
+A successful payment is the easy part. We also tried a declined card that was paid later, a person leaving the team, a cancellation, an expired plan and a customer who came back.
+
+One rule kept the billing code small: a message from Stripe only tells our service to ask Stripe for the current state. [Stripe says](https://docs.stripe.com/webhooks) its messages can arrive twice or out of order. Because we look up the plan every time, a late or repeated message cannot leave a customer on the wrong one.
+
+## Try Each Assumption on the Real Service Once 🧪
+
+Our automated tests use a stand-in for Clerk, so they can run without the internet. The code assumed that Clerk refuses to remove a team's last admin, and the stand-in refused too, so every test passed. Then the agent tried it with real test accounts, and Clerk allowed it.
+
+The first repair checked for an admin after each change and undid the change if none was left. Two test admins demoting each other at the same moment broke that on the third try, because Clerk answered the second check with "too many requests". The service now makes one change at a time for each team and checks before it changes anything.
+
+A stand-in repeats whatever its author believed. This prompt finds the beliefs worth testing:
+
+```text
+List every behavior our tests assume about an outside service. Try each one on the real service's test mode, and show me the request and the answer for any that differ.
+```
+
+## Give Live Payments a Key That Can Do Very Little 🔑
+
+Creating the key for live payments was our job. In Stripe, choose **Create secret key**, then custom permissions, and grant only what the service uses. Ours can write to four areas (customers, checkout sessions, subscriptions and the customer portal) and read prices. [Stripe recommends](https://docs.stripe.com/keys/restricted-api-keys) limited keys like this one over keys with full access.
+
+The key never went into the chat. The agent wrote a short script that asked for the key without showing it, confirmed that each permission worked, and saved it to a private file. The next deploy sent it to Cloudflare from there, and we deleted the file afterwards.
+
+Two habits are worth copying before you let an agent near live payments:
+
+- **Check which account the tool is using.** A script meant for test mode once ran while our Stripe tool was signed in to the live account. It failed before it changed anything. `stripe whoami` shows the account and the mode, so have your scripts check it first.
+- **Leave your own card out of it.** Our agent first suggested a real purchase as a final check. [Stripe's testing guide](https://docs.stripe.com/testing) says its agreement prohibits testing in live mode with real payment details. We opened the live payment page, confirmed that it worked, and stopped there.
+
+## Set Limits Before You Let Everyone In 🚦
+
+Strangers could not sign up over the weekend. They could join a waitlist while we added usage limits, because a free plan with no limits lets one runaway script fill your database.
+
+- **How fast.** Each person, and each agent with its own key, gets a set number of requests a minute.
+- **How much.** Each list has a maximum number of unfinished items, and a maximum number added per day.
+- **Who is asking.** Requests that fail to sign in are counted separately. The first version counted them for each internet address, so one misconfigured agent could lock out everybody in the same office. Counting them for each key fixed that, but somebody guessing keys could use a new one every time. The reviewing agents caught both problems, and the service now counts failed sign-ins both ways.
+
+We used [Cloudflare's rate limiting](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/), which describes its limits as approximate. Our test showed the same thing: a quick burst got slightly past the limit before the refusals began.
+
+Opening the doors was one more Clerk setting, [`public` instead of `waitlist`](https://clerk.com/docs/guides/secure/restricting-access). Before we changed it, the agent signed up on the test copy as a brand-new person and followed the pricing button through to Stripe's test payment page.
+
+## Plan for the Bad Days 🛟
+
+**Practice a restore.** The agent set out to build nightly backups and found that [Cloudflare already had them](https://developers.cloudflare.com/d1/reference/time-travel/). On the Workers Paid plan, its database can go back to any minute of the last 30 days. So we wrote no backup code and rehearsed instead: the agent emptied three tables on the test copy and had them back in 4 seconds.
+
+```bash
+npx cf d1 time-travel get-bookmark <database-id>
+npx cf d1 time-travel restore <database-id> --bookmark "<bookmark>"
+```
+
+A restore overwrites the database and loses anything saved since that moment, so save a bookmark first. The bookmark is your way back.
+
+**Ask why a fix needs to exist.** For about 20 seconds after each deploy, a page could ask for a file that the new version had already replaced, and the visitor saw a blank screen. The agent added a script that reloaded the page when a file was missing. An ad blocker then blocked an unrelated file, and the page reloaded over and over. The agent answered with a more careful script. We asked why a page needed code to reload itself at all, and that question led to the fix we kept: each deploy saves a copy of its files, so an older page can still find them.
+
+**Record the reason for every refusal.** One of us reopened the site and saw "Sign in" beside our own profile picture. The logs showed that requests were refused, without saying why, and the agent's first guess was wrong. Every refusal now writes its reason to the log.
+
+## Sign Your Windows Programs Without Storing a Key 🔏
+
+Skip this section if your service only runs in a browser. Ours comes with a command line program, and Windows warns people about programs from an unknown publisher. A signature puts your company's name on the file. We sign with [Azure Artifact Signing](https://azure.microsoft.com/en-us/pricing/details/artifact-signing/), which costs $9.99 a month on the Basic plan and works from GitHub Actions with no signing key or password stored in GitHub.
+
+One step needs a person and a browser. Microsoft verifies your company before it issues a certificate, and [its guide](https://learn.microsoft.com/en-us/azure/artifact-signing/quickstart) says that check can only be completed in the Azure portal. The guide allows 1 to 30 business days. Ours passed within hours. If the button for a new request is grayed out, give your own account the "Artifact Signing Identity Verifier" role first. Owning the Azure account is not enough.
+
+Once the check has passed, the agent can do the rest with Azure's command line tool. On a Mac, install the tool and sign in:
+
+```bash
+brew install azure-cli
+az login
+az extension add --name artifact-signing
+```
+
+First, create the certificate profile. The validation ID is on the identity check's page in the portal:
+
+```bash
+az artifact-signing certificate-profile create \
+  --resource-group signing --account-name my-company --name my-company \
+  --profile-type PublicTrust --identity-validation-id <validation-id>
+```
+
+Next, create an identity for your release job and tell Azure to accept it only from one GitHub environment:
+
+```bash
+az identity create --resource-group signing --name github-release-signing
+az identity federated-credential create \
+  --resource-group signing --identity-name github-release-signing --name my-service-release \
+  --issuer https://token.actions.githubusercontent.com \
+  --audiences api://AzureADTokenExchange \
+  --subject "<prefix>:environment:release"
+```
+
+The subject has to match what GitHub sends, character for character. Newer repositories include ID numbers in it, so ask GitHub for the prefix:
+
+```bash
+gh api repos/<owner>/<repo>/actions/oidc/customization/sub --jq .sub_claim_prefix
+```
+
+Last, let that identity sign with that one certificate, and with nothing else:
+
+```bash
+az role assignment create \
+  --role "Artifact Signing Certificate Profile Signer" \
+  --assignee-principal-type ServicePrincipal \
+  --assignee-object-id <principal-id> \
+  --scope <certificate-profile-id>
+```
+
+`az identity create` prints the principal ID, and the certificate profile's command prints the profile's ID.
+
+Two details are worth checking in your own setup:
+
+- **The name on the certificate.** Microsoft verified our company's name without its apostrophe. Our release checks who signed each file, and it was looking for the name with the apostrophe, so it would have refused every good signature.
+- **Who can start a release.** Pushing a version tag starts ours, and a tag can point at code that nobody has reviewed. One of the reviewing agents noticed. We added a GitHub rule that lets only admins create release tags, and we limited the `release` environment to the main branch and those tags.
+
+Windows can still show a SmartScreen warning for a new signed file. [Microsoft says](https://learn.microsoft.com/en-us/azure/artifact-signing/faq) the prompt stops once enough people have downloaded it.
+
+## Write Down What the Agent May Not Touch 🚧
+
+One agent planned a feature that would close a to-do item when its pull request was merged. A second agent approved the plan, and the reviewing agents passed the code. It worked by running GitHub's `gh` tool on the customer's computer, with the customer's own sign-in, in the background.
+
+The code was careful and only read data. The feature was still wrong, because no customer had agreed to it. A person caught it by reading the pull request. We removed the feature and wrote a rule into the project's `CLAUDE.md`, the file that Claude Code reads at the start of every session. This is the short version:
+
+```text
+Never assume a program, a language or a sign-in is on someone's machine, and never use one because it happens to be there. To reach another service, the person connects it themselves, sees what it can read, and can turn it off.
+```
+
+The reviewing agents found many bugs for us. None of them asked whether customers would want the feature to work that way, so keep reading the pull requests that touch your customers' data or computers.
+
+## What We Still Did Ourselves 🙋
+
+| Step | Why it needed a person |
+| --- | --- |
+| Buying the domain | Cloudflare's MCP server refuses to spend money |
+| Approving the browser sign-ins | Each account asks its owner |
+| Proving the company's identity to Microsoft | It happens in the Azure portal |
+| Creating the live Stripe key | We keep live payment keys out of the chat |
+| Publishing the command line program | We press the button on every release |
+| Reading the terms and the privacy policy | The agent drafted them, and we answer for them |
+| Choosing the name, the price and who can see what | These decide what the product is |
+
+The last row took the most thought. The agent suggested hiding each person's list from their company's admins. We decided that admins can see every list, because the company pays for the service, and that the service tells its members so.
+
+## Get Started 🏁
+
+You can begin with an empty folder and the accounts you already have. Install [Claude Code](https://claude.com/claude-code), sign in to the tools from the first section, and paste this:
+
+```text
+I want to launch a new web service from this conversation. Do as much of the setup as you can, and tell me exactly when you need me.
+
+1. List the accounts you can reach, what you can change in each, and what I have to do myself. Change nothing yet.
+2. Check the names I give you, with the price of each domain. Open every link before you show it to me.
+3. Build it so the whole service runs on this computer with the internet blocked.
+4. Put up a test copy with its own database and test sign-ins, and try it as a new customer in a real browser.
+5. Before the real site goes online, close sign-ups to strangers.
+6. Use test mode for payments. Check which account you are in before any script writes to it.
+7. Never print a key. Ask me to save it to a file, and pass the file along.
+8. Ask before you spend money, delete anything or open the service to the public.
+```
+
+If you launch something this way, tell us how it went on [X @workingdevshero](https://x.com/workingdevshero). We especially want to hear about the steps where your agent got stuck.
