@@ -40,6 +40,70 @@ export const posthogConfig = {
   disable_session_recording: true,
 } satisfies Partial<PostHogConfig>;
 
+/**
+ * The one address that serves the live site. www redirects here, and the
+ * workers.dev address is a preview, so neither counts.
+ */
+export const LIVE_ORIGIN = 'https://workingdevshero.com';
+
+/**
+ * localStorage key that turns analytics on for a local copy. Set to `console`,
+ * events are written to the browser console. See docs/VERIFY.md.
+ */
+export const TEST_SWITCH = 'analytics';
+
+/** Stands in for the project key when testing, so the real one is never used off the live site. */
+export const TEST_KEY = 'phc_local_console_only';
+
+const LOCAL_ORIGIN = /^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/;
+
+/** Where events go: the real project (`live`), the browser console (`console`), or nowhere (`off`). */
+export type AnalyticsMode = 'live' | 'console' | 'off';
+
+/** The slice of `window` that decides the mode. Injected for tests. */
+export interface AnalyticsPage {
+  location: { origin: string };
+  localStorage: { getItem(key: string): string | null };
+}
+
+/**
+ * Goes by the page's address, not the build: previews and local copies serve
+ * the same production build as the live site. The switch is only read on a
+ * loopback address, so no deployed copy can be switched on.
+ */
+export function analyticsMode(page: AnalyticsPage): AnalyticsMode {
+  const { origin } = page.location;
+  if (origin === LIVE_ORIGIN) return 'live';
+  if (!LOCAL_ORIGIN.test(origin)) return 'off';
+  try {
+    return page.localStorage.getItem(TEST_SWITCH) === 'console' ? 'console' : 'off';
+  } catch {
+    // Storage is blocked, so the switch can't have been set.
+    return 'off';
+  }
+}
+
+/**
+ * The live config with its network side removed: each event is logged where it
+ * would have been sent, then dropped. The hosts are the page's own, so nothing
+ * here names posthog.com.
+ */
+export function consoleConfig(origin: string, log: (line: string) => void = console.info): Partial<PostHogConfig> {
+  return {
+    ...posthogConfig,
+    api_host: origin,
+    ui_host: origin,
+    advanced_disable_flags: true,
+    disable_external_dependency_loading: true,
+    // PostHog drops events from headless browsers, which are what usually test a local copy.
+    opt_out_useragent_filter: true,
+    before_send: (event) => {
+      if (event) log(`[analytics] ${event.event} ${JSON.stringify(event.properties)}`);
+      return null;
+    },
+  };
+}
+
 /** The slice of the posthog-js client that init needs. Injected for tests. */
 export interface AnalyticsClient {
   __loaded?: boolean;
@@ -49,12 +113,15 @@ export interface AnalyticsClient {
 
 /**
  * Initialise PostHog once per page load and tag every event with the product.
- * Returns false when the client was already loaded (for example, when a
- * script runs twice in dev with HMR).
+ * Returns false when analytics is off for this page, or when the client was
+ * already loaded (for example, when a script runs twice in dev with HMR).
  */
-export function initAnalytics(client: AnalyticsClient): boolean {
+export function initAnalytics(client: AnalyticsClient, page: AnalyticsPage): boolean {
   if (client.__loaded) return false;
-  client.init(POSTHOG_KEY, posthogConfig);
+  const mode = analyticsMode(page);
+  if (mode === 'off') return false;
+  if (mode === 'live') client.init(POSTHOG_KEY, posthogConfig);
+  else client.init(TEST_KEY, consoleConfig(page.location.origin));
   client.register({ product: PRODUCT });
   return true;
 }
@@ -77,6 +144,16 @@ export const AUTOMATE_IT_LINK_CLICKED = 'automate_it_link_clicked';
 /** The slice of the posthog-js client that sends events. Injected for tests. */
 export interface CaptureClient {
   capture(event: string, properties?: Record<string, string>, options?: { send_instantly?: boolean }): unknown;
+}
+
+/**
+ * A client that sends only once `initAnalytics` has started it, and is silent
+ * otherwise. posthog-js itself logs an error when it is used before init.
+ */
+export function whenStarted(client: CaptureClient & { __loaded?: boolean }): CaptureClient {
+  return {
+    capture: (...args) => (client.__loaded ? client.capture(...args) : undefined),
+  };
 }
 
 export type TrackedLink = 'contact' | 'automate-it';
