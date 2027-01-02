@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it, vi } from 'vitest';
+import { whenStarted } from './analytics';
 import { sendContactForm, submitContactForm, type ContactFormView } from './contact-form';
 
 // Every request in this file goes to a stub. Nothing here may reach Formspree: a real post emails us.
@@ -98,6 +99,27 @@ describe('submitContactForm', () => {
     // The button is usable again first: coming back from Formspree restores the page as it was left.
     expect(calls).toEqual(['sending:true', 'sending:false', 'native']);
     expect(client.capture).toHaveBeenCalledExactlyOnceWith('contact_submit_failed', { status: String(status) }, { send_instantly: true });
+  });
+});
+
+describe('with analytics off', () => {
+  it.each([
+    ['sent', answers(200), ['sending:true', 'confirmation']],
+    ['refused', answers(422), ['sending:true', 'sending:false', 'native']],
+    ['offline', offline(), ['sending:true', 'sending:false', 'error']],
+  ])('behaves the same when the message is %s, and captures nothing', async (_outcome, fetchFn, expected) => {
+    const { view, calls } = makeView();
+    const client = { __loaded: false, capture: vi.fn() };
+
+    await submitContactForm(view, whenStarted(client), fetchFn);
+
+    expect(fetchFn).toHaveBeenCalledOnce();
+    expect(calls).toEqual(expected);
+    expect(client.capture).not.toHaveBeenCalled();
+  });
+
+  it('is how the contact page sends its events', () => {
+    expect(contactPage).toContain('whenStarted(posthog),');
   });
 });
 

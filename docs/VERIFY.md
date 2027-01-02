@@ -50,8 +50,31 @@ Start from what the PR changes, and check it in the browser and with `curl` agai
   paths. For example, `/og-video.mp4` with `Range: bytes=0-99` must answer `206` with a
   `Content-Range` header.
 
+## Analytics
+
+Analytics (PostHog) runs only on `https://workingdevshero.com`. Local copies and `workers.dev` previews
+send nothing, so a local page that makes no PostHog request is working as intended.
+
+To test events on a local copy (`localhost` or `127.0.0.1`), run this in the page's console and reload:
+
+```js
+localStorage.setItem('analytics', 'console');
+```
+
+The real PostHog client then starts with a fake key and writes each event to the browser console as
+`[analytics] <event> <properties as JSON>` instead of sending it. Nothing goes over the network. Loading
+a page logs `$pageview`; clicking a link to `/contact` logs `contact_cta_clicked`. That click also leaves
+the page, so keep the console's log across navigations.
+
+Turn it off with `localStorage.removeItem('analytics')` and a reload. The switch does nothing on a deployed
+address. Never point a local copy at the real project or make it look like workingdevshero.com; the
+live-site rule is covered by `src/lib/analytics.test.ts`.
+
+The contact form posts to the real Formspree address even locally, and a real post emails us. Block or
+stub `formspree.io` in the browser before submitting it.
+
 ## What's a finding
 
 A finding is a difference between what the PR claims and what the local server serves, or something
-the PR broke that worked before. Analytics (PostHog) and any third-party embeds may not load locally.
-That's expected, not a finding.
+the PR broke that worked before. Third-party embeds may not load locally, and analytics is off there (see
+above). That's expected, not a finding.

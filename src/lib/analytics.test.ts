@@ -6,15 +6,20 @@ import {
   CONTACT_CTA_CLICKED,
   CONTACT_SUBMITTED,
   CONTACT_SUBMIT_FAILED,
+  LIVE_ORIGIN,
   POSTHOG_HOST,
   POSTHOG_KEY,
   POSTHOG_UI_HOST,
   PRODUCT,
+  TEST_KEY,
+  analyticsMode,
+  consoleConfig,
   initAnalytics,
   linkLocation,
   posthogConfig,
   trackLinkClicks,
   trackedLink,
+  whenStarted,
   type ClickedLink,
 } from './analytics';
 
@@ -50,11 +55,61 @@ describe('PostHog configuration', () => {
   });
 });
 
+/** A page at `origin`, with the test switch set to `value`. */
+const pageAt = (origin: string, value: string | null = null) => ({
+  location: { origin },
+  localStorage: { getItem: (key: string) => (key === 'analytics' ? value : null) },
+});
+
+const LOCAL = ['http://127.0.0.1:20990', 'http://localhost:4321', 'http://[::1]:8787'];
+const DEPLOYED_ELSEWHERE = [
+  'https://workingdevshero.com:8787',
+  'http://workingdevshero.com:8787',
+  'http://workingdevshero.com',
+  'https://www.workingdevshero.com',
+  'https://web.workingdevshero.workers.dev',
+  'https://localhost.example.com',
+  'https://127.0.0.1.example.com',
+  'null',
+];
+
+describe('analyticsMode', () => {
+  it('is live on the live site, whatever the switch says', () => {
+    expect(analyticsMode(pageAt('https://workingdevshero.com'))).toBe('live');
+    expect(analyticsMode(pageAt('https://workingdevshero.com', 'console'))).toBe('live');
+  });
+
+  it.each([...LOCAL, ...DEPLOYED_ELSEWHERE])('is off on %s', (origin) => {
+    expect(analyticsMode(pageAt(origin))).toBe('off');
+  });
+
+  it.each(LOCAL)('can be switched to the console on %s', (origin) => {
+    expect(analyticsMode(pageAt(origin, 'console'))).toBe('console');
+    expect(analyticsMode(pageAt(origin, 'live'))).toBe('off');
+  });
+
+  it.each(DEPLOYED_ELSEWHERE)('cannot be switched on at %s', (origin) => {
+    expect(analyticsMode(pageAt(origin, 'console'))).toBe('off');
+  });
+
+  it('is off on a local copy when storage is blocked', () => {
+    const page = {
+      location: { origin: LOCAL[0] },
+      get localStorage(): Storage {
+        throw new Error('SecurityError');
+      },
+    };
+    expect(analyticsMode(page)).toBe('off');
+  });
+});
+
 describe('initAnalytics', () => {
+  const live = pageAt(LIVE_ORIGIN);
+
   it('initialises the client with the key and config, then registers the product', () => {
     const client = { init: vi.fn(), register: vi.fn() };
 
-    expect(initAnalytics(client)).toBe(true);
+    expect(initAnalytics(client, live)).toBe(true);
 
     expect(client.init).toHaveBeenCalledWith(POSTHOG_KEY, posthogConfig);
     expect(client.register).toHaveBeenCalledWith({ product: PRODUCT });
@@ -64,10 +119,57 @@ describe('initAnalytics', () => {
   it('does nothing when the client is already loaded', () => {
     const client = { __loaded: true, init: vi.fn(), register: vi.fn() };
 
-    expect(initAnalytics(client)).toBe(false);
+    expect(initAnalytics(client, live)).toBe(false);
 
     expect(client.init).not.toHaveBeenCalled();
     expect(client.register).not.toHaveBeenCalled();
+  });
+
+  it.each([...LOCAL, ...DEPLOYED_ELSEWHERE])('never starts the client on %s', (origin) => {
+    const client = { init: vi.fn(), register: vi.fn() };
+
+    expect(initAnalytics(client, pageAt(origin))).toBe(false);
+
+    expect(client.init).not.toHaveBeenCalled();
+    expect(client.register).not.toHaveBeenCalled();
+  });
+
+  it('starts a switched-on local copy without the real key or any posthog.com address', () => {
+    const client = { init: vi.fn(), register: vi.fn() };
+
+    expect(initAnalytics(client, pageAt(LOCAL[0], 'console'))).toBe(true);
+
+    const [key, config] = client.init.mock.calls[0];
+    expect(key).toBe(TEST_KEY);
+    expect(key).not.toBe(POSTHOG_KEY);
+    expect(config.api_host).toBe(LOCAL[0]);
+    expect(JSON.stringify(config)).not.toContain('posthog.com');
+    expect(client.register).toHaveBeenCalledWith({ product: PRODUCT });
+  });
+});
+
+describe('consoleConfig', () => {
+  it('logs each event and drops it, so the client sends nothing', () => {
+    const log = vi.fn();
+    const beforeSend = consoleConfig(LOCAL[0], log).before_send as (event: unknown) => unknown;
+
+    expect(beforeSend({ uuid: '1', event: 'contact_submitted', properties: { service: 'factory' } })).toBeNull();
+
+    expect(log).toHaveBeenCalledExactlyOnceWith('[analytics] contact_submitted {"service":"factory"}');
+  });
+});
+
+describe('whenStarted', () => {
+  it('passes events on, arguments and all, once the client has started', () => {
+    const client = { __loaded: false, capture: vi.fn() };
+    const guarded = whenStarted(client);
+
+    guarded.capture('early');
+    expect(client.capture).not.toHaveBeenCalled();
+
+    client.__loaded = true;
+    guarded.capture('contact_submitted', { service: 'factory' }, { send_instantly: true });
+    expect(client.capture).toHaveBeenCalledExactlyOnceWith('contact_submitted', { service: 'factory' }, { send_instantly: true });
   });
 });
 
@@ -224,12 +326,12 @@ describe('site wiring', () => {
     const layout = readFileSync(repoFile('src/layouts/BaseLayout.astro'), 'utf8');
     expect(layout).toContain("from 'posthog-js'");
     expect(layout).toContain("from '@/lib/analytics'");
-    expect(layout).toContain('initAnalytics(posthog)');
+    expect(layout).toContain('initAnalytics(posthog, window)');
   });
 
   it('listens for link clicks on every page, once', () => {
     const layout = readFileSync(repoFile('src/layouts/BaseLayout.astro'), 'utf8');
-    expect(layout).toContain('if (initAnalytics(posthog)) trackLinkClicks(posthog, document, () => location.href);');
+    expect(layout).toContain('if (initAnalytics(posthog, window)) trackLinkClicks(posthog, document, () => location.href);');
   });
 
   it('gives every page the header, main and footer that link locations are read from', () => {

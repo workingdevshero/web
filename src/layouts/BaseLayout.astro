@@ -172,8 +172,9 @@ const jsonLdHtml = JSON.stringify(jsonLd)
       import posthog from 'posthog-js';
       import { initAnalytics, trackLinkClicks } from '@/lib/analytics';
 
-      // False when the client is already loaded (HMR in dev), so listeners attach once.
-      if (initAnalytics(posthog)) trackLinkClicks(posthog, document, () => location.href);
+      // False when analytics is off (anywhere but the live site), and when the client is
+      // already loaded (HMR in dev), so listeners attach once.
+      if (initAnalytics(posthog, window)) trackLinkClicks(posthog, document, () => location.href);
     </script>
 
     <!-- Feeds, and the plain-text site index for AI agents (see src/utils/agentContent.ts) -->
